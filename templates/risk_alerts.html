@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Risk & Alerts | CashFlow Rescue AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/risk_alerts.css') }}"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     APPLICATION LAYOUT
+========================================================= -->
+
+<div class="app-layout">
+
+    {% include "components/sidebar.html" %}
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <div class="risk-page">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <header class="risk-header">
+
+
+                <div>
+
+                    <div class="page-label">
+                        ADMIN / RISK MONITOR
+                    </div>
+
+                    <h1>
+                        Risk & Alerts
+                    </h1>
+
+                    <p>
+                        Detect cash-flow stress before it becomes a shortage.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('cashflow') }}"
+                    class="back-button"
+                >
+                    ← Cash Flow
+                </a>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 RISK OVERVIEW
+            ================================================== -->
+
+            <section class="risk-overview">
+
+
+                <!-- RISK SCORE -->
+
+                <div class="risk-card {{ risk_class }}">
+
+
+                    <div class="risk-card-top">
+
+                        <div class="risk-icon">
+                            ⚠
+                        </div>
+
+                        <span class="risk-status">
+                            {{ risk_level }} RISK
+                        </span>
+
+                    </div>
+
+
+                    <div class="risk-score">
+
+                        {{ risk_score }}
+
+                        <span>
+                            /100
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        {{ risk_message }}
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- CURRENT CASH -->
+
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        CURRENT CASH
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(current_cash or 0) }}
+                    </strong>
+
+                    <small>
+                        Available business cash
+                    </small>
+
+                </div>
+
+
+
+                <!-- CASH RUNWAY -->
+
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        CASH RUNWAY
+                    </span>
+
+                    <strong>
+
+                        {% if cash_runway_days >= 999 %}
+
+                            Stable
+
+                        {% else %}
+
+                            {{ "{:,.1f}".format(cash_runway_days or 0) }}
+                            days
+
+                        {% endif %}
+
+                    </strong>
+
+                    <small>
+                        Based on current spending
+                    </small>
+
+                </div>
+
+
+
+                <!-- NET CASH FLOW -->
+
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        NET CASH FLOW
+                    </span>
+
+                    <strong
+                        class="
+                        {% if net_cash_flow < 0 %}
+                            negative
+                        {% else %}
+                            positive
+                        {% endif %}
+                        "
+                    >
+                        ₹{{ "{:,.2f}".format(net_cash_flow or 0) }}
+                    </strong>
+
+                    <small>
+                        Inflows minus outflows
+                    </small>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 CASH SHORTAGE WARNING
+            ================================================== -->
+
+            <section class="shortage-card">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            EARLY WARNING
+                        </span>
+
+                        <h2>
+                            Cash Shortage Risk
+                        </h2>
+
+                    </div>
+
+
+                    {% if risk_level == "HIGH" %}
+
+                        <span class="warning-badge high">
+                            HIGH PRIORITY
+                        </span>
+
+                    {% elif risk_level == "MEDIUM" %}
+
+                        <span class="warning-badge medium">
+                            MONITOR
+                        </span>
+
+                    {% else %}
+
+                        <span class="warning-badge low">
+                            STABLE
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                {% if shortage_days is not none %}
+
+
+                    <div class="shortage-grid">
+
+
+                        <!-- DAYS -->
+
+                        <div class="shortage-metric">
+
+                            <span>
+                                Estimated shortage window
+                            </span>
+
+                            <strong class="danger">
+
+                                {% if shortage_days <= 0 %}
+
+                                    Already at risk
+
+                                {% else %}
+
+                                    {{ "{:,.0f}".format(shortage_days) }}
+                                    days
+
+                                {% endif %}
+
+                            </strong>
+
+                            <small>
+                                Based on current daily cash burn
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- GAP -->
+
+                        <div class="shortage-metric">
+
+                            <span>
+                                Potential 30-day cash gap
+                            </span>
+
+                            <strong class="danger">
+                                ₹{{ "{:,.2f}".format(shortage_amount or 0) }}
+                            </strong>
+
+                            <small>
+                                Estimated liquidity pressure
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- BURN -->
+
+                        <div class="shortage-metric">
+
+                            <span>
+                                Daily cash burn
+                            </span>
+
+                            <strong>
+
+                                ₹{{ "{:,.2f}".format(
+                                    (avg_daily_outflow - avg_daily_inflow)
+                                    if (avg_daily_outflow > avg_daily_inflow)
+                                    else 0
+                                ) }}
+
+                            </strong>
+
+                            <small>
+                                Outflow minus inflow
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="safe-message">
+
+                        <div class="safe-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                No immediate shortage signal
+                            </strong>
+
+                            <p>
+                                Current average inflows are sufficient
+                                to cover average outflows.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 WHY RISK + ALERTS
+            ================================================== -->
+
+            <section class="content-grid">
+
+
+                <!-- WHY RISK -->
+
+                <div class="panel">
+
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                RISK ANALYSIS
+                            </span>
+
+                            <h2>
+                                Why is this risk level?
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="reason-list">
+
+
+                        {% for reason in reasons %}
+
+                            <div class="reason-item">
+
+                                <span class="reason-dot">
+                                    •
+                                </span>
+
+                                <span>
+                                    {{ reason }}
+                                </span>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="reason-item">
+
+                                <span class="reason-dot">
+                                    •
+                                </span>
+
+                                <span>
+                                    No additional risk factors detected.
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LIVE ALERTS -->
+
+                <div class="panel">
+
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                LIVE MONITORING
+                            </span>
+
+                            <h2>
+                                Active Alerts
+                            </h2>
+
+                        </div>
+
+
+                        <span class="alert-count">
+                            {{ alerts|length }}
+                        </span>
+
+                    </div>
+
+
+
+                    {% if alerts %}
+
+
+                        <div class="alert-list">
+
+
+                            {% for alert in alerts %}
+
+                                <div
+                                    class="alert-item {{ alert.severity }}"
+                                >
+
+                                    <div class="alert-symbol">
+                                        !
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            {{ alert.title }}
+                                        </strong>
+
+                                        <p>
+                                            {{ alert.message }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="no-alerts">
+
+                            <span>
+                                ✓
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    No active alerts
+                                </strong>
+
+                                <p>
+                                    Your current cash position looks stable.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 CASH FLOW METRICS
+            ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            CASH FLOW SIGNALS
+                        </span>
+
+                        <h2>
+                            Money Movement
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="signal-grid">
+
+
+                    <!-- INFLOW -->
+
+                    <div class="signal-card">
+
+                        <span class="signal-label">
+                            TOTAL INFLOWS
+                        </span>
+
+                        <strong class="inflow-value">
+                            ₹{{ "{:,.2f}".format(total_inflows or 0) }}
+                        </strong>
+
+                        <small>
+                            Average daily:
+                            ₹{{ "{:,.2f}".format(avg_daily_inflow or 0) }}
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- OUTFLOW -->
+
+                    <div class="signal-card">
+
+                        <span class="signal-label">
+                            TOTAL OUTFLOWS
+                        </span>
+
+                        <strong class="outflow-value">
+                            ₹{{ "{:,.2f}".format(total_outflows or 0) }}
+                        </strong>
+
+                        <small>
+                            Average daily:
+                            ₹{{ "{:,.2f}".format(avg_daily_outflow or 0) }}
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- OPENING -->
+
+                    <div class="signal-card">
+
+                        <span class="signal-label">
+                            OPENING BALANCE
+                        </span>
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(opening_balance or 0) }}
+                        </strong>
+
+                        <small>
+                            Starting cash position
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- GAP -->
+
+                    <div class="signal-card">
+
+                        <span class="signal-label">
+                            INFLOW / OUTFLOW GAP
+                        </span>
+
+
+                        <strong
+                            class="
+                            {% if total_inflows >= total_outflows %}
+                                inflow-value
+                            {% else %}
+                                outflow-value
+                            {% endif %}
+                            "
+                        >
+
+                            ₹{{ "{:,.2f}".format(
+                                (total_inflows - total_outflows)
+                                if total_inflows >= total_outflows
+                                else (total_outflows - total_inflows)
+                            ) }}
+
+                        </strong>
+
+
+                        <small>
+
+                            {% if total_inflows >= total_outflows %}
+
+                                Positive cash generation
+
+                            {% else %}
+
+                                Spending exceeds inflow
+
+                            {% endif %}
+
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 OUTFLOW PRESSURE
+            ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            OUTFLOW PRESSURE
+                        </span>
+
+                        <h2>
+                            Where is the cash going?
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="pressure-grid">
+
+
+                    <!-- STAFF -->
+
+                    <div class="pressure-item">
+
+                        <span>
+                            Staff Payroll
+                        </span>
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(staff_payroll or 0) }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- SUPPLIER -->
+
+                    <div class="pressure-item">
+
+                        <span>
+                            Supplier & Inventory
+                        </span>
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                supplier_inventory or 0
+                            ) }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- OFFICE -->
+
+                    <div class="pressure-item">
+
+                        <span>
+                            Office & Utilities
+                        </span>
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                office_utilities or 0
+                            ) }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- OTHER -->
+
+                    <div class="pressure-item">
+
+                        <span>
+                            Other Expenses
+                        </span>
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                other_expenses or 0
+                            ) }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div class="pressure-total">
+
+                    <span>
+                        Total Outflows
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(
+                            total_outflows or 0
+                        ) }}
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 RECOMMENDED ACTIONS
+            ================================================== -->
+
+           <!-- =================================================
+     ML RECOMMENDATION ENGINE
+================================================== -->
+
+<section class="rescue-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <span class="section-label">
+                ML RECOMMENDATION ENGINE
+            </span>
+
+            <h2>
+                What should you do now?
+            </h2>
+
+            <p class="recommendation-subtitle">
+                Recommendations are generated from your current
+                financial data and ML risk analysis.
+            </p>
+
+        </div>
+
+
+        <span class="ai-badge">
+            ✦ ML POWERED
+        </span>
+
+    </div>
+
+
+
+    <!-- =================================================
+         ML RECOMMENDATIONS
+    ================================================== -->
+
+    <div class="recommendation-list">
+
+        {% for item in recommendations %}
+
+            <div class="recommendation-item">
+
+
+                <!-- NUMBER -->
+
+                <div class="recommendation-number">
+                    {{ loop.index }}
+                </div>
+
+
+                <!-- CONTENT -->
+
+                <div class="recommendation-content">
+
+
+                    <!-- TOP ROW -->
+
+                    <div class="recommendation-top">
+
+                        <span class="recommendation-priority">
+
+                            {% if item.confidence >= 80 %}
+
+                                HIGH PRIORITY
+
+                            {% elif item.confidence >= 60 %}
+
+                                MEDIUM PRIORITY
+
+                            {% else %}
+
+                                MONITOR
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <span class="recommendation-impact">
+
+                            {{ item.confidence }}%
+                            ML confidence
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- TITLE -->
+
+                    <h3>
+                        {{ item.title }}
+                    </h3>
+
+
+
+                    <!-- WHY -->
+
+                    <p>
+
+                        <strong>
+                            Why:
+                        </strong>
+
+                        {{ item.reason }}
+
+                    </p>
+
+
+
+                    <!-- ACTION -->
+
+                    <p>
+
+                        <strong>
+                            Recommended action:
+                        </strong>
+
+                        {{ item.action }}
+
+                    </p>
+
+
+
+                    <!-- IMPACT -->
+
+                    <div class="recommendation-benefit">
+
+                        <span>
+                            Expected impact
+                        </span>
+
+                        <strong>
+                            {{ item.impact }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+
+            <!-- NO RECOMMENDATION -->
+
+            <div class="recommendation-item safe">
+
+                <div class="recommendation-number">
+                    ✓
+                </div>
+
+
+                <div class="recommendation-content">
+
+                    <div class="recommendation-top">
+
+                        <span class="recommendation-priority safe">
+                            STABLE
+                        </span>
+
+                        <span class="recommendation-impact">
+                            No urgent intervention
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        No immediate rescue action required
+                    </h3>
+
+
+                    <p>
+
+                        Your current financial indicators do not
+                        show a strong need for corrective action.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- =================================================
+         CURRENT FINANCIAL SIGNALS
+    ================================================== -->
+
+    <div class="recommendation-summary">
+
+
+        <div>
+
+            <span class="summary-label">
+                RISK
+            </span>
+
+            <strong>
+                {{ risk_level }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span class="summary-label">
+                CASH RUNWAY
+            </span>
+
+            <strong>
+
+                {% if cash_runway_days >= 999 %}
+
+                    Stable
+
+                {% else %}
+
+                    {{ "{:,.1f}".format(
+                        cash_runway_days or 0
+                    ) }}
+
+                    days
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span class="summary-label">
+                RECEIVABLES
+            </span>
+
+            <strong class="positive">
+                ₹{{ "{:,.2f}".format(
+                    receivables or 0
+                ) }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span class="summary-label">
+                PAYABLES
+            </span>
+
+            <strong class="negative">
+                ₹{{ "{:,.2f}".format(
+                    payables or 0
+                ) }}
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         AI RESCUE PLAN
+    ================================================== -->
+
+    <div class="rescue-footer">
+
+        <div>
+
+            <strong>
+                Need a complete recovery strategy?
+            </strong>
+
+            <p>
+                Use the AI Rescue Plan to convert these
+                ML-ranked recommendations into a prioritized
+                business recovery plan.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('ai_rescue') }}"
+            class="rescue-button"
+        >
+
+            Open AI Rescue Plan →
+
+        </a>
+
+    </div>
+
+
+</section>
+
+
+        </div>
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

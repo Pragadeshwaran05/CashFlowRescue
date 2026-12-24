@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Balance | CashFlow Rescue AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/customer_dashboard.css'
+        ) }}"
+    >
+</head>
+
+<body>
+
+<div style="
+    padding:40px;
+    font-family:Arial,sans-serif;
+">
+
+    <h1>
+        Balance
+    </h1>
+
+    <h2>
+        {{ customer.name }}
+    </h2>
+
+    <p>
+        Customer ID: {{ customer.id }}
+    </p>
+
+    <a href="{{ url_for('customer_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

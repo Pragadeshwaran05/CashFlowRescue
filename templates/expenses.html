@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Expenses | CashFlow Rescue AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/expenses.css') }}">
+        <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     PAGE WRAPPER
+========================================================= -->
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+{% include "components/sidebar.html" %}
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- MOBILE HEADER -->
+
+        <div class="mobile-header">
+
+            <div class="mobile-brand">
+                CashFlow
+            </div>
+
+            <button
+                type="button"
+                id="mobileMenuButton"
+                class="mobile-menu-button">
+
+                ☰
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <header class="page-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    EXPENSE MANAGEMENT
+                </div>
+
+                <h1>
+                    Expenses
+                </h1>
+
+                <p>
+                    Track business spending and automatically calculate
+                    your total expenses.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="add-expense-button"
+                id="openExpenseButton">
+
+                <span>＋</span>
+
+                Add Other Expense
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <section class="summary-grid">
+
+
+            <!-- TOTAL EXPENSE -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    ₹
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        TOTAL EXPENSES
+                    </span>
+
+                   <strong id="summaryTotal">
+    ₹{{ "{:,.2f}".format(engine.total_expenses) }}
+</strong>
+
+                    <small>
+                        Current month
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPERATING EXPENSE -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon blue">
+                    ◇
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        OPERATING EXPENSES
+                    </span>
+
+                    <strong id="summaryOperating">
+                        ₹0.00
+                    </strong>
+
+                    <small>
+                        Supplier + Office
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- UNUSUAL -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon red">
+                    !
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        OTHER EXPENSES
+                    </span>
+
+                    <strong
+                        class="red-text"
+                        id="summaryOther">
+
+                        ₹0.00
+
+                    </strong>
+
+                    <small>
+                        Manually added
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVINGS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    ↓
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        POTENTIAL SAVINGS
+                    </span>
+
+                    <strong
+                        class="green-text"
+                        id="summarySavings">
+
+                        ₹0.00
+
+                    </strong>
+
+                    <small>
+                        Estimated opportunity
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             AI INSIGHT
+        ================================================== -->
+
+        <section class="ai-insight">
+
+            <div class="ai-insight-icon">
+                ✦
+            </div>
+
+            <div class="ai-insight-content">
+
+                <span>
+                    AI EXPENSE INSIGHT
+                </span>
+
+                <h3 id="aiInsightTitle">
+                    Expense data is being analyzed.
+                </h3>
+
+                <p id="aiInsightText">
+                    Add or edit your expense values to see
+                    automated insights.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXPENSE INPUT ENGINE
+        ================================================== -->
+
+        <section class="expense-engine">
+
+
+            <div class="engine-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPENSE ENGINE
+                    </span>
+
+                    <h2>
+                        Business Expense Inputs
+                    </h2>
+
+                    <p>
+                        Default values are editable.
+                        Your changes are used to calculate the total expense.
+                    </p>
+
+                </div>
+
+
+                <div class="engine-status">
+
+                    <span class="status-dot"></span>
+
+                    Live Calculation
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 STAFF
+            ============================================== -->
+
+            <div class="engine-section">
+
+                <div class="engine-section-header">
+
+                    <div class="category-icon purple-bg">
+                        👥
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Staff & Payroll
+                        </h3>
+
+                        <p>
+                            Monthly salary obligation
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="engine-row">
+
+
+                    <div class="input-group">
+
+                        <label for="staffSalary">
+                            Total Staff Salary
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="staffSalary"
+                                value="{% if engine is defined and engine.staff_payroll is defined %}{{ engine.staff_payroll }}{% else %}50000{% endif %}"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="automatic-badge">
+
+                        <span>
+                            ●
+                        </span>
+
+                        From Staff & Payroll
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 SUPPLIER & INVENTORY
+            ============================================== -->
+
+            <div class="engine-section">
+
+                <div class="engine-section-header">
+
+                    <div class="category-icon cyan-bg">
+                        🏭
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Supplier & Inventory
+                        </h3>
+
+                        <p>
+                            Edit the default purchasing values
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="engine-grid">
+
+
+                    <div class="input-group">
+
+                        <label for="inventoryPurchase">
+                            Purchasing Inventory
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="inventoryPurchase"
+                                value="20000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="rawMaterials">
+                            Buying Raw Materials
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="rawMaterials"
+                                value="15000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="supplierPayments">
+                            Supplier Payments
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="supplierPayments"
+                                value="10000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-total">
+
+                    <span>
+                        Supplier & Inventory Total
+                    </span>
+
+                    <strong id="supplierTotal">
+                        ₹45,000.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 OFFICE
+            ============================================== -->
+
+            <div class="engine-section">
+
+                <div class="engine-section-header">
+
+                    <div class="category-icon orange-bg">
+                        🏢
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Office & Utilities
+                        </h3>
+
+                        <p>
+                            Edit regular operating expenses
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="engine-grid">
+
+
+                    <div class="input-group">
+
+                        <label for="electricity">
+                            Electricity
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="electricity"
+                                value="5000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="internet">
+                            Internet
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="internet"
+                                value="1500"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="rent">
+                            Rent
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="rent"
+                                value="15000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="water">
+                            Water
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="water"
+                                value="1000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="maintenance">
+                            Maintenance
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="maintenance"
+                                value="2000"
+                                min="0"
+                                step="0.01">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-total">
+
+                    <span>
+                        Office & Utilities Total
+                    </span>
+
+                    <strong id="officeTotal">
+                        ₹24,500.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 OTHER EXPENSE
+            ============================================== -->
+
+            <div class="engine-section other-section">
+
+                <div class="engine-section-header">
+
+                    <div class="category-icon green-bg">
+                        🧾
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Other Expenses
+                        </h3>
+
+                        <p>
+                            Miscellaneous expenses added manually
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="small-add-button"
+                        id="openExpenseButton2">
+
+                        ＋ Add
+
+                    </button>
+
+                </div>
+
+
+                <div id="otherExpensesList">
+
+                    <div class="empty-other">
+
+                        <span>
+                            No additional expenses added.
+                        </span>
+
+                        <button
+                            type="button"
+                            id="openExpenseButton3">
+
+                            Add Other Expense
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-total">
+
+                    <span>
+                        Other Expenses Total
+                    </span>
+
+                    <strong id="otherTotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 GRAND TOTAL
+            ============================================== -->
+
+            <div class="grand-total-box">
+
+                <div>
+
+                    <span>
+                        TOTAL BUSINESS EXPENSES
+                    </span>
+
+                    <p>
+                        Staff + Supplier + Office + Other
+                    </p>
+
+                </div>
+
+
+                <strong id="grandTotal">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <!-- SAVE -->
+
+            <button
+                type="button"
+                class="save-engine-button"
+                id="saveEngineButton">
+
+                Save Expense Configuration →
+
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXPENSE CATEGORIES
+        ================================================== -->
+
+        <section class="content-grid">
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Expense Categories
+                        </h2>
+
+                        <p>
+                            Current distribution of business spending.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="category-list">
+
+
+                    <!-- STAFF -->
+
+                    <div class="category-row">
+
+                        <div class="category-left">
+
+                            <div class="category-icon purple-bg">
+                                👥
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Staff & Payroll
+                                </strong>
+
+                                <small id="staffPercentage">
+                                    0% of expenses
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-right">
+
+                            <strong id="staffCategoryAmount">
+                                ₹0.00
+                            </strong>
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-bar purple-progress"
+                                    id="staffProgress">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SUPPLIER -->
+
+                    <div class="category-row">
+
+                        <div class="category-left">
+
+                            <div class="category-icon cyan-bg">
+                                🏭
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Supplier & Inventory
+                                </strong>
+
+                                <small id="supplierPercentage">
+                                    0% of expenses
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-right">
+
+                            <strong id="supplierCategoryAmount">
+                                ₹0.00
+                            </strong>
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-bar cyan-progress"
+                                    id="supplierProgress">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- OFFICE -->
+
+                    <div class="category-row">
+
+                        <div class="category-left">
+
+                            <div class="category-icon orange-bg">
+                                🏢
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Office & Utilities
+                                </strong>
+
+                                <small id="officePercentage">
+                                    0% of expenses
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-right">
+
+                            <strong id="officeCategoryAmount">
+                                ₹0.00
+                            </strong>
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-bar orange-progress"
+                                    id="officeProgress">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- OTHER -->
+
+                    <div class="category-row">
+
+                        <div class="category-left">
+
+                            <div class="category-icon green-bg">
+                                🧾
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Other Expenses
+                                </strong>
+
+                                <small id="otherPercentage">
+                                    0% of expenses
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-right">
+
+                            <strong id="otherCategoryAmount">
+                                ₹0.00
+                            </strong>
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-bar green-progress"
+                                    id="otherProgress">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MONTHLY SPENDING -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Monthly Spending
+                        </h2>
+
+                        <p>
+                            Current expense distribution.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="monthly-list">
+
+
+                    <div class="monthly-row">
+
+                        <span>
+                            Staff & Payroll
+                        </span>
+
+                        <div class="monthly-track">
+
+                            <div
+                                class="monthly-bar purple-progress"
+                                id="monthlyStaffBar">
+                            </div>
+
+                        </div>
+
+                        <strong id="monthlyStaffAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="monthly-row">
+
+                        <span>
+                            Supplier
+                        </span>
+
+                        <div class="monthly-track">
+
+                            <div
+                                class="monthly-bar cyan-progress"
+                                id="monthlySupplierBar">
+                            </div>
+
+                        </div>
+
+                        <strong id="monthlySupplierAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="monthly-row">
+
+                        <span>
+                            Office
+                        </span>
+
+                        <div class="monthly-track">
+
+                            <div
+                                class="monthly-bar orange-progress"
+                                id="monthlyOfficeBar">
+                            </div>
+
+                        </div>
+
+                        <strong id="monthlyOfficeAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="monthly-row">
+
+                        <span>
+                            Other
+                        </span>
+
+                        <div class="monthly-track">
+
+                            <div
+                                class="monthly-bar green-progress"
+                                id="monthlyOtherBar">
+                            </div>
+
+                        </div>
+
+                        <strong id="monthlyOtherAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="spending-message">
+
+                    <span>
+                        ↑
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Spending is being monitored
+                        </strong>
+
+                        <small id="spendingMessage">
+                            Your expense engine is calculating current spending.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RECENT EXPENSES
+        ================================================== -->
+
+        <section class="panel recent-panel">
+
+            <div class="panel-header recent-header">
+
+                <div>
+
+                    <h2>
+                        Recent Expenses
+                    </h2>
+
+                    <p>
+                        Manually recorded miscellaneous expenses.
+                    </p>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="expenseSearch"
+                        placeholder="Search expenses...">
+
+                </div>
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <button
+                    type="button"
+                    class="filter-button active"
+                    data-filter="all">
+
+                    All
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-button"
+                    data-filter="one-time">
+
+                    One-time
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-button"
+                    data-filter="recurring">
+
+                    Recurring
+
+                </button>
+
+            </div>
+
+
+            <div class="expense-table-wrapper">
+
+                <table class="expense-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                EXPENSE
+                            </th>
+
+                            <th>
+                                CATEGORY
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                TYPE
+                            </th>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="expenseTableBody">
+
+                        {% if expenses is defined and expenses %}
+
+                            {% for expense in expenses %}
+
+                            <tr
+                                data-type="{{ expense.expense_type|default('One-time')|lower }}"
+                                data-search="{{ expense.description|default('')|lower }}">
+
+                                <td>
+
+                                    <div class="expense-name-cell">
+
+                                        <div class="table-icon">
+                                            🧾
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ expense.description }}
+                                            </strong>
+
+                                            <small>
+                                                Expense
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+                                    Other Expenses
+                                </td>
+
+
+                                <td class="amount-cell">
+
+                                    ₹{{ "{:,.2f}".format(expense.amount|float) }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="type-badge">
+
+                                        {{ expense.expense_type|default('One-time') }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ expense.expense_date|default('—') }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="status-badge">
+                                        Recorded
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+
+              
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD OTHER EXPENSE MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="expenseModal"
+    aria-hidden="true">
+
+
+    <div class="modal">
+
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeExpenseButton">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-icon-large">
+            🧾
+        </div>
+
+
+        <div class="modal-heading">
+
+            <span>
+                OTHER EXPENSE
+            </span>
+
+            <h2>
+                Add Other Expense
+            </h2>
+
+            <p>
+                Record an expense that does not belong to
+                Staff, Supplier & Inventory, or Office & Utilities.
+            </p>
+
+        </div>
+
+
+      <form
+    action="{{ url_for('add_expense') }}"
+    method="POST"
+    id="expenseForm">
+
+    <!-- Automatically classified as Other Expenses -->
+    <input
+        type="hidden"
+        name="category"
+        value="Other Expenses">
+
+
+    <!-- EXPENSE NAME -->
+    <div class="form-group">
+
+        <label for="otherExpenseName">
+            Expense Name
+        </label>
+
+        <input
+            type="text"
+            id="otherExpenseName"
+            name="description"
+            placeholder="e.g. Travel, Advertising, Repairs"
+            autocomplete="off"
+            required>
+
+    </div>
+
+
+    <!-- AMOUNT + DATE -->
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label for="otherExpenseAmount">
+                Amount
+            </label>
+
+            <div class="money-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="otherExpenseAmount"
+                    name="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="otherExpenseDate">
+                Expense Date
+            </label>
+
+            <input
+                type="date"
+                id="otherExpenseDate"
+                name="expense_date"
+                required>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXPENSE TYPE -->
+    <div class="form-group">
+
+        <label for="otherExpenseType">
+            Expense Type
+        </label>
+
+        <select
+            id="otherExpenseType"
+            name="expense_type">
+
+            <option value="One-time">
+                One-time
+            </option>
+
+            <option value="Recurring">
+                Recurring
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- NOTES -->
+    <div class="form-group">
+
+        <label for="otherExpenseNotes">
+            Notes
+        </label>
+
+        <textarea
+            id="otherExpenseNotes"
+            name="notes"
+            rows="4"
+            placeholder="Optional notes..."></textarea>
+
+    </div>
+
+
+    <!-- SUBMIT -->
+    <button
+        type="submit"
+        class="modal-submit"
+        id="addOtherExpenseBtn">
+
+        Add Other Expense →
+
+    </button>
+
+</form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function getNumber(id) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+        return 0;
+    }
+
+    const value =
+        parseFloat(element.value);
+
+    if (!Number.isFinite(value)) {
+        return 0;
+    }
+
+    return Math.max(0, value);
+}
+
+
+
+function formatCurrency(value) {
+
+    return "₹" + Number(value).toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+
+function formatShortCurrency(value) {
+
+    return "₹" + Number(value).toLocaleString(
+        "en-IN",
+        {
+            maximumFractionDigits: 0
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   OTHER EXPENSE DATA
+========================================================= */
+
+let otherExpenses = [];
+
+
+
+/* =========================================================
+   CALCULATE EXPENSE ENGINE
+========================================================= */
+
+function calculateExpenseEngine() {
+
+
+    /* STAFF */
+
+    const staff =
+        getNumber("staffSalary");
+
+
+    /* SUPPLIER */
+
+    const inventory =
+        getNumber("inventoryPurchase");
+
+    const rawMaterials =
+        getNumber("rawMaterials");
+
+    const supplierPayments =
+        getNumber("supplierPayments");
+
+
+    const supplierTotal =
+        inventory +
+        rawMaterials +
+        supplierPayments;
+
+
+    /* OFFICE */
+
+    const electricity =
+        getNumber("electricity");
+
+    const internet =
+        getNumber("internet");
+
+    const rent =
+        getNumber("rent");
+
+    const water =
+        getNumber("water");
+
+    const maintenance =
+        getNumber("maintenance");
+
+
+    const officeTotal =
+        electricity +
+        internet +
+        rent +
+        water +
+        maintenance;
+
+
+    /* OTHER */
+
+    const otherTotal =
+        otherExpenses.reduce(
+            function(total, expense) {
+
+                return total +
+                    Number(expense.amount);
+
+            },
+            0
+        );
+
+
+    /* GRAND TOTAL */
+
+    const grandTotal =
+        staff +
+        supplierTotal +
+        officeTotal +
+        otherTotal;
+
+
+    /* OPERATING */
+
+    const operatingTotal =
+        supplierTotal +
+        officeTotal;
+
+
+    /* =====================================================
+       UPDATE TOTALS
+    ====================================================== */
+
+    const supplierElement =
+        document.getElementById(
+            "supplierTotal"
+        );
+
+    if (supplierElement) {
+
+        supplierElement.textContent =
+            formatCurrency(supplierTotal);
+
+    }
+
+
+    const officeElement =
+        document.getElementById(
+            "officeTotal"
+        );
+
+    if (officeElement) {
+
+        officeElement.textContent =
+            formatCurrency(officeTotal);
+
+    }
+
+
+    const otherElement =
+        document.getElementById(
+            "otherTotal"
+        );
+
+    if (otherElement) {
+
+        otherElement.textContent =
+            formatCurrency(otherTotal);
+
+    }
+
+
+    const grandElement =
+        document.getElementById(
+            "grandTotal"
+        );
+
+    if (grandElement) {
+
+        grandElement.textContent =
+            formatCurrency(grandTotal);
+
+    }
+
+
+    /* SUMMARY */
+
+    document.getElementById(
+        "summaryTotal"
+    ).textContent =
+        formatCurrency(grandTotal);
+
+
+    document.getElementById(
+        "summaryOperating"
+    ).textContent =
+        formatCurrency(operatingTotal);
+
+
+    document.getElementById(
+        "summaryOther"
+    ).textContent =
+        formatCurrency(otherTotal);
+
+
+    /* =====================================================
+       CATEGORY VALUES
+    ====================================================== */
+
+    updateCategory(
+        "staff",
+        staff,
+        grandTotal
+    );
+
+
+    updateCategory(
+        "supplier",
+        supplierTotal,
+        grandTotal
+    );
+
+
+    updateCategory(
+        "office",
+        officeTotal,
+        grandTotal
+    );
+
+
+    updateCategory(
+        "other",
+        otherTotal,
+        grandTotal
+    );
+
+
+    /* =====================================================
+       MONTHLY BARS
+    ====================================================== */
+
+    updateMonthlyBar(
+        "monthlyStaffBar",
+        "monthlyStaffAmount",
+        staff,
+        grandTotal
+    );
+
+
+    updateMonthlyBar(
+        "monthlySupplierBar",
+        "monthlySupplierAmount",
+        supplierTotal,
+        grandTotal
+    );
+
+
+    updateMonthlyBar(
+        "monthlyOfficeBar",
+        "monthlyOfficeAmount",
+        officeTotal,
+        grandTotal
+    );
+
+
+    updateMonthlyBar(
+        "monthlyOtherBar",
+        "monthlyOtherAmount",
+        otherTotal,
+        grandTotal
+    );
+
+
+    /* =====================================================
+       AI INSIGHT
+    ====================================================== */
+
+    updateInsight(
+        staff,
+        supplierTotal,
+        officeTotal,
+        otherTotal,
+        grandTotal
+    );
+
+}
+
+
+
+/* =========================================================
+   CATEGORY UPDATE
+========================================================= */
+
+function updateCategory(
+    name,
+    amount,
+    total
+) {
+
+
+    let percentage = 0;
+
+    if (total > 0) {
+
+        percentage =
+            (amount / total) * 100;
+
+    }
+
+
+    const amountElement =
+        document.getElementById(
+            name + "CategoryAmount"
+        );
+
+    if (amountElement) {
+
+        amountElement.textContent =
+            formatCurrency(amount);
+
+    }
+
+
+    const percentageElement =
+        document.getElementById(
+            name + "Percentage"
+        );
+
+    if (percentageElement) {
+
+        percentageElement.textContent =
+            percentage.toFixed(1) +
+            "% of expenses";
+
+    }
+
+
+    const progressElement =
+        document.getElementById(
+            name + "Progress"
+        );
+
+    if (progressElement) {
+
+        progressElement.style.width =
+            Math.min(percentage, 100) + "%";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   MONTHLY BAR
+========================================================= */
+
+function updateMonthlyBar(
+    barId,
+    amountId,
+    amount,
+    total
+) {
+
+
+    let percentage = 0;
+
+    if (total > 0) {
+
+        percentage =
+            (amount / total) * 100;
+
+    }
+
+
+    const bar =
+        document.getElementById(barId);
+
+    if (bar) {
+
+        bar.style.width =
+            Math.min(percentage, 100) + "%";
+
+    }
+
+
+    const amountElement =
+        document.getElementById(amountId);
+
+    if (amountElement) {
+
+        amountElement.textContent =
+            formatShortCurrency(amount);
+
+    }
+
+}
+
+
+
+/* =========================================================
+   AI INSIGHT
+========================================================= */
+
+function updateInsight(
+    staff,
+    supplier,
+    office,
+    other,
+    total
+) {
+
+
+    const title =
+        document.getElementById(
+            "aiInsightTitle"
+        );
+
+    const text =
+        document.getElementById(
+            "aiInsightText"
+        );
+
+
+    if (!title || !text) {
+        return;
+    }
+
+
+    if (total <= 0) {
+
+        title.textContent =
+            "Add expense information to begin analysis.";
+
+        text.textContent =
+            "Your expense engine will automatically analyze spending once values are entered.";
+
+        return;
+    }
+
+
+    const categories = [
+
+        {
+            name: "Staff & Payroll",
+            value: staff
+        },
+
+        {
+            name: "Supplier & Inventory",
+            value: supplier
+        },
+
+        {
+            name: "Office & Utilities",
+            value: office
+        },
+
+        {
+            name: "Other Expenses",
+            value: other
+        }
+
+    ];
+
+
+    categories.sort(
+        function(a, b) {
+
+            return b.value - a.value;
+
+        }
+    );
+
+
+    const highest =
+        categories[0];
+
+
+    const percentage =
+        total > 0
+            ? (highest.value / total) * 100
+            : 0;
+
+
+    title.textContent =
+        highest.name +
+        " is currently your largest expense category.";
+
+
+    text.textContent =
+        highest.name +
+        " represents approximately " +
+        percentage.toFixed(1) +
+        "% of total expenses.";
+
+}
+
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+
+
+function openExpenseModal() {
+
+    if (!expenseModal) {
+        return;
+    }
+
+    expenseModal.classList.add("show");
+
+    expenseModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+
+    const dateInput =
+        document.getElementById(
+            "otherExpenseDate"
+        );
+
+
+    if (
+        dateInput &&
+        !dateInput.value
+    ) {
+
+        const today =
+            new Date()
+                .toISOString()
+                .split("T")[0];
+
+        dateInput.value =
+            today;
+
+    }
+
+}
+
+
+
+function closeExpenseModal() {
+
+    if (!expenseModal) {
+        return;
+    }
+
+    expenseModal.classList.remove("show");
+
+    expenseModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+}
+
+
+
+/* OPEN BUTTONS */
+
+[
+    "openExpenseButton",
+    "openExpenseButton2",
+    "openExpenseButton3"
+].forEach(
+    function(id) {
+
+        const button =
+            document.getElementById(id);
+
+        if (button) {
+
+            button.addEventListener(
+                "click",
+                openExpenseModal
+            );
+
+        }
+
+    }
+);
+
+
+
+/* CLOSE */
+
+const closeExpenseButton =
+    document.getElementById(
+        "closeExpenseButton"
+    );
+
+
+if (closeExpenseButton) {
+
+    closeExpenseButton.addEventListener(
+        "click",
+        closeExpenseModal
+    );
+
+}
+
+
+
+if (expenseModal) {
+
+    expenseModal.addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                expenseModal
+            ) {
+
+                closeExpenseModal();
+
+            }
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   OTHER EXPENSE FORM
+========================================================= */
+
+const expenseForm =
+    document.getElementById(
+        "expenseForm"
+    );
+
+
+if (expenseForm) {
+
+    expenseForm.addEventListener(
+        "submit",
+        function() {
+
+            /*
+             * The actual database save is handled
+             * by Flask /add_expense.
+             *
+             * After successful submission the page
+             * reloads and retrieves the saved expense.
+             */
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   INPUT LISTENERS
+========================================================= */
+
+const engineInputs =
+    document.querySelectorAll(
+        ".expense-engine input[type='number']"
+    );
+
+
+engineInputs.forEach(
+    function(input) {
+
+        input.addEventListener(
+            "input",
+            calculateExpenseEngine
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "expenseSearch"
+    );
+
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        filterExpenses
+    );
+
+}
+
+
+
+function filterExpenses() {
+
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const activeFilter =
+        document.querySelector(
+            ".filter-button.active"
+        );
+
+
+    const filter =
+        activeFilter
+            ? activeFilter.dataset.filter
+            : "all";
+
+
+    const rows =
+        document.querySelectorAll(
+            "#expenseTableBody tr"
+        );
+
+
+    let visibleCount = 0;
+
+
+    rows.forEach(
+        function(row) {
+
+
+            const rowSearch =
+                row.dataset.search || "";
+
+
+            const rowType =
+                row.dataset.type || "";
+
+
+            const matchesSearch =
+                rowSearch.includes(search);
+
+
+            const matchesFilter =
+                filter === "all" ||
+                rowType === filter;
+
+
+            if (
+                matchesSearch &&
+                matchesFilter
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            }
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        }
+    );
+
+
+    const emptyTable =
+        document.getElementById(
+            "emptyTable"
+        );
+
+
+    if (emptyTable) {
+
+        if (visibleCount === 0) {
+
+            emptyTable.classList.add(
+                "show"
+            );
+
+        }
+        else {
+
+            emptyTable.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+
+}
+
+
+
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+
+const filterButtons =
+    document.querySelectorAll(
+        ".filter-button"
+    );
+
+
+filterButtons.forEach(
+    function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+
+                filterButtons.forEach(
+                    function(item) {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                filterExpenses();
+
+            }
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   SAVE ENGINE
+========================================================= */
+
+const saveEngineButton =
+    document.getElementById(
+        "saveEngineButton"
+    );
+
+
+if (saveEngineButton) {
+
+    saveEngineButton.addEventListener(
+        "click",
+        function() {
+
+
+            calculateExpenseEngine();
+
+
+            saveEngineButton.textContent =
+                "✓ Values Updated";
+
+
+            saveEngineButton.classList.add(
+                "saved"
+            );
+
+
+            setTimeout(
+                function() {
+
+                    saveEngineButton.textContent =
+                        "Save Expense Configuration →";
+
+                    saveEngineButton.classList.remove(
+                        "saved"
+                    );
+
+                },
+                2000
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        calculateExpenseEngine();
+
+        filterExpenses();
+
+    }
+);
+
+
+</script>
+
+<script>
+
+/* =====================================================
+   EXPENSE MODAL
+===================================================== */
+
+function openExpenseModal() {
+
+    const modal =
+        document.getElementById("expenseModal");
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.add("show");
+
+    modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+
+    /* Automatically select today's date */
+
+    const dateInput =
+        document.getElementById(
+            "newExpenseDate"
+        );
+
+    if (
+        dateInput &&
+        !dateInput.value
+    ) {
+
+        const today =
+            new Date()
+                .toISOString()
+                .split("T")[0];
+
+        dateInput.value = today;
+
+    }
+
+
+    /* Focus expense name */
+
+    const nameInput =
+        document.getElementById(
+            "newExpenseName"
+        );
+
+    if (nameInput) {
+
+        setTimeout(
+            function() {
+
+                nameInput.focus();
+
+            },
+            100
+        );
+
+    }
+
+}
+
+
+
+function closeExpenseModal() {
+
+    const modal =
+        document.getElementById("expenseModal");
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("show");
+
+    modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+}
+
+
+/* Close when clicking outside */
+
+const expenseModal =
+    document.getElementById(
+        "expenseModal"
+    );
+
+
+if (expenseModal) {
+
+    expenseModal.addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                expenseModal
+            ) {
+
+                closeExpenseModal();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FORM VALIDATION
+===================================================== */
+
+const otherExpenseForm =
+    document.getElementById(
+        "otherExpenseForm"
+    );
+
+
+if (otherExpenseForm) {
+
+    otherExpenseForm.addEventListener(
+        "submit",
+        function(event) {
+
+            const name =
+                document.getElementById(
+                    "newExpenseName"
+                ).value.trim();
+
+
+            const amount =
+                parseFloat(
+                    document.getElementById(
+                        "newExpenseAmount"
+                    ).value
+                );
+
+
+            const date =
+                document.getElementById(
+                    "newExpenseDate"
+                ).value;
+
+
+            if (!name) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please enter an expense name."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                !Number.isFinite(amount) ||
+                amount <= 0
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please enter a valid amount."
+                );
+
+                return;
+
+            }
+
+
+            if (!date) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select an expense date."
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * Allow Flask to receive the form.
+             *
+             * Flask will:
+             * 1. Save the expense
+             * 2. Commit to database
+             * 3. Redirect to /expenses
+             * 4. Recalculate total
+             */
+
+            const button =
+                document.getElementById(
+                    "saveOtherExpenseButton"
+                );
+
+
+            if (button) {
+
+                button.disabled = true;
+
+                button.textContent =
+                    "Saving Expense...";
+
+            }
+
+        }
+    );
+
+}
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("expenseForm");
+    const dateInput = document.getElementById("otherExpenseDate");
+    const submitButton = document.getElementById("addOtherExpenseBtn");
+
+    // Automatically set today's date
+    if (dateInput && !dateInput.value) {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        dateInput.value = `${year}-${month}-${day}`;
+    }
+
+    // Submit normally to Flask
+    if (form) {
+
+        form.addEventListener("submit", function () {
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Adding Expense...";
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+
+</html>

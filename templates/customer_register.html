@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Registration | CashFlow Rescue AI</title>
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/customer_register.css') }}">
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+<style>
+    /* =========================================================
+   CUSTOMER REGISTER
+   CashFlow Rescue AI
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(116, 37, 232, 0.14),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(8, 197, 232, 0.08),
+            transparent 30%
+        ),
+        #030817;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.register-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(90px);
+    opacity: 0.25;
+}
+
+.glow-one {
+    width: 300px;
+    height: 300px;
+    background: #7425e8;
+    top: -150px;
+    right: -80px;
+}
+
+.glow-two {
+    width: 250px;
+    height: 250px;
+    background: #08c5e8;
+    bottom: -120px;
+    left: -100px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.register-header {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+
+    padding: 28px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    text-decoration: none;
+    color: white;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #8127ed;
+    border-radius: 11px;
+
+    color: #08c5e8;
+
+    font-size: 19px;
+
+    background: rgba(8, 197, 232, 0.03);
+
+    box-shadow:
+        0 0 25px rgba(116, 37, 232, 0.08);
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.brand-name span {
+    color: #08c5e8;
+}
+
+.brand-subtitle {
+    color: #8b35ff;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   CHANGE ROLE
+========================================================= */
+
+.back-home {
+    text-decoration: none;
+
+    color: #91a4c3;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    padding: 10px 15px;
+
+    border: 1px solid #223958;
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+}
+
+.back-home:hover {
+    color: white;
+
+    border-color: #7425e8;
+
+    background: rgba(116, 37, 232, 0.08);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.register-container {
+    width: min(620px, 92%);
+
+    margin: 35px auto 80px;
+
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.register-badge {
+    display: inline-block;
+
+    color: #08c5e8;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.register-container h1 {
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+.register-container h1 span {
+    color: #08c5e8;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.register-description {
+    color: #8193b1;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    max-width: 520px;
+
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+========================================================= */
+
+.register-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8, 23, 45, 0.98),
+            rgba(5, 17, 35, 0.98)
+        );
+
+    border: 1px solid #20395c;
+
+    border-radius: 18px;
+
+    padding: 34px 38px 30px;
+
+    text-align: left;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.30);
+
+    position: relative;
+}
+
+
+/* =========================================================
+   CUSTOMER ICON
+========================================================= */
+
+.customer-icon {
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: rgba(116, 37, 232, 0.10);
+
+    border: 1px solid rgba(116, 37, 232, 0.35);
+
+    color: #b26cff;
+
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.register-card h2 {
+    text-align: center;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.card-description {
+    text-align: center;
+
+    color: #7185a5;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   FLASH MESSAGES
+========================================================= */
+
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    padding: 12px 14px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.flash-message.success {
+    color: #35e99a;
+
+    background: rgba(46, 232, 140, 0.08);
+
+    border: 1px solid rgba(46, 232, 140, 0.20);
+}
+
+.flash-message.error {
+    color: #ff7180;
+
+    background: rgba(255, 89, 109, 0.08);
+
+    border: 1px solid rgba(255, 89, 109, 0.20);
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#customerRegisterForm {
+    width: 100%;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #aebbd0;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   INPUT WRAPPER
+========================================================= */
+
+.input-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   INPUT ICON
+========================================================= */
+
+.input-icon {
+    position: absolute;
+
+    left: 14px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.input-wrapper input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 45px;
+
+    background: #041125;
+
+    border: 1px solid #29405e;
+
+    border-radius: 9px;
+
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #5e708b;
+}
+
+.input-wrapper input:hover {
+    border-color: #365474;
+}
+
+.input-wrapper input:focus {
+    border-color: #7425e8;
+
+    box-shadow:
+        0 0 0 3px rgba(116, 37, 232, 0.08);
+}
+
+
+/* =========================================================
+   PASSWORD BUTTON
+========================================================= */
+
+.show-password {
+    position: absolute;
+
+    right: 8px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #8396b5;
+
+    cursor: pointer;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.show-password:hover {
+    color: white;
+
+    background: rgba(116, 37, 232, 0.10);
+}
+
+
+/* =========================================================
+   TERMS
+========================================================= */
+
+.terms-row {
+    margin: 5px 0 20px;
+}
+
+.terms {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #8193b1;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.terms input {
+    width: 15px;
+
+    height: 15px;
+
+    accent-color: #7425e8;
+
+    cursor: pointer;
+}
+
+.terms a {
+    color: #9d55ff;
+
+    text-decoration: none;
+}
+
+.terms a:hover {
+    color: #c08aff;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+========================================================= */
+
+.register-button {
+    width: 100%;
+
+    height: 49px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d20e8,
+            #8127ed
+        );
+
+    color: white;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    box-shadow:
+        0 8px 25px rgba(116, 37, 232, 0.16);
+}
+
+.register-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 12px 30px rgba(116, 37, 232, 0.28);
+}
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   LOGIN LINK
+========================================================= */
+
+.login-link {
+    text-align: center;
+
+    color: #7185a5;
+
+    font-size: 13px;
+
+    margin-top: 22px;
+}
+
+.login-link a {
+    color: #9d55ff;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    margin-left: 4px;
+}
+
+.login-link a:hover {
+    color: #c08aff;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .register-header {
+        width: 90%;
+
+        padding: 22px 0;
+    }
+
+    .register-container {
+        width: 92%;
+
+        margin-top: 25px;
+    }
+
+    .register-container h1 {
+        font-size: 31px;
+    }
+
+    .register-description {
+        font-size: 13px;
+    }
+
+    .register-card {
+        padding: 28px 24px 25px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .register-header {
+        align-items: flex-start;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .back-home {
+        font-size: 11px;
+
+        padding: 8px 10px;
+    }
+
+    .register-container h1 {
+        font-size: 27px;
+    }
+
+    .register-card {
+        padding: 25px 18px 22px;
+
+        border-radius: 14px;
+    }
+
+    .customer-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .register-card h2 {
+        font-size: 19px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .input-wrapper input {
+        height: 46px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+
+<div class="register-page">
+
+
+    <!-- =========================================
+         BACKGROUND EFFECTS
+    ========================================== -->
+
+    <div class="glow glow-one"></div>
+
+    <div class="glow glow-two"></div>
+
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="register-header">
+
+
+        <!-- BRAND -->
+
+        <a href="{{ url_for('home') }}"
+           class="brand">
+
+
+            <div class="brand-icon">
+                ◆
+            </div>
+
+
+            <div>
+
+                <div class="brand-name">
+                    Cash<span>Flow</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Rescue AI
+                </div>
+
+            </div>
+
+
+        </a>
+
+
+
+        <!-- CHANGE ROLE -->
+
+        <a href="{{ url_for('role_selection') }}"
+           class="back-home">
+
+            ← Change Role
+
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =========================================
+         REGISTER CONTENT
+    ========================================== -->
+
+    <main class="register-container">
+
+
+        <!-- BADGE -->
+
+        <div class="register-badge">
+
+            CUSTOMER REGISTRATION
+
+        </div>
+
+
+
+        <!-- TITLE -->
+
+        <h1>
+
+            Create Your <span>Account</span>
+
+        </h1>
+
+
+
+        <p class="register-description">
+
+            Create your account to access your business
+            cash-flow workspace and financial insights.
+
+        </p>
+
+
+
+        <!-- =========================================
+             REGISTER CARD
+        ========================================== -->
+
+        <div class="register-card">
+
+
+            <!-- ICON -->
+
+            <div class="customer-icon">
+
+                ♟
+
+            </div>
+
+
+
+            <h2>
+
+                Create Customer Account
+
+            </h2>
+
+
+
+            <p class="card-description">
+
+                Enter your details to create your account.
+
+            </p>
+
+
+
+            <!-- =====================================
+                 FLASH MESSAGES
+            ====================================== -->
+
+            {% with messages = get_flashed_messages(
+                with_categories=true
+            ) %}
+
+                {% if messages %}
+
+                    <div class="flash-messages">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- =====================================
+                 REGISTER FORM
+            ====================================== -->
+
+            <form
+                action="{{ url_for('customer_register') }}"
+                method="POST"
+                id="customerRegisterForm">
+
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+
+                        Full Name
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            👤
+
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            ✉
+
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+
+                        Phone Number
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            ☎
+
+                        </span>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COMPANY -->
+
+                <div class="form-group">
+
+                    <label for="company_name">
+
+                        Company Name
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            🏢
+
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="company_name"
+                            name="company_name"
+                            placeholder="Enter your company name"
+                            autocomplete="organization">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            🔒
+
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required>
+
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword('password', this)">
+
+                            👁
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+
+                        Confirm Password
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+
+                            🔒
+
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required>
+
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword('confirm_password', this)">
+
+                            👁
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TERMS -->
+
+                <div class="terms-row">
+
+
+                    <label class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+
+                        <span>
+
+                            I agree to the
+                            
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-button">
+
+                    Create Account →
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="{{ url_for('customer_login') }}">
+
+                    Sign In
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+function togglePassword(
+    inputId,
+    button
+) {
+
+    const input =
+        document.getElementById(inputId);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.textContent = "🙈";
+
+    }
+    else {
+
+        input.type = "password";
+
+        button.textContent = "👁";
+
+    }
+
+}
+
+
+
+/* =========================================
+   PASSWORD VALIDATION
+========================================= */
+
+document
+    .getElementById("customerRegisterForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            const confirmPassword =
+                document.getElementById(
+                    "confirm_password"
+                ).value;
+
+
+            if (password !== confirmPassword) {
+
+                event.preventDefault();
+
+                alert(
+                    "Passwords do not match."
+                );
+
+                return;
+
+            }
+
+
+            if (password.length < 6) {
+
+                event.preventDefault();
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

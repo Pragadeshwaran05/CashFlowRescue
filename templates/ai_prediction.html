@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Prediction | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/ai_prediction.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    {% include "components/sidebar.html" %}
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+
+            <div>
+
+                <div class="page-label">
+                    AI / PREDICTION
+                </div>
+
+                <h1>
+                    AI Prediction
+                </h1>
+
+                <p>
+                    Enter your business financial data to predict
+                    cash-flow risk and future cash position.
+                </p>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             INPUT SECTION
+        ================================================== -->
+
+        <section class="prediction-card">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Business Financial Inputs
+                    </h2>
+
+                    <p>
+                        Enter the latest financial information
+                        for your business.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-badge">
+                    🧠 ML MODEL
+                </div>
+
+            </div>
+
+
+
+           <form
+    action="{{ url_for('ai_prediction') }}"
+    method="POST"
+    id="predictionForm">
+
+
+    <!-- INCOME -->
+
+    <div class="form-group">
+
+        <label for="income">
+            Total Income
+        </label>
+
+        <div class="input-wrapper">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="income"
+                name="income"
+                placeholder="50000"
+                value="{{ form_data.income }}"
+
+                min="0"
+                step="0.01"
+                required>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EXPENSES -->
+
+    <div class="form-group">
+
+        <label for="expenses">
+            Total Expenses
+        </label>
+
+        <div class="input-wrapper">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="expenses"
+                name="expenses"
+                placeholder="30000"
+                    value="{{ form_data.expenses }}"
+
+                min="0"
+                step="0.01"
+                required>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RECEIVABLES -->
+
+    <div class="form-group">
+
+        <label for="receivables">
+            Receivables
+        </label>
+
+        <div class="input-wrapper">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="receivables"
+                name="receivables"
+                placeholder="12000"
+                    value="{{ form_data.receivables }}"
+
+                min="0"
+                step="0.01"
+                required>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PAYABLES -->
+
+    <div class="form-group">
+
+        <label for="payables">
+            Payables
+        </label>
+
+        <div class="input-wrapper">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="payables"
+                name="payables"
+                placeholder="8000"
+                    value="{{ form_data.payables }}"
+
+                min="0"
+                step="0.01"
+                required>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CASH BALANCE -->
+
+    <div class="form-group">
+
+        <label for="cash_balance">
+            Current Cash Balance
+        </label>
+
+        <div class="input-wrapper">
+
+            <span>₹</span>
+
+            <input
+                type="number"
+                id="cash_balance"
+                name="cash_balance"
+                placeholder="22000"
+                    value="{{ form_data.cash_balance }}"
+
+                min="0"
+                step="0.01"
+                required>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BUTTON -->
+
+    <div class="form-actions">
+
+        <button
+            type="submit"
+            class="predict-button">
+
+            🧠 Generate AI Prediction
+
+        </button>
+
+    </div>
+
+
+</form>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             RESULTS
+        ================================================== -->
+
+       {% if prediction %}
+
+<section class="results-section">
+
+
+    <!-- ================================
+         RISK RESULT
+    ================================= -->
+
+    <div class="result-card risk-result">
+
+        <div class="result-icon">
+
+            {% if prediction.risk_code == 0 %}
+
+                🟢
+
+            {% elif prediction.risk_code == 1 %}
+
+                🟡
+
+            {% else %}
+
+                🔴
+
+            {% endif %}
+
+        </div>
+
+
+        <div>
+
+            <span class="result-label">
+                CASH FLOW RISK
+            </span>
+
+
+            <h2>
+
+                {{ prediction.risk_level }}
+
+            </h2>
+
+
+            <p>
+
+                Risk prediction generated by
+                your trained Random Forest model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================
+         CONFIDENCE RESULT
+    ================================= -->
+
+    <div class="result-card forecast-result">
+
+        <div class="result-icon">
+
+            🎯
+
+        </div>
+
+
+        <div>
+
+            <span class="result-label">
+                MODEL CONFIDENCE
+            </span>
+
+
+            <h2>
+
+                {{ prediction.confidence }}%
+
+            </h2>
+
+
+            <p>
+
+                Confidence score returned by
+                the trained ML model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+{% endif %}
+
+
+
+        <!-- =================================================
+             FORECAST TABLE
+        ================================================== -->
+
+        {% if forecast %}
+
+        <section class="forecast-card">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Cash Flow Forecast
+                    </h2>
+
+                    <p>
+                        Predicted cash position for the next
+                        seven days.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="forecast-table-wrapper">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DAY
+                            </th>
+
+                            <th>
+                                PREDICTED CASH
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for item in forecast %}
+
+                        <tr>
+
+                            <td>
+                                Day {{ loop.index }}
+                            </td>
+
+                            <td class="forecast-value">
+                                ₹{{ "{:,.2f}".format(item|float) }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- INFO -->
+
+        <div class="model-info">
+
+            <span>
+                🧠
+            </span>
+
+            <p>
+                Predictions are generated using the trained
+                CashFlow Rescue AI machine-learning models.
+            </p>
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

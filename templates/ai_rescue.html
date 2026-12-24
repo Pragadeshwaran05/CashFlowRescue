@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Rescue Plan | CashFlow Rescue AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/ai_rescue.css') }}"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+     <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+</head>
+
+
+<body>
+
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+{% include "components/sidebar.html" %}
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <div class="rescue-page">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="rescue-header">
+
+                <div>
+
+                    <div class="page-label">
+                        AI-POWERED FINANCIAL RECOVERY
+                    </div>
+
+                    <h1>
+                        AI Rescue <span>Plan</span>
+                    </h1>
+
+                    <p>
+                        AI has analyzed your current financial data
+                        and generated a prioritized recovery strategy.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-status">
+
+                    <span class="status-dot"></span>
+
+                    AI ANALYSIS READY
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 FINANCIAL SITUATION
+            ================================================== -->
+
+            <section class="situation-card">
+
+
+                <div class="situation-left">
+
+                    <div class="ai-orb">
+                        ✦
+                    </div>
+
+
+                    <div>
+
+                        <div class="small-label">
+                            AI DIAGNOSIS
+                        </div>
+
+
+                        <h2>
+
+                            {% if risk_level == "HIGH" %}
+
+                                Immediate cash intervention required
+
+                            {% elif risk_level == "MEDIUM" %}
+
+                                Cash pressure detected
+
+                            {% else %}
+
+                                Cash position is currently stable
+
+                            {% endif %}
+
+                        </h2>
+
+
+                        <p>
+
+                            {% if shortage_days is not none and shortage_days > 0 %}
+
+                                Based on your current cash burn,
+                                the available cash runway is approximately
+                                <strong>
+                                    {{ "{:,.1f}".format(shortage_days) }} days
+                                </strong>.
+
+                            {% else %}
+
+                                Your current cash position does not
+                                indicate an immediate shortage window.
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="shortage-box">
+
+                    <span>
+                        PROJECTED CASH GAP
+                    </span>
+
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(
+                            shortage_amount or 0
+                        ) }}
+                    </strong>
+
+
+                    <small>
+
+                        {% if shortage_amount > 0 %}
+
+                            Potential 30-day shortage
+
+                        {% else %}
+
+                            No projected 30-day gap
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 RESCUE IMPACT
+            ================================================== -->
+
+            <section class="impact-grid">
+
+
+                <!-- CURRENT CASH -->
+
+                <div class="impact-card">
+
+                    <span class="impact-icon green">
+                        ₹
+                    </span>
+
+                    <div>
+
+                        <span class="impact-label">
+                            CURRENT CASH
+                        </span>
+
+                        <h3>
+                            ₹{{ "{:,.2f}".format(
+                                current_cash or 0
+                            ) }}
+                        </h3>
+
+                        <p>
+                            Available liquidity
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACTION COUNT -->
+
+                <div class="impact-card">
+
+                    <span class="impact-icon purple">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <span class="impact-label">
+                            ACTIONS RECOMMENDED
+                        </span>
+
+                        <h3>
+                            {{ recommendations|length }}
+                        </h3>
+
+                        <p>
+                            Prioritized by ML
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RECEIVABLES -->
+
+                <div class="impact-card">
+
+                    <span class="impact-icon orange">
+                        ↑
+                    </span>
+
+                    <div>
+
+                        <span class="impact-label">
+                            RECOVERABLE CASH
+                        </span>
+
+                        <h3>
+                            ₹{{ "{:,.2f}".format(
+                                receivables or 0
+                            ) }}
+                        </h3>
+
+                        <p>
+                            Outstanding customer payments
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RUNWAY -->
+
+                <div class="impact-card">
+
+                    <span class="impact-icon cyan">
+                        ⏱
+                    </span>
+
+                    <div>
+
+                        <span class="impact-label">
+                            CASH RUNWAY
+                        </span>
+
+                        <h3>
+
+                            {% if cash_runway_days >= 999 %}
+
+                                Stable
+
+                            {% else %}
+
+                                {{ "{:,.1f}".format(
+                                    cash_runway_days or 0
+                                ) }}
+                                days
+
+                            {% endif %}
+
+                        </h3>
+
+                        <p>
+                            Based on current cash burn
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 MAIN RESCUE PLAN
+            ================================================== -->
+
+            <section class="rescue-section">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <div class="section-label">
+                            ML + AI RECOMMENDATIONS
+                        </div>
+
+                        <h2>
+                            Your AI Rescue Strategy
+                        </h2>
+
+                        <p>
+                            These actions are based on your live
+                            financial position and ML recommendations.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="regenerate-btn"
+                        onclick="regeneratePlan()"
+                    >
+
+                        ↻ Refresh Analysis
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DYNAMIC RECOMMENDATIONS
+                ================================================== -->
+
+                {% if recommendations %}
+
+
+                    {% for item in recommendations %}
+
+
+                        <div
+                            class="rescue-action
+                            {% if loop.index == 1 %}
+                                high
+                            {% elif loop.index == 2 %}
+                                medium
+                            {% else %}
+                                low
+                            {% endif %}
+                            "
+                        >
+
+
+                            <!-- NUMBER -->
+
+                            <div class="action-number">
+                                {{ loop.index }}
+                            </div>
+
+
+
+                            <!-- ICON -->
+
+                            <div class="action-icon
+                                {% if loop.index == 1 %}
+                                    purple
+                                {% elif loop.index == 2 %}
+                                    cyan
+                                {% else %}
+                                    green
+                                {% endif %}
+                            ">
+
+                                {% if "collection" in item.title|lower %}
+
+                                    👤
+
+                                {% elif "supplier" in item.title|lower %}
+
+                                    📦
+
+                                {% elif "expense" in item.title|lower
+                                   or "spending" in item.title|lower %}
+
+                                    ₹
+
+                                {% elif "payroll" in item.title|lower %}
+
+                                    👥
+
+                                {% else %}
+
+                                    ✦
+
+                                {% endif %}
+
+                            </div>
+
+
+
+                            <!-- CONTENT -->
+
+                            <div class="action-content">
+
+
+                                <div class="action-top">
+
+
+                                    <div>
+
+                                        <span
+                                            class="
+                                            priority
+                                            {% if loop.index == 1 %}
+                                                high
+                                            {% elif loop.index == 2 %}
+                                                medium
+                                            {% else %}
+                                                low
+                                            {% endif %}
+                                            "
+                                        >
+
+                                            {% if loop.index == 1 %}
+
+                                                HIGH PRIORITY
+
+                                            {% elif loop.index == 2 %}
+
+                                                MEDIUM PRIORITY
+
+                                            {% else %}
+
+                                                PRIORITY
+
+                                            {% endif %}
+
+                                        </span>
+
+
+                                        <h3>
+                                            {{ item.title }}
+                                        </h3>
+
+                                    </div>
+
+
+                                    <div class="cash-impact">
+
+                                        {{ item.confidence }}%
+                                        confidence
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <p>
+
+                                    {{ item.reason }}
+
+                                </p>
+
+
+
+                                <!-- WHY AI -->
+
+                                <div class="why-ai">
+
+                                    <span>
+                                        ✦ WHY AI RECOMMENDS THIS
+                                    </span>
+
+                                    <p>
+
+                                        {{ item.action }}
+
+                                    </p>
+
+                                </div>
+
+
+
+                                <!-- IMPACT -->
+
+                                <div class="action-footer">
+
+
+                                    <span class="deadline">
+
+                                        Expected impact:
+                                        {{ item.impact }}
+
+                                    </span>
+
+
+                                    <button
+                                        type="button"
+                                        class="action-btn"
+                                        onclick="startAction(
+                                            '{{ item.title|e }}'
+                                        )"
+                                    >
+
+                                        Start Action →
+
+                                    </button>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <div class="empty-plan">
+
+                        <div>
+                            ✓
+                        </div>
+
+                        <strong>
+                            No urgent rescue actions detected
+                        </strong>
+
+                        <p>
+                            Continue monitoring your financial position.
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 FINANCIAL RECOVERY SCENARIO
+            ================================================== -->
+
+            <section class="recovery-scenario">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <div class="section-label">
+                            RECOVERY SCENARIO
+                        </div>
+
+                        <h2>
+                            Potential cash improvement
+                        </h2>
+
+                        <p>
+                            A simple scenario showing where additional
+                            liquidity could come from.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="impact-grid">
+
+
+                    <!-- RECEIVABLE RECOVERY -->
+
+                    <div class="impact-card">
+
+                        <span class="impact-icon green">
+                            ↑
+                        </span>
+
+                        <div>
+
+                            <span class="impact-label">
+                                RECEIVABLE RECOVERY
+                            </span>
+
+                            <h3 class="positive">
+                                +₹{{ "{:,.2f}".format(
+                                    receivables or 0
+                                ) }}
+                            </h3>
+
+                            <p>
+                                Outstanding customer payments
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PAYMENT DEFERRAL -->
+
+                    <div class="impact-card">
+
+                        <span class="impact-icon purple">
+                            📅
+                        </span>
+
+                        <div>
+
+                            <span class="impact-label">
+                                PAYABLES DUE SOON
+                            </span>
+
+                            <h3 class="positive">
+                                ₹{{ "{:,.2f}".format(
+                                    payables_due_30d or 0
+                                ) }}
+                            </h3>
+
+                            <p>
+                                Potential short-term cash preservation
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EXPENSE REDUCTION -->
+
+                    <div class="impact-card">
+
+                        <span class="impact-icon orange">
+                            ↓
+                        </span>
+
+                        <div>
+
+                            <span class="impact-label">
+                                10% COST REDUCTION
+                            </span>
+
+                            <h3 class="positive">
+
+                                +₹{{ "{:,.2f}".format(
+                                    (total_outflows or 0) * 0.10
+                                ) }}
+
+                            </h3>
+
+                            <p>
+                                Example monthly saving target
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- NET POSITION -->
+
+                    <div class="impact-card">
+
+                        <span class="impact-icon cyan">
+                            ₹
+                        </span>
+
+                        <div>
+
+                            <span class="impact-label">
+                                NET CASH POSITION
+                            </span>
+
+                            <h3
+                                class="
+                                {% if net_cash_flow >= 0 %}
+                                    positive
+                                {% else %}
+                                    negative
+                                {% endif %}
+                                "
+                            >
+
+                                ₹{{ "{:,.2f}".format(
+                                    net_cash_flow or 0
+                                ) }}
+
+                            </h3>
+
+                            <p>
+                                Current inflows minus outflows
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 AI RESCUE SUMMARY
+            ================================================== -->
+
+            <section class="ai-summary">
+
+
+                <div class="summary-ai-icon">
+                    🤖
+                </div>
+
+
+                <div class="summary-content">
+
+                    <span>
+                        AI RESCUE SUMMARY
+                    </span>
+
+
+                    <h2>
+
+                        {% if risk_level == "HIGH" %}
+
+                            Immediate corrective action is recommended.
+
+                        {% elif risk_level == "MEDIUM" %}
+
+                            Preventive action can reduce future cash pressure.
+
+                        {% else %}
+
+                            Maintain your current cash discipline.
+
+                        {% endif %}
+
+                    </h2>
+
+
+                    <p>
+
+                        Your current cash is
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                current_cash or 0
+                            ) }}
+                        </strong>,
+
+                        with
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                receivables or 0
+                            ) }}
+                        </strong>
+                        in outstanding receivables and
+
+                        <strong>
+                            ₹{{ "{:,.2f}".format(
+                                payables or 0
+                            ) }}
+                        </strong>
+                        in outstanding payables.
+
+                        The recommended actions above are prioritized
+                        according to the current financial signals.
+
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    onclick="acceptPlan()"
+                    class="accept-btn"
+                >
+
+                    Accept Rescue Plan →
+
+                </button>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+function startAction(actionName) {
+
+    alert(
+        "Rescue action selected:\n\n" +
+        actionName +
+        "\n\n" +
+        "This action can be connected to Action Tracking."
+    );
+
+}
+
+
+function regeneratePlan() {
+
+    window.location.reload();
+
+}
+
+
+function acceptPlan() {
+
+    alert(
+        "Rescue Plan accepted.\n\n" +
+        "The recommended actions can now be tracked."
+    );
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

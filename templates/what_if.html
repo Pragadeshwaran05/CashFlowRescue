@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>What-If Simulator | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/what_if.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+</head>
+
+
+<body>
+
+<div class="app-layout">
+
+{% include "components/sidebar.html" %}
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+   <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="page-header">
+
+            <div>
+
+                <div class="page-label">
+                    FINANCIAL SCENARIO ANALYSIS
+                </div>
+
+                <h1>
+                    What-If <span>Simulator</span>
+                </h1>
+
+                <p>
+                    Test different business scenarios and see how
+                    they could affect your future cash flow.
+                </p>
+
+            </div>
+
+
+            <div class="simulation-status">
+
+                <span class="status-dot"></span>
+
+                SIMULATION MODE
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             SIMULATOR
+        ================================================== -->
+
+        <section class="simulator-layout">
+
+
+            <!-- =================================================
+                 LEFT SIDE - CONTROLS
+            ================================================== -->
+
+            <div class="scenario-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <div class="section-label">
+                            SCENARIO BUILDER
+                        </div>
+
+                        <h2>
+                            Change Your Assumptions
+                        </h2>
+
+                        <p>
+                            Adjust one or more variables to
+                            simulate a possible business situation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- QUICK SCENARIOS -->
+
+                <div class="quick-section">
+
+                    <span class="field-label">
+                        QUICK SCENARIOS
+                    </span>
+
+
+                    <div class="quick-grid">
+
+                        <button
+                            class="quick-btn"
+                            onclick="setScenario('salesDown')">
+
+                            <span>📉</span>
+
+                            Sales ↓ 20%
+
+                        </button>
+
+
+                        <button
+                            class="quick-btn"
+                            onclick="setScenario('salesUp')">
+
+                            <span>📈</span>
+
+                            Sales ↑ 20%
+
+                        </button>
+
+
+                        <button
+                            class="quick-btn"
+                            onclick="setScenario('expensesUp')">
+
+                            <span>💸</span>
+
+                            Expenses ↑ 15%
+
+                        </button>
+
+
+                        <button
+                            class="quick-btn"
+                            onclick="setScenario('expensesDown')">
+
+                            <span>💰</span>
+
+                            Expenses ↓ 15%
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REVENUE -->
+
+                <div class="control-group">
+
+                    <div class="control-header">
+
+                        <label>
+                            Monthly Revenue Change
+                        </label>
+
+                        <strong id="revenueValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <input
+                        type="range"
+                        id="revenueSlider"
+                        min="-50"
+                        max="50"
+                        value="0"
+                        oninput="updateSimulation()"
+                    >
+
+
+                    <div class="range-labels">
+
+                        <span>
+                            -50%
+                        </span>
+
+                        <span>
+                            No Change
+                        </span>
+
+                        <span>
+                            +50%
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EXPENSE -->
+
+                <div class="control-group">
+
+                    <div class="control-header">
+
+                        <label>
+                            Monthly Expense Change
+                        </label>
+
+                        <strong id="expenseValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <input
+                        type="range"
+                        id="expenseSlider"
+                        min="-50"
+                        max="50"
+                        value="0"
+                        oninput="updateSimulation()"
+                    >
+
+
+                    <div class="range-labels">
+
+                        <span>
+                            -50%
+                        </span>
+
+                        <span>
+                            No Change
+                        </span>
+
+                        <span>
+                            +50%
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COLLECTION -->
+
+                <div class="control-group">
+
+                    <div class="control-header">
+
+                        <label>
+                            Customer Collection Delay
+                        </label>
+
+                        <strong id="delayValue">
+                            0 Days
+                        </strong>
+
+                    </div>
+
+
+                    <input
+                        type="range"
+                        id="delaySlider"
+                        min="0"
+                        max="30"
+                        value="0"
+                        oninput="updateSimulation()"
+                    >
+
+
+                    <div class="range-labels">
+
+                        <span>
+                            0 Days
+                        </span>
+
+                        <span>
+                            15 Days
+                        </span>
+
+                        <span>
+                            30 Days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- VENDOR -->
+
+                <div class="control-group">
+
+                    <div class="control-header">
+
+                        <label>
+                            Vendor Payment Delay
+                        </label>
+
+                        <strong id="vendorValue">
+                            0 Days
+                        </strong>
+
+                    </div>
+
+
+                    <input
+                        type="range"
+                        id="vendorSlider"
+                        min="0"
+                        max="30"
+                        value="0"
+                        oninput="updateSimulation()"
+                    >
+
+
+                    <div class="range-labels">
+
+                        <span>
+                            0 Days
+                        </span>
+
+                        <span>
+                            15 Days
+                        </span>
+
+                        <span>
+                            30 Days
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    class="simulate-btn"
+                    onclick="runSimulation()">
+
+                    ✦ Run AI Simulation
+
+                </button>
+
+
+                <button
+                    class="reset-btn"
+                    onclick="resetSimulation()">
+
+                    Reset Scenario
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDE - RESULT
+            ================================================== -->
+
+            <div class="result-panel">
+
+
+                <div class="result-header">
+
+                    <div>
+
+                        <div class="section-label">
+                            SIMULATION RESULT
+                        </div>
+
+                        <h2>
+                            Projected Cash Position
+                        </h2>
+
+                    </div>
+
+
+                    <span class="scenario-badge"
+                          id="scenarioBadge">
+
+                        BASELINE
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- RESULT CARDS -->
+
+                <div class="result-cards">
+
+
+                    <div class="result-card">
+
+                        <span>
+                            CURRENT CASH
+                        </span>
+
+                        <strong>
+                            ₹8,75,000
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <span>
+                            PROJECTED CASH
+                        </span>
+
+                        <strong
+                            id="projectedCash"
+                            class="green">
+
+                            ₹8,75,000
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <span>
+                            CASH CHANGE
+                        </span>
+
+                        <strong
+                            id="cashChange">
+
+                            ₹0
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CASH VISUAL -->
+
+                <div class="cash-comparison">
+
+                    <div class="comparison-title">
+
+                        <span>
+                            CASH POSITION
+                        </span>
+
+                        <span id="riskLabel"
+                              class="safe">
+
+                            HEALTHY
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="comparison-bars">
+
+
+                        <div class="comparison-row">
+
+                            <span>
+                                Current
+                            </span>
+
+                            <div class="comparison-track">
+
+                                <div
+                                    class="comparison-fill current-fill"
+                                    style="width: 70%;">
+
+                                </div>
+
+                            </div>
+
+                            <strong>
+                                ₹8.75L
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="comparison-row">
+
+                            <span>
+                                Simulated
+                            </span>
+
+                            <div class="comparison-track">
+
+                                <div
+                                    id="simulatedBar"
+                                    class="comparison-fill simulated-fill"
+                                    style="width: 70%;">
+
+                                </div>
+
+                            </div>
+
+                            <strong id="simulatedAmount">
+                                ₹8.75L
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     AI INTERPRETATION
+                ================================================== -->
+
+                <div class="ai-result">
+
+                    <div class="result-ai-icon">
+                        ✦
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            AI INTERPRETATION
+                        </span>
+
+                        <h3 id="aiTitle">
+                            Current scenario is financially stable.
+                        </h3>
+
+                        <p id="aiMessage">
+                            No major changes have been introduced.
+                            Your current cash position remains healthy.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     IMPACT DETAILS
+                ================================================== -->
+
+                <div class="impact-section">
+
+                    <div class="impact-heading">
+
+                        <h3>
+                            Scenario Impact
+                        </h3>
+
+                        <span>
+                            AI ANALYZED
+                        </span>
+
+                    </div>
+
+
+                    <div class="impact-list">
+
+
+                        <div class="impact-item">
+
+                            <span class="impact-icon">
+                                📈
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Revenue Impact
+                                </strong>
+
+                                <p id="revenueImpact">
+                                    No change
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="impact-item">
+
+                            <span class="impact-icon">
+                                💸
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Expense Impact
+                                </strong>
+
+                                <p id="expenseImpact">
+                                    No change
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="impact-item">
+
+                            <span class="impact-icon">
+                                👥
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Customer Collections
+                                </strong>
+
+                                <p id="collectionImpact">
+                                    No delay
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="impact-item">
+
+                            <span class="impact-icon">
+                                🏢
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Vendor Payments
+                                </strong>
+
+                                <p id="vendorImpact">
+                                    No delay
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RECOMMENDATION -->
+
+                <div class="recommendation"
+                     id="recommendation">
+
+                    <span>
+                        ✦ AI RECOMMENDATION
+                    </span>
+
+                    <p>
+                        Try different scenarios to understand
+                        how business decisions could affect your
+                        future cash position.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SAVED SCENARIOS
+        ================================================== -->
+
+        <section class="saved-section">
+
+            <div class="saved-heading">
+
+                <div>
+
+                    <div class="section-label">
+                        SCENARIO HISTORY
+                    </div>
+
+                    <h2>
+                        Recent Simulations
+                    </h2>
+
+                </div>
+
+
+                <span>
+                    Your last scenarios
+                </span>
+
+            </div>
+
+
+            <div class="scenario-history">
+
+
+                <div class="history-item">
+
+                    <div class="history-icon red">
+                        📉
+                    </div>
+
+                    <div class="history-content">
+
+                        <strong>
+                            Sales decrease by 20%
+                        </strong>
+
+                        <span>
+                            Simulated today
+                        </span>
+
+                    </div>
+
+                    <div class="history-result danger">
+                        -₹1,75,000
+                    </div>
+
+                    <button>
+                        View
+                    </button>
+
+                </div>
+
+
+
+                <div class="history-item">
+
+                    <div class="history-icon green">
+                        💰
+                    </div>
+
+                    <div class="history-content">
+
+                        <strong>
+                            Expenses decrease by 15%
+                        </strong>
+
+                        <span>
+                            Simulated yesterday
+                        </span>
+
+                    </div>
+
+                    <div class="history-result positive">
+                        +₹1,47,000
+                    </div>
+
+                    <button>
+                        View
+                    </button>
+
+                </div>
+
+
+
+                <div class="history-item">
+
+                    <div class="history-icon orange">
+                        👥
+                    </div>
+
+                    <div class="history-content">
+
+                        <strong>
+                            Customer payments delayed by 10 days
+                        </strong>
+
+                        <span>
+                            Simulated 2 days ago
+                        </span>
+
+                    </div>
+
+                    <div class="history-result danger">
+                        -₹92,000
+                    </div>
+
+                    <button>
+                        View
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   SIMULATION VALUES
+===================================================== */
+
+const baseCash = 875000;
+const baseMonthlyRevenue = 1245000;
+const baseMonthlyExpenses = 980000;
+
+
+/* =====================================================
+   QUICK SCENARIOS
+===================================================== */
+
+function setScenario(type) {
+
+    const revenueSlider =
+        document.getElementById("revenueSlider");
+
+    const expenseSlider =
+        document.getElementById("expenseSlider");
+
+    const delaySlider =
+        document.getElementById("delaySlider");
+
+    const vendorSlider =
+        document.getElementById("vendorSlider");
+
+
+    revenueSlider.value = 0;
+    expenseSlider.value = 0;
+    delaySlider.value = 0;
+    vendorSlider.value = 0;
+
+
+    if (type === "salesDown") {
+
+        revenueSlider.value = -20;
+
+    }
+
+    if (type === "salesUp") {
+
+        revenueSlider.value = 20;
+
+    }
+
+    if (type === "expensesUp") {
+
+        expenseSlider.value = 15;
+
+    }
+
+    if (type === "expensesDown") {
+
+        expenseSlider.value = -15;
+
+    }
+
+
+    updateSimulation();
+
+    runSimulation();
+
+}
+
+
+
+/* =====================================================
+   UPDATE DISPLAY
+===================================================== */
+
+function updateSimulation() {
+
+    const revenue =
+        Number(
+            document.getElementById("revenueSlider").value
+        );
+
+
+    const expense =
+        Number(
+            document.getElementById("expenseSlider").value
+        );
+
+
+    const delay =
+        Number(
+            document.getElementById("delaySlider").value
+        );
+
+
+    const vendor =
+        Number(
+            document.getElementById("vendorSlider").value
+        );
+
+
+    document.getElementById("revenueValue")
+        .textContent =
+        (revenue > 0 ? "+" : "") +
+        revenue +
+        "%";
+
+
+    document.getElementById("expenseValue")
+        .textContent =
+        (expense > 0 ? "+" : "") +
+        expense +
+        "%";
+
+
+    document.getElementById("delayValue")
+        .textContent =
+        delay +
+        " Days";
+
+
+    document.getElementById("vendorValue")
+        .textContent =
+        vendor +
+        " Days";
+
+}
+
+
+
+/* =====================================================
+   RUN SIMULATION
+===================================================== */
+
+function runSimulation() {
+
+    const revenue =
+        Number(
+            document.getElementById("revenueSlider").value
+        );
+
+
+    const expense =
+        Number(
+            document.getElementById("expenseSlider").value
+        );
+
+
+    const delay =
+        Number(
+            document.getElementById("delaySlider").value
+        );
+
+
+    const vendor =
+        Number(
+            document.getElementById("vendorSlider").value
+        );
+
+
+    /*
+       Simple demonstration model.
+
+       Later this calculation can be replaced
+       with your Python ML model/API.
+    */
+
+    const revenueImpact =
+        baseMonthlyRevenue *
+        (revenue / 100);
+
+
+    const expenseImpact =
+        baseMonthlyExpenses *
+        (expense / 100);
+
+
+    const collectionImpact =
+        delay * 9000;
+
+
+    const vendorImpact =
+        vendor * 5000;
+
+
+    const totalImpact =
+        revenueImpact -
+        expenseImpact -
+        collectionImpact +
+        vendorImpact;
+
+
+    const projectedCash =
+        baseCash +
+        totalImpact;
+
+
+    updateResults(
+        projectedCash,
+        revenue,
+        expense,
+        delay,
+        vendor,
+        totalImpact
+    );
+
+}
+
+
+
+/* =====================================================
+   UPDATE RESULTS
+===================================================== */
+
+function updateResults(
+    projectedCash,
+    revenue,
+    expense,
+    delay,
+    vendor,
+    totalImpact
+) {
+
+    const cashChange =
+        projectedCash - baseCash;
+
+
+    document.getElementById("projectedCash")
+        .textContent =
+        formatMoney(projectedCash);
+
+
+    document.getElementById("simulatedAmount")
+        .textContent =
+        formatLakhs(projectedCash);
+
+
+    document.getElementById("cashChange")
+        .textContent =
+        (cashChange >= 0 ? "+" : "") +
+        formatMoney(cashChange);
+
+
+    const bar =
+        Math.max(
+            5,
+            Math.min(
+                100,
+                (projectedCash / 1250000) * 100
+            )
+        );
+
+
+    document.getElementById("simulatedBar")
+        .style.width =
+        bar + "%";
+
+
+    document.getElementById("revenueImpact")
+        .textContent =
+        revenue === 0
+            ? "No change"
+            : (revenue > 0 ? "+" : "") +
+              revenue +
+              "% revenue";
+
+
+    document.getElementById("expenseImpact")
+        .textContent =
+        expense === 0
+            ? "No change"
+            : (expense > 0 ? "+" : "") +
+              expense +
+              "% expenses";
+
+
+    document.getElementById("collectionImpact")
+        .textContent =
+        delay === 0
+            ? "No delay"
+            : delay + " days delayed";
+
+
+    document.getElementById("vendorImpact")
+        .textContent =
+        vendor === 0
+            ? "No delay"
+            : vendor + " days delayed";
+
+
+    const badge =
+        document.getElementById("scenarioBadge");
+
+
+    const risk =
+        document.getElementById("riskLabel");
+
+
+    const title =
+        document.getElementById("aiTitle");
+
+
+    const message =
+        document.getElementById("aiMessage");
+
+
+    const recommendation =
+        document.getElementById("recommendation");
+
+
+    if (projectedCash < 300000) {
+
+        badge.textContent = "HIGH RISK";
+
+        badge.className =
+            "scenario-badge danger";
+
+
+        risk.textContent =
+            "HIGH RISK";
+
+        risk.className =
+            "danger";
+
+
+        document
+            .getElementById("projectedCash")
+            .className = "red";
+
+
+        title.textContent =
+            "This scenario creates a serious cash-flow risk.";
+
+
+        message.textContent =
+            "The simulated changes could significantly reduce your available cash and may bring the business closer to a shortage.";
+
+
+        recommendation.innerHTML = `
+            <span>✦ AI RECOMMENDATION</span>
+            <p>
+                Avoid this scenario if possible.
+                Consider improving collections,
+                reducing expenses or delaying
+                non-essential payments.
+            </p>
+        `;
+
+    }
+
+    else if (projectedCash < 600000) {
+
+        badge.textContent =
+            "WARNING";
+
+        badge.className =
+            "scenario-badge warning";
+
+
+        risk.textContent =
+            "WARNING";
+
+        risk.className =
+            "warning";
+
+
+        document
+            .getElementById("projectedCash")
+            .className = "yellow";
+
+
+        title.textContent =
+            "Cash position may become tight.";
+
+
+        message.textContent =
+            "The scenario reduces your financial buffer. Monitor receivables and avoid unnecessary spending.";
+
+
+        recommendation.innerHTML = `
+            <span>✦ AI RECOMMENDATION</span>
+            <p>
+                Maintain a cash buffer and
+                prioritize customer collections
+                before making additional commitments.
+            </p>
+        `;
+
+    }
+
+    else {
+
+        badge.textContent =
+            "HEALTHY";
+
+        badge.className =
+            "scenario-badge healthy";
+
+
+        risk.textContent =
+            "HEALTHY";
+
+        risk.className =
+            "safe";
+
+
+        document
+            .getElementById("projectedCash")
+            .className = "green";
+
+
+        title.textContent =
+            "This scenario keeps your cash position healthy.";
+
+
+        message.textContent =
+            "Your business maintains a reasonable cash buffer under the simulated conditions.";
+
+
+        recommendation.innerHTML = `
+            <span>✦ AI RECOMMENDATION</span>
+            <p>
+                This scenario appears manageable.
+                Continue monitoring your cash flow
+                and maintain the current buffer.
+            </p>
+        `;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetSimulation() {
+
+    document.getElementById("revenueSlider").value = 0;
+
+    document.getElementById("expenseSlider").value = 0;
+
+    document.getElementById("delaySlider").value = 0;
+
+    document.getElementById("vendorSlider").value = 0;
+
+
+    updateSimulation();
+
+    runSimulation();
+
+}
+
+
+
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+
+function formatMoney(value) {
+
+    return "₹" +
+        Math.round(value)
+            .toLocaleString("en-IN");
+
+}
+
+
+function formatLakhs(value) {
+
+    return "₹" +
+        (value / 100000)
+            .toFixed(2) +
+        "L";
+
+}
+
+
+updateSimulation();
+
+</script>
+
+
+</body>
+</html>

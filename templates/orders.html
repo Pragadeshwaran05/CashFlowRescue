@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Orders | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/orders.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+    {% include "components/sidebar.html" %}
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <div class="page-label">
+                    ADMIN / ORDERS
+                </div>
+
+                <h1>
+                    Orders
+                </h1>
+
+                <p>
+                    View and manage orders placed by customers.
+                </p>
+
+            </div>
+
+
+
+            <a href="{{ url_for('admin') }}"
+               class="back-button">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             SUMMARY
+        ====================================================== -->
+
+        <section class="summary-grid">
+
+
+            <!-- TOTAL ORDERS -->
+
+            <div class="summary-card">
+
+                <span>
+                    TOTAL ORDERS
+                </span>
+
+                <strong>
+                    {{ orders|length }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- PENDING ORDERS -->
+
+            <div class="summary-card">
+
+                <span>
+                    PENDING ORDERS
+                </span>
+
+                <strong>
+                    {{ orders
+                       |selectattr("status", "equalto", "Pending")
+                       |list
+                       |length }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- COMPLETED ORDERS -->
+
+            <div class="summary-card">
+
+                <span>
+                    COMPLETED ORDERS
+                </span>
+
+                <strong>
+                    {{ orders
+                       |selectattr("status", "equalto", "Completed")
+                       |list
+                       |length }}
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             ORDERS CARD
+        ====================================================== -->
+
+        <section class="orders-card">
+
+
+            <!-- HEADER -->
+
+            <div class="orders-header">
+
+                <div>
+
+                    <h2>
+                        Customer Orders
+                    </h2>
+
+                    <p>
+                        Orders currently registered in the system.
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="search"
+                    id="orderSearch"
+                    placeholder="Search orders..."
+                    onkeyup="searchOrders()">
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="table-wrapper">
+
+                <table id="ordersTable">
+
+
+                    <!-- TABLE HEADER -->
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ORDER
+                            </th>
+
+                            <th>
+                                PRODUCT
+                            </th>
+
+                            <th>
+                                QUANTITY
+                            </th>
+
+                            <th>
+                                CUSTOMER
+                            </th>
+
+                            <th>
+                               UNIT PRICE
+                            </th>
+                            <th>
+                                TOTAL
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                DATE
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <!-- TABLE BODY -->
+
+                    <tbody>
+
+
+                    {% for order in orders %}
+
+                        <tr>
+
+
+                            <!-- =========================
+                                 ORDER
+                            ========================== -->
+
+                            <td>
+
+                                <span class="order-id">
+
+                                    #{{ order.id }}
+
+                                </span>
+
+                            </td>
+
+
+
+                            <!-- =========================
+                                 PRODUCT
+                            ========================== -->
+
+                            <td>
+
+                                <div class="product-info">
+
+                                    <div class="product-icon">
+                                        📦
+                                    </div>
+
+                                    <span>
+                                        {{ order.product_name }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- =========================
+                                 QUANTITY
+                            ========================== -->
+
+                            <td class="quantity-cell">
+
+                                <span class="quantity-badge">
+
+                                    {{ order.quantity }}
+
+                                </span>
+
+                            </td>
+
+
+
+                            <!-- =========================
+                                 CUSTOMER
+                            ========================== -->
+
+                            <td>
+
+                                {% if order.customer_id %}
+
+                                    Customer #{{ order.customer_id }}
+
+                                {% else %}
+
+                                    Guest Customer
+
+                                {% endif %}
+
+                            </td>
+
+
+
+                            <!-- =========================
+                                 PRICE
+                            ========================== -->
+
+                           <td class="price">
+
+    ₹{{ "{:,.2f}".format(order.price|float) }}
+
+</td>
+
+<td class="total-price">
+
+    ₹{{ "{:,.2f}".format(
+        (order.price|float) * (order.quantity|int)
+    ) }}
+
+</td>
+
+
+                            <!-- =========================
+                                 STATUS
+                            ========================== -->
+
+                            <td>
+
+                                {% if order.status == "Pending" %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                {% elif order.status == "Completed" %}
+
+                                    <span class="status completed">
+                                        Completed
+                                    </span>
+
+                                {% elif order.status == "Cancelled" %}
+
+                                    <span class="status cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status">
+
+                                        {{ order.status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+
+                            <!-- =========================
+                                 DATE
+                            ========================== -->
+
+                            <td>
+
+                                {% if order.created_at %}
+
+                                    {{ order.created_at.strftime("%d %b %Y") }}
+
+                                {% else %}
+
+                                    —
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% else %}
+
+
+                        <!-- =========================
+                             EMPTY STATE
+                        ========================== -->
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="empty-state">
+
+
+                                <div class="empty-icon">
+                                    🛒
+                                </div>
+
+
+                                <h3>
+                                    No Orders Yet
+                                </h3>
+
+
+                                <p>
+                                    Customer orders will appear here.
+                                </p>
+
+
+                            </td>
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     SEARCH
+========================================================= -->
+
+<script>
+
+function searchOrders() {
+
+    const input =
+        document.getElementById("orderSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#ordersTable tbody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(filter)
+                ? ""
+                : "none";
+
+    });
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>

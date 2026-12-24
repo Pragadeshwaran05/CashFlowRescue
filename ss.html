@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CashFlow Rescue AI</title>
+
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         NAVBAR
+    ================================================== -->
+
+    <header>
+
+        <div class="navbar">
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ↗
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>CashFlow</h2>
+
+                    <span>Rescue AI</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav>
+
+                <a href="#home">Home</a>
+
+                <a href="#features">Features</a>
+
+                <a href="#how-it-works">
+                    How It Works
+                </a>
+
+                <a href="#pricing">Pricing</a>
+
+                <a href="#about">About Us</a>
+
+            </nav>
+
+
+            <!-- Right buttons -->
+
+            <div class="navbar-buttons">
+
+                <a href="/login">
+                    Login
+                </a>
+
+                <a href="/login">
+                    Get Started Free →
+                </a>
+
+            </div>
+
+
+            <!-- Mobile menu -->
+
+            <button class="mobile-menu">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         MAIN
+    ================================================== -->
+
+    <main id="home">
+
+
+        <!-- ==================================================
+             HERO SECTION
+        ================================================== -->
+
+        <section class="hero">
+
+            <div class="hero-container">
+
+
+                <!-- LEFT SIDE -->
+
+                <div class="hero-content">
+
+
+                    <!-- AI Badge -->
+
+                    <div class="ai-badge">
+
+                        ✦
+
+                        <span>
+                            AI-POWERED CASHFLOW MANAGEMENT
+                        </span>
+
+                    </div>
+
+
+                    <!-- Main heading -->
+
+                    <h1>
+
+                        Predict Cash Problems.
+
+                        <br>
+
+                        Get
+                        <span class="purple-text">
+                            AI Rescue Plans.
+                        </span>
+
+                        <br>
+
+                        <span class="cyan-text">
+                            Protect Your Business.
+                        </span>
+
+                    </h1>
+
+
+                    <!-- Description -->
+
+                    <p>
+
+                        CashFlow Rescue AI predicts cash
+                        shortages before they happen and
+                        suggests actionable steps to keep
+                        your business financially strong.
+
+                    </p>
+
+
+                    <!-- Hero buttons -->
+
+                    <div class="hero-buttons">
+
+                        <a href="/login">
+                            Get Started Free →
+                        </a>
+
+                        <a href="#how-it-works">
+                            See How It Works
+                            <span>▶</span>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Benefits -->
+
+                    <div class="benefits">
+
+                        <div>
+                            ✓ AI Powered
+                        </div>
+
+                        <div>
+                            ✓ Save Time
+                        </div>
+
+                        <div>
+                            ✓ Secure & Private
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================================
+                     RIGHT SIDE
+                ================================================== -->
+
+                <div class="dashboard-preview">
+
+
+                    <!-- ==================================================
+                         CASH FLOW FORECAST
+                    ================================================== -->
+
+                    <div class="forecast-card">
+
+
+                        <!-- Forecast header -->
+
+                        <div class="forecast-header">
+
+                            <div>
+
+                                <span>
+                                    ↗
+                                </span>
+
+                                <h3>
+                                    CASH FLOW FORECAST
+                                </h3>
+
+                            </div>
+
+
+                            <select>
+
+                                <option>
+                                    Next 30 Days
+                                </option>
+
+                                <option>
+                                    Next 60 Days
+                                </option>
+
+                                <option>
+                                    Next 90 Days
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- ==================================================
+                             GRAPH
+                        ================================================== -->
+
+                        <div class="chart">
+
+                            <!-- Y axis -->
+
+                            <div class="y-axis">
+
+                                <span>₹12L</span>
+                                <span>₹9L</span>
+                                <span>₹6L</span>
+                                <span>₹3L</span>
+                                <span>₹0</span>
+                                <span>-₹3L</span>
+                                <span>-₹6L</span>
+
+                            </div>
+
+
+                            <!-- Graph area -->
+
+                            <div class="graph-area">
+
+                                <!-- Grid -->
+
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+
+
+                                <!-- Graph will be created
+                                     using CSS/JS later -->
+
+                                <svg
+                                    class="cash-flow-graph"
+                                    viewBox="0 0 900 350"
+                                    preserveAspectRatio="none"
+                                >
+
+                                    <!-- Healthy section -->
+
+                                    <polyline
+                                        class="healthy-line"
+                                        points="
+                                        0,95
+                                        60,82
+                                        120,45
+                                        180,55
+                                        240,90
+                                        300,80
+                                        360,125
+                                        420,130
+                                        480,150
+                                        "
+                                    />
+
+
+                                    <!-- Warning section -->
+
+                                    <polyline
+                                        class="warning-line"
+                                        points="
+                                        480,150
+                                        540,180
+                                        600,178
+                                        660,205
+                                        720,235
+                                        "
+                                    />
+
+
+                                    <!-- Predicted shortage -->
+
+                                    <polyline
+                                        class="shortage-line"
+                                        points="
+                                        720,235
+                                        760,265
+                                        810,300
+                                        855,320
+                                        900,340
+                                        "
+                                    />
+
+                                </svg>
+
+
+                                <!-- Predicted shortage popup -->
+
+                                <div class="shortage-popup">
+
+                                    <span>
+                                        Predicted Shortage
+                                    </span>
+
+                                    <strong>
+                                        ₹2,45,000
+                                    </strong>
+
+                                    <small>
+                                        on Jun 17, 2024
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Dates -->
+
+                        <div class="chart-dates">
+
+                            <span>May 20</span>
+                            <span>May 25</span>
+                            <span>May 30</span>
+                            <span>Jun 04</span>
+                            <span>Jun 09</span>
+                            <span>Jun 14</span>
+                            <span>Jun 19</span>
+
+                        </div>
+
+
+
+                        <!-- Legend -->
+
+                        <div class="chart-legend">
+
+                            <div>
+                                <span class="green-dot"></span>
+                                Healthy Cash
+                            </div>
+
+                            <div>
+                                <span class="amber-dot"></span>
+                                Warning
+                            </div>
+
+                            <div>
+                                <span class="red-dot"></span>
+                                Predicted Shortage
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ==================================================
+                         AI RESCUE PLAN
+                    ================================================== -->
+
+                    <div class="rescue-plan">
+
+
+                        <!-- Header -->
+
+                        <div class="rescue-header">
+
+                            <div>
+
+                                <span>
+                                    ♟
+                                </span>
+
+                                <h3>
+                                    AI RESCUE PLAN
+                                </h3>
+
+                            </div>
+
+                            <span class="priority">
+                                HIGH PRIORITY
+                            </span>
+
+                        </div>
+
+
+                        <!-- Description -->
+
+                        <p>
+
+                            Our AI has analyzed your cash flow
+                            and created a personalized plan to
+                            prevent a shortage.
+
+                        </p>
+
+
+
+                        <!-- Action 1 -->
+
+                        <div class="rescue-action">
+
+                            <div class="number">
+                                1
+                            </div>
+
+                            <div class="action-icon">
+                                ♙
+                            </div>
+
+                            <div class="action-text">
+
+                                <strong>
+                                    Follow up with Customer ABC
+                                </strong>
+
+                                <span>
+                                    ₹2,40,000 is overdue
+                                </span>
+
+                            </div>
+
+                            <span class="impact high">
+                                HIGH IMPACT
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Action 2 -->
+
+                        <div class="rescue-action">
+
+                            <div class="number">
+                                2
+                            </div>
+
+                            <div class="action-icon">
+                                ◷
+                            </div>
+
+                            <div class="action-text">
+
+                                <strong>
+                                    Prioritize Customer Payment
+                                </strong>
+
+                                <span>
+                                    ₹1,50,000 expected soon
+                                </span>
+
+                            </div>
+
+                            <span class="impact medium">
+                                MEDIUM IMPACT
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Action 3 -->
+
+                        <div class="rescue-action">
+
+                            <div class="number">
+                                3
+                            </div>
+
+                            <div class="action-icon">
+                                ₹
+                            </div>
+
+                            <div class="action-text">
+
+                                <strong>
+                                    Reduce Non-Essential Expenses
+                                </strong>
+
+                                <span>
+                                    Save up to ₹75,000
+                                </span>
+
+                            </div>
+
+                            <span class="impact medium">
+                                MEDIUM IMPACT
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Action 4 -->
+
+                        <div class="rescue-action">
+
+                            <div class="number">
+                                4
+                            </div>
+
+                            <div class="action-icon">
+                                ↗
+                            </div>
+
+                            <div class="action-text">
+
+                                <strong>
+                                    Optimize Production Spending
+                                </strong>
+
+                                <span>
+                                    Review upcoming expenses
+                                </span>
+
+                            </div>
+
+                            <span class="impact low">
+                                LOW IMPACT
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Full plan button -->
+
+                        <button>
+                            View Full Rescue Plan →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             STAT CARDS
+        ================================================== -->
+
+        <section class="stats">
+
+            <div class="stats-container">
+
+
+                <!-- Current Cash -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <span>
+                            CURRENT CASH BALANCE
+                        </span>
+
+                        <h2>
+                            ₹8,75,000
+                        </h2>
+
+                        <p>
+                            ↗ 12.5% vs last week
+                        </p>
+
+                    </div>
+
+                    <div class="mini-chart"></div>
+
+                </div>
+
+
+
+                <!-- Cash Runway -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⌛
+                    </div>
+
+                    <div>
+
+                        <span>
+                            CASH RUNWAY
+                        </span>
+
+                        <h2>
+                            18 Days
+                        </h2>
+
+                        <p>
+                            Until predicted shortage
+                        </p>
+
+                    </div>
+
+                    <div class="mini-chart"></div>
+
+                </div>
+
+
+
+                <!-- Risk -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span>
+                            RISK SCORE
+                        </span>
+
+                        <h2>
+                            78<span>/100</span>
+                        </h2>
+
+                        <p>
+                            High Risk
+                        </p>
+
+                    </div>
+
+                    <div class="mini-chart"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CASH FLOW SUMMARY
+        ================================================== -->
+
+        <section class="cash-summary">
+
+            <div class="summary-container">
+
+                <h3>
+                    CASH FLOW SUMMARY
+                </h3>
+
+
+                <div class="summary-content">
+
+
+                    <!-- Total -->
+
+                    <div class="summary-total">
+
+                        <div class="donut-chart">
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Inflows
+                            </span>
+
+                            <strong>
+                                ₹12,45,000
+                            </strong>
+
+                            <span>
+                                Total Outflows
+                            </span>
+
+                            <strong>
+                                ₹9,80,000
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Inflows -->
+
+                    <div class="summary-column">
+
+                        <h4>
+                            TOP CASH INFLOWS
+                        </h4>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Customer ABC
+                            </span>
+
+                            <strong>
+                                ₹4,50,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div></div>
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Customer XYZ
+                            </span>
+
+                            <strong>
+                                ₹3,25,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div></div>
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Customer PQR
+                            </span>
+
+                            <strong>
+                                ₹2,10,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Outflows -->
+
+                    <div class="summary-column">
+
+                        <h4>
+                            TOP CASH OUTFLOWS
+                        </h4>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Production Expenses
+                            </span>
+
+                            <strong>
+                                ₹4,20,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress red-progress">
+                            <div></div>
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Salaries
+                            </span>
+
+                            <strong>
+                                ₹2,80,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress red-progress">
+                            <div></div>
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Rent & Utilities
+                            </span>
+
+                            <strong>
+                                ₹1,20,000
+                            </strong>
+
+                        </div>
+
+                        <div class="progress red-progress">
+                            <div></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             TRUSTED BUSINESSES
+        ================================================== -->
+
+        <section class="trusted">
+
+            <div class="trusted-container">
+
+                <p>
+                    TRUSTED BY GROWING BUSINESSES
+                </p>
+
+                <div>
+
+                    <span>◈ Finixia</span>
+
+                    <span>✦ Growth Labs</span>
+
+                    <span>⬡ AccelCore</span>
+
+                    <span>◈ Nexa Ventures</span>
+
+                    <span>✣ BrightPath</span>
+
+                    <span>⌂ ScaleUp Co.</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             HOW IT WORKS
+        ================================================== -->
+
+        <section
+            id="how-it-works"
+            class="how-it-works"
+        >
+
+            <div class="how-container">
+
+                <div class="section-heading">
+
+                    <span>
+                        HOW IT WORKS
+                    </span>
+
+                    <h2>
+                        Protect Your Cashflow
+                        Before Problems Happen
+                    </h2>
+
+                    <p>
+                        CashFlow Rescue AI turns your financial
+                        data into simple, actionable decisions.
+                    </p>
+
+                </div>
+
+
+                <div class="steps">
+
+
+                    <!-- Step 1 -->
+
+                    <div class="step">
+
+                        <span>
+                            01
+                        </span>
+
+                        <h3>
+                            Add Financial Data
+                        </h3>
+
+                        <p>
+                            Enter your current cash balance,
+                            customer payments and upcoming
+                            expenses.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Step 2 -->
+
+                    <div class="step">
+
+                        <span>
+                            02
+                        </span>
+
+                        <h3>
+                            AI Predicts Risk
+                        </h3>
+
+                        <p>
+                            AI analyzes your cashflow and
+                            predicts possible future shortages.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Step 3 -->
+
+                    <div class="step">
+
+                        <span>
+                            03
+                        </span>
+
+                        <h3>
+                            Get Rescue Plan
+                        </h3>
+
+                        <p>
+                            Receive prioritized actions to
+                            protect your company's cash.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FINAL CTA
+        ================================================== -->
+
+        <section class="final-cta">
+
+            <div class="cta-container">
+
+                <div>
+
+                    <span>
+                        SMARTER CASHFLOW MANAGEMENT
+                    </span>
+
+                    <h2>
+                        Don't wait for a cash crisis.
+                    </h2>
+
+                    <p>
+                        Predict it. Prevent it. Rescue your cashflow.
+                    </p>
+
+                </div>
+
+
+                <a href="/login">
+                    Start Your Free Analysis →
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==================================================
+         FOOTER
+    ================================================== -->
+
+    <footer id="about">
+
+        <div class="footer-container">
+
+            <div>
+
+                <strong>
+                    CashFlow
+                </strong>
+
+                <span>
+                    Rescue AI
+                </span>
+
+            </div>
+
+            <p>
+                AI-powered cashflow protection for
+                growing manufacturing businesses.
+            </p>
+
+            <span>
+                © 2026 CashFlow Rescue AI
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

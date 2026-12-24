@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/products.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+{% include "components/sidebar.html" %}
+
+    <!-- =====================================================
+         PRODUCTS CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <div class="products-page">
+
+
+            <!-- HEADER -->
+
+            <header class="products-header">
+
+                <div>
+
+                    <div class="page-label">
+                        ADMIN / PRODUCTS
+                    </div>
+
+                    <h1>
+                        Products
+                    </h1>
+
+                    <p>
+                        Manage the products offered by your organisation.
+                    </p>
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- SUMMARY -->
+
+            <section class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span>
+                        TOTAL PRODUCTS
+                    </span>
+
+                    <strong>
+                        {{ products|length }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        ACTIVE PRODUCTS
+                    </span>
+
+                    <strong>
+                        {{ products
+                           |selectattr("status", "equalto", "Active")
+                           |list
+                           |length }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        INACTIVE PRODUCTS
+                    </span>
+
+                    <strong>
+                        {{ products
+                           |selectattr("status", "equalto", "Inactive")
+                           |list
+                           |length }}
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ADD PRODUCT -->
+
+          <!-- =====================================================
+     ADD PRODUCT
+====================================================== -->
+<!-- =====================================================
+     ADD PRODUCT
+====================================================== -->
+
+<section class="add-product-card">
+
+    <div class="section-title">
+
+        <div>
+
+            <h2>
+                Add New Product
+            </h2>
+
+            <p>
+                Add a product to your organisation.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form
+        action="{{ url_for('add_product') }}"
+        method="POST"
+        enctype="multipart/form-data"
+        class="product-form">
+
+
+        <!-- =================================================
+             PRODUCT PHOTO
+        ================================================== -->
+
+        <div class="form-group product-photo-group">
+
+            <label>
+                Product Photo
+            </label>
+
+
+            <div class="photo-input-area">
+
+
+                <!-- PHOTO PREVIEW -->
+
+                <div
+                    class="photo-preview"
+                    id="photoPreview">
+
+                    <span id="photoPlaceholder">
+                        📷
+                    </span>
+
+                    <img
+                        id="previewImage"
+                        src=""
+                        alt="Product Preview"
+                        style="display: none;">
+
+                </div>
+
+
+                <!-- PHOTO INPUTS -->
+
+                <div class="photo-input-content">
+
+
+                    <!-- UPLOAD PHOTO -->
+
+                    <label
+                        for="productPhoto"
+                        class="upload-button">
+
+                        Upload Photo
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="productPhoto"
+                        name="product_photo"
+                        accept="image/*"
+                        hidden
+                        onchange="previewProductImage(this)"
+                    >
+
+
+                    <span class="or-text">
+                        OR
+                    </span>
+
+
+                    <!-- IMAGE URL -->
+
+                    <input
+                        type="url"
+                        id="productImageUrl"
+                        name="image_url"
+                        placeholder="Paste image URL"
+                        oninput="previewProductUrl(this.value)"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PRODUCT NAME
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label for="productName">
+                Product Name
+            </label>
+
+            <input
+                type="text"
+                id="productName"
+                name="name"
+                placeholder="Enter product name"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- =================================================
+             PRODUCT DETAILS
+        ================================================== -->
+
+        <div class="form-group details-group">
+
+            <label for="productDetails">
+                Product Details
+            </label>
+
+            <textarea
+                id="productDetails"
+                name="details"
+                placeholder="Enter product details, features, specifications..."
+                rows="4"
+                required></textarea>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PRODUCT PRICE
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label for="productPrice">
+                Product Price
+            </label>
+
+
+            <div class="price-input">
+
+                <span>
+                    ₹
+                </span>
+
+                <input
+                    type="number"
+                    id="productPrice"
+                    name="price"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATUS
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label for="productStatus">
+                Status
+            </label>
+
+
+            <select
+                id="productStatus"
+                name="status">
+
+                <option value="Active">
+                    Active
+                </option>
+
+                <option value="Inactive">
+                    Inactive
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- =================================================
+             ADD PRODUCT BUTTON
+        ================================================== -->
+
+        <button
+            type="submit"
+            class="add-button">
+
+            + Add Product
+
+        </button>
+
+
+    </form>
+
+</section>
+
+
+            <!-- PRODUCT LIST -->
+
+            <section class="product-list-card">
+
+
+                <div class="list-header">
+
+                    <div>
+
+                        <h2>
+                            Product Catalogue
+                        </h2>
+
+                        <p>
+                            Products currently registered in the system.
+                        </p>
+
+                    </div>
+
+
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Search products..."
+                        onkeyup="searchProducts()">
+
+                </div>
+
+
+
+                <div class="table-wrapper">
+
+                    <table id="productTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    PRODUCT
+                                </th>
+
+                                <th>
+                                    CATEGORY
+                                </th>
+
+                                <th>
+                                    PRICE
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                        {% for product in products %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="product-name">
+
+                                        <div class="product-icon">
+                                            📦
+                                        </div>
+
+                                        <span>
+                                            {{ product.name }}
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+                                    {{ product.category or "—" }}
+                                </td>
+
+
+                                <td class="price">
+
+                                    ₹{{ "{:,.2f}".format(product.price|float) }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if product.status == "Active" %}
+
+                                        <span class="status active">
+                                            Active
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status inactive">
+                                            Inactive
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="empty-state">
+
+                                    No products added yet.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+function searchProducts() {
+
+    const input =
+        document.getElementById("productSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#productTable tbody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(filter)
+                ? ""
+                : "none";
+
+    });
+
+}
+
+</script>
+<script>
+
+function previewProductImage(input) {
+
+    const preview =
+        document.getElementById("previewImage");
+
+    const placeholder =
+        document.getElementById("photoPlaceholder");
+
+    const urlInput =
+        document.getElementById("productImageUrl");
+
+
+    if (input.files && input.files[0]) {
+
+        const reader =
+            new FileReader();
+
+        reader.onload = function(e) {
+
+            preview.src = e.target.result;
+
+            preview.style.display = "block";
+
+            placeholder.style.display = "none";
+
+            urlInput.value = "";
+
+        };
+
+        reader.readAsDataURL(input.files[0]);
+
+    }
+
+}
+
+
+function previewProductUrl(url) {
+
+    const preview =
+        document.getElementById("previewImage");
+
+    const placeholder =
+        document.getElementById("photoPlaceholder");
+
+    const fileInput =
+        document.getElementById("productPhoto");
+
+
+    if (url.trim() !== "") {
+
+        preview.src = url;
+
+        preview.style.display = "block";
+
+        placeholder.style.display = "none";
+
+        fileInput.value = "";
+
+    }
+    else {
+
+        preview.src = "";
+
+        preview.style.display = "none";
+
+        placeholder.style.display = "flex";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

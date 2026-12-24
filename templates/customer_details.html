@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ customer.name }} | Customer Details
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/sidebar.css'
+        ) }}"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: #020817;
+            color: #f8fafc;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #a855f7;
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #c084fc;
+        }
+
+        .header-card {
+            background: linear-gradient(
+                135deg,
+                #0b1830,
+                #081326
+            );
+
+            border: 1px solid #243b63;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 25px;
+
+            margin-bottom: 25px;
+        }
+
+        .customer-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .customer-avatar {
+            width: 72px;
+            height: 72px;
+
+            border-radius: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+            font-weight: 800;
+
+            background: #32185f;
+            border: 1px solid #8b5cf6;
+
+            color: #c084fc;
+        }
+
+        .customer-info h1 {
+            margin: 0 0 6px;
+            font-size: 32px;
+        }
+
+        .customer-info p {
+            margin: 4px 0;
+            color: #8fa7ca;
+        }
+
+        .customer-badge {
+            padding: 8px 14px;
+            border-radius: 999px;
+
+            background: rgba(34, 197, 94, 0.10);
+
+            border: 1px solid rgba(
+                34, 197, 94, 0.35
+            );
+
+            color: #4ade80;
+
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .summary-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: #08172d;
+
+            border: 1px solid #1f365c;
+
+            border-radius: 16px;
+
+            padding: 24px;
+        }
+
+        .summary-label {
+            display: block;
+
+            color: #7188aa;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.2px;
+
+            margin-bottom: 12px;
+        }
+
+        .summary-value {
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+        .green {
+            color: #34d399;
+        }
+
+        .red {
+            color: #fb7185;
+        }
+
+        .purple {
+            color: #c084fc;
+        }
+
+        .section {
+            background: #08172d;
+
+            border: 1px solid #1f365c;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 24px 26px;
+
+            border-bottom: 1px solid #1f365c;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .section-header h2 {
+            margin: 0;
+
+            font-size: 20px;
+        }
+
+        .section-header p {
+            margin: 6px 0 0;
+
+            color: #7188aa;
+
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+
+            padding: 16px 24px;
+
+            background: #07152a;
+
+            color: #6d83a5;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 20px 24px;
+
+            border-top: 1px solid #172c4e;
+
+            color: #dbe7f7;
+
+            font-size: 14px;
+        }
+
+        .invoice-id {
+            color: #c084fc;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+        .status.pending {
+            color: #fbbf24;
+
+            background: rgba(
+                251,
+                191,
+                36,
+                0.10
+            );
+
+            border: 1px solid rgba(
+                251,
+                191,
+                36,
+                0.30
+            );
+        }
+
+        .status.paid {
+            color: #34d399;
+
+            background: rgba(
+                52,
+                211,
+                153,
+                0.10
+            );
+
+            border: 1px solid rgba(
+                52,
+                211,
+                153,
+                0.30
+            );
+        }
+
+        .status.overdue {
+            color: #fb7185;
+
+            background: rgba(
+                251,
+                113,
+                133,
+                0.10
+            );
+
+            border: 1px solid rgba(
+                251,
+                113,
+                133,
+                0.30
+            );
+        }
+
+        .empty-state {
+            padding: 60px;
+            text-align: center;
+            color: #7188aa;
+        }
+
+        .customer-id {
+            font-size: 12px;
+            color: #647a9c;
+        }
+
+        @media (max-width: 800px) {
+
+            .page {
+                padding: 20px;
+            }
+
+            .header-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <div class="container">
+
+
+        <!-- BACK -->
+
+        <a
+            href="{{ url_for('customers') }}"
+            class="back-link"
+        >
+            ← Back to Customers
+        </a>
+
+
+        <!-- CUSTOMER HEADER -->
+
+        <div class="header-card">
+
+            <div class="customer-profile">
+
+                <div class="customer-avatar">
+
+                    {{ customer.name[0]|upper }}
+
+                </div>
+
+
+                <div class="customer-info">
+
+                    <h1>
+                        {{ customer.name }}
+                    </h1>
+
+                    <p>
+                        {{ customer.company_name or "Business Account" }}
+                    </p>
+
+                    <p>
+                        {{ customer.email }}
+                    </p>
+
+                    {% if customer.phone %}
+
+                        <p>
+                            {{ customer.phone }}
+                        </p>
+
+                    {% endif %}
+
+                    <div class="customer-id">
+                        Customer ID #{{ customer.id }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT STATUS -->
+
+            {% set ns = namespace(
+                overdue=false,
+                pending=false
+            ) %}
+
+            {% for r in receivables %}
+
+                {% if r.status|lower != "paid" %}
+
+                    {% if r.due_date and
+                          r.due_date < now_date %}
+
+                        {% set ns.overdue = true %}
+
+                    {% else %}
+
+                        {% set ns.pending = true %}
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            {% if ns.overdue %}
+
+                <div class="customer-badge"
+                     style="
+                        color:#fb7185;
+                        background:rgba(
+                            251,113,133,.10
+                        );
+                        border-color:rgba(
+                            251,113,133,.35
+                        );
+                     "
+                >
+                    OVERDUE
+                </div>
+
+            {% elif ns.pending %}
+
+                <div class="customer-badge"
+                     style="
+                        color:#fbbf24;
+                        background:rgba(
+                            251,191,36,.10
+                        );
+                        border-color:rgba(
+                            251,191,36,.35
+                        );
+                     "
+                >
+                    PAYMENT PENDING
+                </div>
+
+            {% else %}
+
+                <div class="customer-badge">
+                    HEALTHY
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Total Invoiced
+                </span>
+
+                <div class="summary-value purple">
+
+                    ₹{{ "{:,.2f}".format(
+                        total_invoiced
+                    ) }}
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Outstanding
+                </span>
+
+                <div class="summary-value red">
+
+                    ₹{{ "{:,.2f}".format(
+                        total_outstanding
+                    ) }}
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Total Invoices
+                </span>
+
+                <div class="summary-value green">
+
+                    {{ receivables|length }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- RECEIVABLES -->
+
+        <div class="section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Receivables
+                    </h2>
+
+                    <p>
+                        Invoices and payment status for
+                        {{ customer.name }}.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if receivables %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Invoice
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Due Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for r in receivables %}
+
+                            <tr>
+
+                                <td>
+
+                                    <span
+                                        class="invoice-id"
+                                    >
+                                        {{ r.invoice_number
+                                           or
+                                           "INV-" ~ r.id }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    ₹{{ "{:,.2f}".format(
+                                        r.amount
+                                    ) }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if r.due_date %}
+
+                                        {{ r.due_date.strftime(
+                                            "%d %b %Y"
+                                        ) }}
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if r.status|lower
+                                          == "paid" %}
+
+                                        <span class="status paid">
+                                            PAID
+                                        </span>
+
+                                    {% elif r.due_date
+                                          and r.due_date < now_date %}
+
+                                        <span class="status overdue">
+                                            OVERDUE
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status pending">
+                                            PENDING
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    No receivables recorded
+                    for this customer.
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

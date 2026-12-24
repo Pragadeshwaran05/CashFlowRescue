@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Staff & Payroll | CashFlow Rescue AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/staff.css') }}">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+        <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+{% include "components/sidebar.html" %}
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="staff-header">
+
+            <div>
+
+                <div class="page-label">
+                    ADMIN / STAFF & PAYROLL
+                </div>
+
+                <h1>
+                    Staff & Payroll
+                </h1>
+
+                <p>
+                    Manage your employees and monthly salary obligations.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('admin') }}"
+                class="back-button">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </header>
+
+
+
+        <!-- =================================================
+             SUMMARY
+        ================================================== -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <span>
+                    TOTAL STAFF
+                </span>
+
+                <strong>
+                    {{ staff_members|length }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <span>
+                    ACTIVE STAFF
+                </span>
+
+                <strong>
+                    {{ active_staff }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <span>
+                    MONTHLY PAYROLL
+                </span>
+
+                <strong class="salary-value">
+
+                    ₹{{ "{:,.2f}".format(total_payroll) }}
+
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             FLASH MESSAGES
+        ================================================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+
+        <!-- =================================================
+             ADD STAFF
+        ================================================== -->
+
+        <section class="add-staff-card">
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Add Staff Member
+                    </h2>
+
+                    <p>
+                        Add employee salary information for cash-flow forecasting.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                action="{{ url_for('add_staff') }}"
+                method="POST"
+                class="staff-form">
+
+
+                <!-- STAFF NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Staff Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter staff name"
+                        required>
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Role
+                    </label>
+
+                    <input
+                        type="text"
+                        name="role"
+                        placeholder="Example: Manager">
+
+                </div>
+
+
+
+                <!-- SALARY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Monthly Salary
+                    </label>
+
+                    <div class="salary-input">
+
+                        <span>
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            name="monthly_salary"
+                            placeholder="50000"
+                            min="0"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SALARY DAY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Salary Day
+                    </label>
+
+                    <input
+                        type="number"
+                        name="salary_day"
+                        placeholder="1"
+                        value="1"
+                        min="1"
+                        max="31"
+                        required>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="add-button">
+
+                    + Add Staff
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STAFF DIRECTORY
+        ================================================== -->
+
+        <section class="staff-list-card">
+
+
+            <div class="list-header">
+
+                <div>
+
+                    <h2>
+                        Staff Directory
+                    </h2>
+
+                    <p>
+                        Employees currently registered in the system.
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="search"
+                    id="staffSearch"
+                    placeholder="Search staff..."
+                    onkeyup="searchStaff()">
+
+            </div>
+
+
+
+            <div class="table-wrapper">
+
+                <table id="staffTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                STAFF
+                            </th>
+
+                            <th>
+                                ROLE
+                            </th>
+
+                            <th>
+                                MONTHLY SALARY
+                            </th>
+
+                            <th>
+                                SALARY DAY
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                    {% for member in staff_members %}
+
+                        <tr>
+
+
+                            <td>
+
+                                <div class="staff-name">
+
+                                    <div class="staff-avatar">
+                                        👤
+                                    </div>
+
+                                    <strong>
+                                        {{ member.name }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+
+                            <td>
+                                {{ member.role or "—" }}
+                            </td>
+
+
+
+                            <td class="salary">
+
+                                ₹{{ "{:,.2f}".format(member.monthly_salary|float) }}
+
+                            </td>
+
+
+
+                            <td>
+
+                                {{ member.salary_day }}
+                                of every month
+
+                            </td>
+
+
+
+                            <td>
+
+                                {% if member.status == "Active" %}
+
+                                    <span class="status active">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status inactive">
+                                        Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty-state">
+
+                                <div class="empty-icon">
+                                    👥
+                                </div>
+
+                                <h3>
+                                    No Staff Added Yet
+                                </h3>
+
+                                <p>
+                                    Add your first staff member above.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script>
+
+function searchStaff() {
+
+    const input =
+        document.getElementById("staffSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#staffTable tbody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(filter)
+                ? ""
+                : "none";
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

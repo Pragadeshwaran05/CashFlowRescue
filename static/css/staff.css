@@ -1,0 +1,769 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+    min-height: 100%;
+}
+
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(116, 37, 232, 0.10),
+            transparent 35%
+        ),
+        #030817;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   ADMIN LAYOUT
+========================================================= */
+
+.admin-layout {
+
+    display: flex;
+
+    min-height: 100vh;
+
+}
+
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+
+    margin-left: 304px;
+
+    width: calc(100% - 304px);
+
+    min-height: 100vh;
+
+    padding: 45px 5% 70px;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.staff-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 35px;
+
+}
+
+
+.page-label {
+
+    color: #08c5e8;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.staff-header h1 {
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.staff-header p {
+
+    color: #8294b1;
+
+    font-size: 15px;
+
+}
+
+
+.back-button {
+
+    text-decoration: none;
+
+    color: #9caecc;
+
+    border: 1px solid #263b5b;
+
+    padding: 12px 18px;
+
+    border-radius: 9px;
+
+    transition: .2s ease;
+
+}
+
+
+.back-button:hover {
+
+    color: white;
+
+    border-color: #7425e8;
+
+    background: rgba(116, 37, 232, .10);
+
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.summary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.summary-card {
+
+    background: #08172d;
+
+    border: 1px solid #20395c;
+
+    border-radius: 14px;
+
+    padding: 28px 30px;
+
+}
+
+
+.summary-card span {
+
+    display: block;
+
+    color: #7185a5;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.summary-card strong {
+
+    font-size: 30px;
+
+}
+
+
+.salary-value {
+
+    color: #36df91;
+
+}
+
+
+/* =========================================================
+   FLASH MESSAGE
+========================================================= */
+
+.flash-container {
+
+    margin-bottom: 22px;
+
+}
+
+
+.flash-message {
+
+    padding: 13px 17px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.flash-message.success {
+
+    color: #36df91;
+
+    background: rgba(54, 223, 145, .08);
+
+    border: 1px solid rgba(54, 223, 145, .20);
+
+}
+
+
+.flash-message.error {
+
+    color: #ff596d;
+
+    background: rgba(255, 89, 109, .08);
+
+    border: 1px solid rgba(255, 89, 109, .20);
+
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.add-staff-card,
+.staff-list-card {
+
+    background: #08172d;
+
+    border: 1px solid #20395c;
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.section-title h2,
+.list-header h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.section-title p,
+.list-header p {
+
+    color: #7185a5;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.staff-form {
+
+    display: grid;
+
+    grid-template-columns:
+        1.3fr
+        1fr
+        1fr
+        .7fr
+        .8fr
+        auto;
+
+    gap: 15px;
+
+    align-items: end;
+
+    margin-top: 27px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    color: #aebbd0;
+
+    font-size: 12px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.form-group input,
+.form-group select,
+#staffSearch {
+
+    width: 100%;
+
+    height: 46px;
+
+    background: #041125;
+
+    border: 1px solid #29405e;
+
+    border-radius: 8px;
+
+    color: white;
+
+    padding: 0 13px;
+
+    outline: none;
+
+}
+
+
+.form-group input::placeholder,
+#staffSearch::placeholder {
+
+    color: #617693;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+#staffSearch:focus {
+
+    border-color: #7425e8;
+
+}
+
+
+/* =========================================================
+   SALARY INPUT
+========================================================= */
+
+.salary-input {
+
+    position: relative;
+
+}
+
+
+.salary-input span {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 13px;
+
+    color: #7185a5;
+
+    z-index: 2;
+
+}
+
+
+.salary-input input {
+
+    padding-left: 30px;
+
+}
+
+
+/* =========================================================
+   ADD BUTTON
+========================================================= */
+
+.add-button {
+
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #6d20e8,
+        #8127ed
+    );
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition: .2s ease;
+
+}
+
+
+.add-button:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 25px
+        rgba(116, 37, 232, .25);
+
+}
+
+
+/* =========================================================
+   LIST HEADER
+========================================================= */
+
+.list-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+#staffSearch {
+
+    width: 260px;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th {
+
+    text-align: left;
+
+    color: #657995;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #20395c;
+
+    white-space: nowrap;
+
+}
+
+
+td {
+
+    padding: 17px 15px;
+
+    color: #b8c6d9;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid #172c49;
+
+}
+
+
+/* =========================================================
+   STAFF NAME
+========================================================= */
+
+.staff-name {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.staff-name strong {
+
+    color: white;
+
+}
+
+
+.staff-avatar {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: rgba(116, 37, 232, .12);
+
+}
+
+
+/* =========================================================
+   SALARY
+========================================================= */
+
+.salary {
+
+    color: #36df91;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.status.active {
+
+    color: #2ee88c;
+
+    background: rgba(46, 232, 140, .08);
+
+    border: 1px solid rgba(46, 232, 140, .20);
+
+}
+
+
+.status.inactive {
+
+    color: #ff596d;
+
+    background: rgba(255, 89, 109, .08);
+
+    border: 1px solid rgba(255, 89, 109, .20);
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+
+    text-align: center;
+
+    padding: 60px;
+
+    color: #62748f;
+
+}
+
+
+.empty-icon {
+
+    font-size: 35px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.empty-state h3 {
+
+    color: white;
+
+    margin-bottom: 6px;
+
+}
+
+
+.empty-state p {
+
+    color: #62748f;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .staff-form {
+
+        grid-template-columns:
+            1fr 1fr 1fr;
+
+    }
+
+    .add-button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .sidebar {
+
+        width: 240px;
+
+        min-width: 240px;
+
+    }
+
+    .main-content {
+
+        margin-left: 240px;
+
+        width: calc(100% - 240px);
+
+        padding: 35px 25px;
+
+    }
+
+    .summary-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        min-width: 100%;
+
+        height: auto;
+
+    }
+
+    .admin-layout {
+
+        display: block;
+
+    }
+
+    .main-content {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 25px 18px;
+
+    }
+
+    .staff-header {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+    }
+
+    .staff-header h1 {
+
+        font-size: 30px;
+
+    }
+
+    .staff-form {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .list-header {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 18px;
+
+    }
+
+    #staffSearch {
+
+        width: 100%;
+
+    }
+
+}

@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | CashFlow Rescue AI</title>
+
+    <!-- CUSTOMER DASHBOARD CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/customer_dashboard.css') }}">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+        
+</head>
+
+
+<body>
+
+
+<div class="customer-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ◆
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Cash<span>Flow</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Rescue AI
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MAIN MENU -->
+
+        <div class="menu-title">
+            CUSTOMER
+        </div>
+
+
+        <nav class="nav-menu">
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="nav-item active">
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+
+            <!-- TRANSACTIONS -->
+
+            <a href="#"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    💳
+                </span>
+
+                <span>
+                    Transactions
+                </span>
+
+            </a>
+
+
+
+            <!-- EXPLORE PRODUCTS -->
+
+           <a href="{{ url_for('explore_products') }}" class="customer-nav-item">
+    <span class="nav-icon">📦</span>
+    <span>Explore Products</span>
+</a>
+
+
+            <!-- PROFILE -->
+
+            <a href="#"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    👤
+                </span>
+
+                <span>
+                    Profile
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- ACCOUNT -->
+
+        <div class="menu-title system-title">
+            ACCOUNT
+        </div>
+
+
+        <nav class="nav-menu">
+
+
+            <!-- SETTINGS -->
+
+            <a href="#"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+
+            <!-- LOGOUT -->
+
+            <a href="{{ url_for('home') }}"
+               class="nav-item logout">
+
+                <span class="nav-icon">
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="top-header">
+
+
+            <div>
+
+                <div class="page-label">
+                    CUSTOMER PORTAL
+                </div>
+
+<h1>
+    Welcome
+    <span>
+        {{ customer_name if customer_name else "Customer" }}
+    </span>
+</h1>
+
+                <p>
+                    Here's what's happening with your finances today.
+                </p>
+
+            </div>
+
+
+
+            <div class="header-right">
+
+
+                <!-- NOTIFICATION -->
+
+                <div class="notification">
+
+                    🔔
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+
+                <!-- PROFILE -->
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        C
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Customer
+                        </strong>
+
+                        <span>
+                            Business Account
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =====================================================
+             MAIN BALANCE
+        ====================================================== -->
+
+        <section class="balance-card">
+
+
+            <div class="balance-left">
+
+
+                <div class="balance-label">
+                    AVAILABLE BALANCE
+                </div>
+
+
+                <div class="balance-amount">
+                    ₹4,85,000
+                </div>
+
+
+                <div class="balance-change">
+
+                    <span>
+                        ↑ 8.6%
+                    </span>
+
+                    from last month
+
+                </div>
+
+
+                <!-- No customer_balance route -->
+
+                <a href="{{ url_for('customer_dashboard') }}"
+                   class="view-balance">
+
+                    View balance details →
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="balance-right">
+
+
+                <div class="mini-chart">
+
+                    <div class="chart-line">
+
+                        <span style="height:35%"></span>
+                        <span style="height:45%"></span>
+                        <span style="height:40%"></span>
+                        <span style="height:55%"></span>
+                        <span style="height:48%"></span>
+                        <span style="height:68%"></span>
+                        <span style="height:62%"></span>
+                        <span style="height:78%"></span>
+                        <span style="height:72%"></span>
+                        <span style="height:88%"></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-caption">
+                    Balance trend · Last 30 days
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SUMMARY CARDS
+        ====================================================== -->
+
+        <section class="summary-grid">
+
+
+            <!-- RECEIVABLE -->
+
+            <div class="summary-card">
+
+
+                <div class="summary-top">
+
+                    <div class="summary-icon green">
+                        ↑
+                    </div>
+
+                    <span class="summary-tag green-tag">
+                        RECEIVABLE
+                    </span>
+
+                </div>
+
+
+                <span class="summary-label">
+                    MONEY TO RECEIVE
+                </span>
+
+
+                <strong>
+                    ₹2,40,000
+                </strong>
+
+
+                <p>
+                    6 outstanding invoices
+                </p>
+
+
+            </div>
+
+
+
+            <!-- PAYABLE -->
+
+            <div class="summary-card">
+
+
+                <div class="summary-top">
+
+                    <div class="summary-icon red">
+                        ↓
+                    </div>
+
+                    <span class="summary-tag red-tag">
+                        PAYABLE
+                    </span>
+
+                </div>
+
+
+                <span class="summary-label">
+                    MONEY TO PAY
+                </span>
+
+
+                <strong>
+                    ₹1,35,000
+                </strong>
+
+
+                <p>
+                    4 upcoming payments
+                </p>
+
+
+            </div>
+
+
+
+            <!-- NET FLOW -->
+
+            <div class="summary-card">
+
+
+                <div class="summary-top">
+
+                    <div class="summary-icon purple">
+                        ₹
+                    </div>
+
+                    <span class="summary-tag purple-tag">
+                        THIS MONTH
+                    </span>
+
+                </div>
+
+
+                <span class="summary-label">
+                    NET CASH FLOW
+                </span>
+
+
+                <strong>
+                    +₹85,000
+                </strong>
+
+
+                <p>
+                    Positive cash movement
+                </p>
+
+
+            </div>
+
+
+
+            <!-- HEALTH -->
+
+            <div class="summary-card">
+
+
+                <div class="summary-top">
+
+                    <div class="summary-icon cyan">
+                        ✓
+                    </div>
+
+                    <span class="summary-tag cyan-tag">
+                        STATUS
+                    </span>
+
+                </div>
+
+
+                <span class="summary-label">
+                    FINANCIAL HEALTH
+                </span>
+
+
+                <strong class="healthy">
+                    Healthy
+                </strong>
+
+
+                <p>
+                    82 / 100 health score
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CONTENT GRID
+        ====================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- =================================================
+                 CASH FLOW
+            ================================================== -->
+
+            <div class="cashflow-card">
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <div class="section-label">
+                            CASH ACTIVITY
+                        </div>
+
+                        <h2>
+                            Cash Flow Overview
+                        </h2>
+
+                    </div>
+
+
+                    <select>
+
+                        <option>
+                            Last 30 days
+                        </option>
+
+                        <option>
+                            Last 90 days
+                        </option>
+
+                        <option>
+                            This year
+                        </option>
+
+                    </select>
+
+
+                </div>
+
+
+
+                <div class="chart-area">
+
+
+                    <div class="y-labels">
+
+                        <span>₹5L</span>
+                        <span>₹4L</span>
+                        <span>₹3L</span>
+                        <span>₹2L</span>
+                        <span>₹1L</span>
+                        <span>₹0</span>
+
+                    </div>
+
+
+
+                    <div class="chart">
+
+
+                        <div class="grid-line one"></div>
+                        <div class="grid-line two"></div>
+                        <div class="grid-line three"></div>
+                        <div class="grid-line four"></div>
+                        <div class="grid-line five"></div>
+
+
+
+                        <div class="bars">
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:52%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:31%">
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:65%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:40%">
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:48%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:34%">
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:72%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:42%">
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:61%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:36%">
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="bar-group">
+
+                                <div class="bar income"
+                                     style="height:82%">
+                                </div>
+
+                                <div class="bar expense"
+                                     style="height:44%">
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="x-labels">
+
+                            <span>Aug 1</span>
+                            <span>Aug 7</span>
+                            <span>Aug 14</span>
+                            <span>Aug 21</span>
+                            <span>Aug 28</span>
+                            <span>Today</span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="chart-legend">
+
+
+                    <span>
+
+                        <i class="income-dot"></i>
+
+                        Money In
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="expense-dot"></i>
+
+                        Money Out
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 UPCOMING PAYMENTS
+            ================================================== -->
+
+            <div class="upcoming-card">
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <div class="section-label">
+                            UPCOMING
+                        </div>
+
+                        <h2>
+                            Payments Due
+                        </h2>
+
+                    </div>
+
+
+                    <a href="#">
+                        View all
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="payment-list">
+
+
+                    <div class="payment-item">
+
+
+                        <div class="payment-icon red">
+                            ↓
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Supplier Payment
+                            </strong>
+
+                            <span>
+                                Due in 2 days
+                            </span>
+
+                        </div>
+
+
+                        <strong class="payment-amount">
+                            ₹45,000
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="payment-item">
+
+
+                        <div class="payment-icon orange">
+                            ↓
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Office Rent
+                            </strong>
+
+                            <span>
+                                Due in 5 days
+                            </span>
+
+                        </div>
+
+
+                        <strong class="payment-amount">
+                            ₹32,000
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="payment-item">
+
+
+                        <div class="payment-icon purple">
+                            ↓
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Software Subscription
+                            </strong>
+
+                            <span>
+                                Due in 8 days
+                            </span>
+
+                        </div>
+
+
+                        <strong class="payment-amount">
+                            ₹18,500
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="payment-item">
+
+
+                        <div class="payment-icon blue">
+                            ↓
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Vendor Invoice
+                            </strong>
+
+                            <span>
+                                Due in 12 days
+                            </span>
+
+                        </div>
+
+
+                        <strong class="payment-amount">
+                            ₹39,500
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             BOTTOM GRID
+        ====================================================== -->
+
+        <section class="bottom-grid">
+
+
+            <!-- =================================================
+                 RECENT TRANSACTIONS
+            ================================================== -->
+
+            <div class="transactions-card">
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <div class="section-label">
+                            RECENT ACTIVITY
+                        </div>
+
+                        <h2>
+                            Recent Transactions
+                        </h2>
+
+                    </div>
+
+
+                    <a href="#">
+                        View all
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="transaction-list">
+
+
+                    <!-- TRANSACTION 1 -->
+
+                    <div class="transaction">
+
+
+                        <div class="transaction-icon received">
+                            ↑
+                        </div>
+
+
+                        <div class="transaction-info">
+
+                            <strong>
+                                Customer Payment
+                            </strong>
+
+                            <span>
+                                Invoice #INV-2048
+                            </span>
+
+                        </div>
+
+
+                        <span class="transaction-date">
+                            Today
+                        </span>
+
+
+                        <strong class="received-text">
+                            +₹85,000
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <!-- TRANSACTION 2 -->
+
+                    <div class="transaction">
+
+
+                        <div class="transaction-icon paid">
+                            ↓
+                        </div>
+
+
+                        <div class="transaction-info">
+
+                            <strong>
+                                Supplier Payment
+                            </strong>
+
+                            <span>
+                                Supplier #SUP-102
+                            </span>
+
+                        </div>
+
+
+                        <span class="transaction-date">
+                            Yesterday
+                        </span>
+
+
+                        <strong class="paid-text">
+                            -₹32,500
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <!-- TRANSACTION 3 -->
+
+                    <div class="transaction">
+
+
+                        <div class="transaction-icon received">
+                            ↑
+                        </div>
+
+
+                        <div class="transaction-info">
+
+                            <strong>
+                                Customer Payment
+                            </strong>
+
+                            <span>
+                                Invoice #INV-2041
+                            </span>
+
+                        </div>
+
+
+                        <span class="transaction-date">
+                            Aug 29
+                        </span>
+
+
+                        <strong class="received-text">
+                            +₹62,000
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <!-- TRANSACTION 4 -->
+
+                    <div class="transaction">
+
+
+                        <div class="transaction-icon paid">
+                            ↓
+                        </div>
+
+
+                        <div class="transaction-info">
+
+                            <strong>
+                                Office Expense
+                            </strong>
+
+                            <span>
+                                Utilities
+                            </span>
+
+                        </div>
+
+
+                        <span class="transaction-date">
+                            Aug 28
+                        </span>
+
+
+                        <strong class="paid-text">
+                            -₹18,500
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 AI INSIGHT
+            ================================================== -->
+
+            <div class="ai-card">
+
+
+                <div class="ai-header">
+
+
+                    <div class="ai-symbol">
+                        ✦
+                    </div>
+
+
+                    <div>
+
+                        <div class="section-label">
+                            AI INSIGHT
+                        </div>
+
+                        <h2>
+                            Your financial pulse
+                        </h2>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="ai-status">
+
+                    <span class="ai-status-dot"></span>
+
+                    Looking healthy
+
+                </div>
+
+
+
+                <p class="ai-main-text">
+
+                    Your current balance can comfortably
+                    cover upcoming payments.
+
+                </p>
+
+
+
+                <div class="ai-metrics">
+
+
+                    <div>
+
+                        <span>
+                            CASH BUFFER
+                        </span>
+
+                        <strong>
+                            32 days
+                        </strong>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            COLLECTION RATE
+                        </span>
+
+                        <strong>
+                            91%
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="ai-tip">
+
+
+                    <span>
+                        ✦
+                    </span>
+
+
+                    <p>
+
+                        Collect your ₹2,40,000 outstanding
+                        invoices to strengthen your cash buffer.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <a href="#"
+                   class="ai-link">
+
+                    View AI insights →
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INVOICE ALERT
+        ====================================================== -->
+
+        <section class="invoice-alert">
+
+
+            <div class="invoice-alert-icon">
+                🧾
+            </div>
+
+
+            <div class="invoice-alert-content">
+
+
+                <span>
+                    PAYMENT REMINDER
+                </span>
+
+
+                <h3>
+                    6 invoices are currently outstanding.
+                </h3>
+
+
+                <p>
+
+                    ₹2,40,000 is expected from your customers.
+                    Following up on overdue invoices could improve
+                    your available cash.
+
+                </p>
+
+
+            </div>
+
+
+            <a href="#">
+                View Invoices →
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cash Flow | CashFlow Rescue AI</title>
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/cashflow.css') }}"
+    >
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+</head>
+
+
+<body>
+
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    {% include "components/sidebar.html" %}
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+
+            <div>
+
+                <h1>
+                    Cash Flow
+                </h1>
+
+                <p>
+                    Track and analyze all the money coming in
+                    and going out of your business.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+
+                <button class="date-selector">
+
+                    <span>
+                        01 May 2025 - 31 May 2025
+                    </span>
+
+                    <span class="calendar-icon">
+                        📅
+                    </span>
+
+                </button>
+
+
+                <button class="export-btn">
+
+                    <span>
+                        ↓
+                    </span>
+
+                    Export
+
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =====================================================
+             TOP CASH METRICS
+        ====================================================== -->
+
+        <section class="metrics-grid">
+
+
+            <!-- INFLOW -->
+
+            <div class="metric-card">
+
+                <div class="metric-icon inflow-icon">
+                    ↑
+                </div>
+
+                <div class="metric-info">
+
+                    <div class="metric-label">
+                        Total Inflows
+                    </div>
+
+                  <div class="metric-value">
+    ₹{{ "{:,.2f}".format(total_inflows) }}
+</div>
+
+                    <div class="metric-change green">
+                        ↑ 12.5%
+                        <span>vs Apr 2025</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- OUTFLOW -->
+
+            <div class="metric-card">
+
+                <div class="metric-icon outflow-icon">
+                    ↓
+                </div>
+
+                <div class="metric-info">
+
+                    <div class="metric-label">
+                        Total Outflows
+                    </div>
+
+                  <div class="metric-value">
+    ₹{{ "{:,.2f}".format(total_outflows) }}
+</div>
+
+                    <div class="metric-change red">
+                        ↓ 5.3%
+                        <span>vs Apr 2025</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NET -->
+
+            <div class="metric-card">
+
+                <div class="metric-icon net-icon">
+                    ↗
+                </div>
+
+                <div class="metric-info">
+
+                    <div class="metric-label">
+                        Net Cash Flow
+                    </div>
+<div class="metric-value">
+    ₹{{ "{:,.2f}".format(net_cash_flow) }}
+</div>
+
+                    <div class="metric-change blue">
+                        ↑ 18.2%
+                        <span>vs Apr 2025</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CLOSING BALANCE -->
+
+            <div class="metric-card">
+
+                <div class="metric-icon balance-icon">
+                    ₹
+                </div>
+
+                <div class="metric-info">
+
+                    <div class="metric-label">
+                        Closing Balance
+                    </div>
+
+                <div class="metric-value">
+    ₹{{ "{:,.2f}".format(closing_balance) }}
+</div>
+
+                    <div class="metric-change muted">
+                        As on 31 May 2025
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CASH POSITION + FILTERS
+        ====================================================== -->
+
+      <section class="position-row">
+
+    <!-- =====================================================
+         CASH POSITION
+    ====================================================== -->
+
+    <div class="cash-position">
+
+        <div class="position-title">
+            Cash Position
+        </div>
+
+        <div class="position-item">
+
+            <span>
+                Opening Balance
+            </span>
+
+            <strong>
+                ₹{{ "{:,.2f}".format(opening_balance or 0) }}
+            </strong>
+
+            <small>
+                Current Month
+            </small>
+
+        </div>
+
+        <div class="position-divider"></div>
+
+        <div class="position-item">
+
+            <span>
+                Net Cash Flow
+            </span>
+
+            <strong class="green-text">
+                ₹{{ "{:,.2f}".format(net_cash_flow or 0) }}
+            </strong>
+
+        </div>
+
+        <div class="position-divider"></div>
+
+        <div class="position-item">
+
+            <span>
+                Closing Balance
+            </span>
+
+            <strong class="purple-text">
+                ₹{{ "{:,.2f}".format(closing_balance or 0) }}
+            </strong>
+
+            <small>
+                Current Balance
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         OUTFLOW BREAKDOWN
+    ====================================================== -->
+
+    <div class="outflow-breakdown">
+
+        <div class="position-title">
+            Outflow Breakdown
+        </div>
+
+
+        <!-- STAFF SALARY -->
+
+        <div class="outflow-item">
+
+            <div class="outflow-info">
+
+                <span class="outflow-icon">
+                    👥
+                </span>
+
+                <div>
+
+                    <strong>
+                        Staff Salary
+                    </strong>
+
+                    <small>
+                        Active employee payroll
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="outflow-value">
+
+                <strong>
+                    ₹{{ "{:,.2f}".format(staff_payroll or 0) }}
+                </strong>
+
+                <a href="{{ url_for('staff') }}" class="edit-outflow-btn">
+                    Edit
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUPPLIER & INVENTORY -->
+
+        <div class="outflow-item">
+
+            <div class="outflow-info">
+
+                <span class="outflow-icon">
+                    📦
+                </span>
+
+                <div>
+
+                    <strong>
+                        Supplier & Inventory
+                    </strong>
+
+                    <small>
+                        Inventory, raw materials & suppliers
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="outflow-value">
+
+                <strong>
+                    ₹{{ "{:,.2f}".format(supplier_inventory or 0) }}
+                </strong>
+
+              <button
+    type="button"
+    class="edit-outflow-btn"
+    data-category="Supplier & Inventory"
+    data-amount="{{ supplier_inventory or 0 }}"
+    onclick="editOutflow(this.dataset.category, this.dataset.amount)"
+>
+    Edit
+</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- OFFICE & UTILITIES -->
+
+        <div class="outflow-item">
+
+            <div class="outflow-info">
+
+                <span class="outflow-icon">
+                    🏢
+                </span>
+
+                <div>
+
+                    <strong>
+                        Office & Utilities
+                    </strong>
+
+                    <small>
+                        Rent, electricity, internet & maintenance
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="outflow-value">
+
+                <strong>
+                    ₹{{ "{:,.2f}".format(office_utilities or 0) }}
+                </strong>
+
+          <button
+    type="button"
+    class="edit-outflow-btn"
+    data-category="Office & Utilities"
+    data-amount="{{ office_utilities or 0 }}"
+    onclick="editOutflow(this.dataset.category, this.dataset.amount)"
+>
+    Edit
+</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- OTHER EXPENSES -->
+
+        <div class="outflow-item">
+
+            <div class="outflow-info">
+
+                <span class="outflow-icon">
+                    💳
+                </span>
+
+                <div>
+
+                    <strong>
+                        Other Expenses
+                    </strong>
+
+                    <small>
+                        Miscellaneous business expenses
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="outflow-value">
+
+                <strong>
+                    ₹{{ "{:,.2f}".format(other_expenses or 0) }}
+                </strong>
+
+              <button
+    type="button"
+    class="edit-outflow-btn"
+    data-category="Other Expenses"
+    data-amount="{{ other_expenses or 0 }}"
+    onclick="editOutflow(this.dataset.category, this.dataset.amount)"
+>
+    Edit
+</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="outflow-total">
+
+            <span>
+                Total Outflows
+            </span>
+
+            <strong>
+                ₹{{ "{:,.2f}".format(total_outflows or 0) }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CASH FLOW SETTINGS
+    ====================================================== -->
+
+    <form
+        action="/cashflow/settings"
+        method="POST"
+        class="cashflow-settings-form"
+    >
+
+        <div class="cashflow-setting">
+
+            <label for="opening_balance">
+                Opening Balance
+            </label>
+
+            <div class="cashflow-setting-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="opening_balance"
+                    name="opening_balance"
+                    value="{{ opening_balance or 0 }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="cashflow-setting">
+
+            <label for="manual_inflows">
+                Manual Inflows
+            </label>
+
+            <div class="cashflow-setting-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="manual_inflows"
+                    name="manual_inflows"
+                    value="{{ manual_inflows or 0 }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="cashflow-setting">
+
+            <label for="manual_outflows">
+                Manual Outflows
+            </label>
+
+            <div class="cashflow-setting-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="manual_outflows"
+                    name="manual_outflows"
+                    value="{{ manual_outflows or 0 }}"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="cashflow-settings-button"
+        >
+            Update Cash Flow
+        </button>
+
+    </form>
+
+
+    <!-- =====================================================
+         FILTERS
+    ====================================================== -->
+
+    <div class="filters">
+
+        <!-- ACCOUNT FILTER -->
+
+        <select id="accountFilter">
+
+            <option value="">
+                🏦 All Accounts
+            </option>
+
+            {% for account in accounts %}
+
+                <option value="{{ account }}">
+                    {{ account }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- CATEGORY FILTER -->
+
+        <select id="categoryFilter">
+
+            <option value="">
+                🏷 All Categories
+            </option>
+
+            {% for category in categories %}
+
+                <option value="{{ category }}">
+                    {{ category }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- APPLY FILTER -->
+
+        <button
+            type="button"
+            class="filter-btn"
+            onclick="applyFilters()"
+        >
+            ⚱ Apply Filter
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- =====================================================
+             TRANSACTIONS
+        ====================================================== -->
+
+        <section class="panel transactions-panel">
+
+
+            <div class="panel-heading">
+
+
+                <div>
+
+                    <h2>
+                        Cash Flow Transactions
+                    </h2>
+
+                </div>
+
+
+                <div class="transaction-tools">
+
+
+                    <div class="search-box">
+
+                        <span>
+                            🔍
+                        </span>
+
+                        <input
+                            type="text"
+                            placeholder="Search transactions..."
+                        >
+
+                    </div>
+
+
+                    <button class="columns-btn">
+                        ▦ Columns
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TRANSACTION TABS -->
+
+            <div class="transaction-tabs">
+
+                <button class="tab active">
+                    All Transactions
+                </button>
+
+                <button class="tab">
+                    Inflows
+                </button>
+
+                <button class="tab">
+                    Outflows
+                </button>
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+
+                <table class="transaction-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Account
+                            </th>
+
+                            <th>
+                                Amount (₹)
+                            </th>
+
+                            <th>
+                                Balance (₹)
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="transactionTableBody">
+
+    {% set running_balance = opening_balance or 0 %}
+
+    {% for transaction in transactions %}
+
+        {% if transaction.type == "Inflow" %}
+            {% set running_balance =
+                running_balance + (transaction.amount or 0)
+            %}
+        {% else %}
+            {% set running_balance =
+                running_balance - (transaction.amount or 0)
+            %}
+        {% endif %}
+
+        <tr
+            class="transaction-row"
+            data-type="{{ transaction.type }}"
+            data-account="{{ transaction.account or '' }}"
+            data-category="{{ transaction.category or '' }}"
+        >
+
+            <!-- DATE -->
+
+            <td>
+
+                {% if transaction.transaction_date %}
+
+                    {{ transaction.transaction_date.strftime('%d %b %Y') }}
+
+                {% else %}
+
+                    —
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- DESCRIPTION -->
+
+            <td>
+
+                {{ transaction.description or "—" }}
+
+            </td>
+
+
+            <!-- CATEGORY -->
+
+            <td>
+
+                {% if transaction.category %}
+
+                    {% if transaction.type == "Inflow" %}
+
+                        <span class="category green-category">
+                            {{ transaction.category }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="category red-category">
+                            {{ transaction.category }}
+                        </span>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <span class="category">
+                        Uncategorized
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- TYPE -->
+
+            <td>
+
+                {% if transaction.type == "Inflow" %}
+
+                    <span class="type inflow-type">
+                        Inflow
+                    </span>
+
+                {% else %}
+
+                    <span class="type outflow-type">
+                        Outflow
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- ACCOUNT -->
+
+            <td>
+
+                {{ transaction.account or "—" }}
+
+            </td>
+
+
+            <!-- AMOUNT -->
+
+            <td>
+
+                {% if transaction.type == "Inflow" %}
+
+                    <span class="amount-positive">
+                        +{{ "{:,.2f}".format(transaction.amount or 0) }}
+                    </span>
+
+                {% else %}
+
+                    <span class="amount-negative">
+                        -{{ "{:,.2f}".format(transaction.amount or 0) }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- BALANCE -->
+
+            <td>
+
+                ₹{{ "{:,.2f}".format(running_balance) }}
+
+            </td>
+
+        </tr>
+
+    {% else %}
+
+        <tr>
+
+            <td
+                colspan="7"
+                style="text-align:center; padding:50px;"
+            >
+
+                No transactions found.
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+</tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+            <!-- PAGINATION -->
+
+           <div class="table-footer">
+
+    <span id="transactionCount">
+        Showing {{ transactions|length }} transactions
+    </span>
+
+    <div class="pagination">
+
+        <button type="button">
+            ‹
+        </button>
+
+        <button
+            type="button"
+            class="page-active">
+            1
+        </button>
+
+        <button type="button">
+            ›
+        </button>
+
+    </div>
+
+</div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             ANALYTICS
+        ====================================================== -->
+
+        <section class="analytics-grid">
+
+
+            <!-- CASH FLOW TREND -->
+
+            <div class="panel trend-panel">
+
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Cash Flow Trend
+                        </h2>
+
+                        <span class="info">
+                            ⓘ
+                        </span>
+
+                    </div>
+
+
+                    <select class="small-select">
+
+                        <option>
+                            Daily View
+                        </option>
+
+                        <option>
+                            Weekly View
+                        </option>
+
+                        <option>
+                            Monthly View
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="legend">
+
+                    <span>
+                        <i class="legend-green"></i>
+                        Inflow
+                    </span>
+
+                    <span>
+                        <i class="legend-red"></i>
+                        Outflow
+                    </span>
+
+                    <span>
+                        <i class="legend-blue"></i>
+                        Net Cash Flow
+                    </span>
+
+                </div>
+
+
+                <div class="trend-chart">
+
+
+                    <div class="y-labels">
+
+                        <span>3L</span>
+                        <span>2L</span>
+                        <span>1L</span>
+                        <span>0</span>
+                        <span>-1L</span>
+                        <span>-2L</span>
+
+                    </div>
+
+
+                    <div class="chart-box">
+
+
+                        <div class="grid-line line-1"></div>
+                        <div class="grid-line line-2"></div>
+                        <div class="grid-line line-3"></div>
+                        <div class="grid-line line-4"></div>
+                        <div class="grid-line line-5"></div>
+
+
+                        <svg
+                            viewBox="0 0 650 230"
+                            preserveAspectRatio="none"
+                        >
+
+
+                            <!-- INFLOW -->
+
+                            <polyline
+                                points="
+                                0,125
+                                30,118
+                                60,120
+                                90,126
+                                120,95
+                                150,108
+                                180,86
+                                210,90
+                                240,112
+                                270,80
+                                300,89
+                                330,66
+                                360,50
+                                390,72
+                                420,83
+                                450,64
+                                480,79
+                                510,61
+                                540,75
+                                570,58
+                                600,69
+                                650,47
+                                "
+                                fill="none"
+                                stroke="#35df78"
+                                stroke-width="3"
+                            />
+
+
+                            <!-- OUTFLOW -->
+
+                            <polyline
+                                points="
+                                0,170
+                                30,162
+                                60,168
+                                90,154
+                                120,148
+                                150,157
+                                180,142
+                                210,150
+                                240,132
+                                270,138
+                                300,120
+                                330,131
+                                360,118
+                                390,128
+                                420,112
+                                450,119
+                                480,105
+                                510,120
+                                540,107
+                                570,115
+                                600,101
+                                650,112
+                                "
+                                fill="none"
+                                stroke="#ff4657"
+                                stroke-width="3"
+                            />
+
+
+                            <!-- NET -->
+
+                            <polyline
+                                points="
+                                0,205
+                                30,185
+                                60,197
+                                90,190
+                                120,201
+                                150,179
+                                180,198
+                                210,176
+                                240,202
+                                270,181
+                                300,192
+                                330,169
+                                360,188
+                                390,173
+                                420,195
+                                450,174
+                                480,192
+                                510,166
+                                540,187
+                                570,173
+                                600,191
+                                650,169
+                                "
+                                fill="none"
+                                stroke="#2489ff"
+                                stroke-width="2.5"
+                            />
+
+                        </svg>
+
+
+                        <div class="x-labels">
+
+                            <span>01 May</span>
+                            <span>08 May</span>
+                            <span>15 May</span>
+                            <span>22 May</span>
+                            <span>31 May</span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- INFLOW VS OUTFLOW -->
+
+            <div class="panel donut-panel">
+
+
+                <div class="panel-heading">
+
+                    <h2>
+                        Inflow vs Outflow
+                    </h2>
+
+                    <span class="info">
+                        ⓘ
+                    </span>
+
+                </div>
+
+
+                <div class="donut-content">
+
+
+                    <div class="donut-chart">
+
+                        <div class="donut-hole">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong>
+                                ₹22,25,000
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="donut-details">
+
+
+                        <div class="donut-item">
+
+                            <span class="dot green-dot"></span>
+
+                            <div>
+
+                                <p>
+                                    Inflows
+                                </p>
+
+                                <strong>
+                                    ₹12,45,000
+                                </strong>
+
+                                <small>
+                                    55.9%
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="donut-item">
+
+                            <span class="dot red-dot"></span>
+
+                            <div>
+
+                                <p>
+                                    Outflows
+                                </p>
+
+                                <strong>
+                                    ₹9,80,000
+                                </strong>
+
+                                <small>
+                                    44.1%
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <div class="net-result">
+
+                    <span>
+                        ↗
+                    </span>
+
+                    <div>
+
+                        <small>
+                            Net Cash Flow
+                        </small>
+
+                        <strong>
+                            ₹2,65,000
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="panel category-panel">
+
+
+                <div class="panel-heading">
+
+                    <h2>
+                        Cash Flow by Category
+                    </h2>
+
+                    <select class="small-select">
+
+                        <option>
+                            Top 5
+                        </option>
+
+                        <option>
+                            Top 10
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <table class="category-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Inflow (₹)
+                            </th>
+
+                            <th>
+                                Outflow (₹)
+                            </th>
+
+                            <th>
+                                Net (₹)
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Customer Payments
+                            </td>
+
+                            <td>
+                                6,85,000
+                            </td>
+
+                            <td>
+                                —
+                            </td>
+
+                            <td class="positive">
+                                +6,85,000
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Project Income
+                            </td>
+
+                            <td>
+                                2,45,000
+                            </td>
+
+                            <td>
+                                —
+                            </td>
+
+                            <td class="positive">
+                                +2,45,000
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Other Income
+                            </td>
+
+                            <td>
+                                1,15,000
+                            </td>
+
+                            <td>
+                                —
+                            </td>
+
+                            <td class="positive">
+                                +1,15,000
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Purchases
+                            </td>
+
+                            <td>
+                                —
+                            </td>
+
+                            <td>
+                                4,20,000
+                            </td>
+
+                            <td class="negative">
+                                -4,20,000
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Employee Cost
+                            </td>
+
+                            <td>
+                                —
+                            </td>
+
+                            <td>
+                                2,80,000
+                            </td>
+
+                            <td class="negative">
+                                -2,80,000
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr>
+
+                            <td>
+                                Total
+                            </td>
+
+                            <td>
+                                12,45,000
+                            </td>
+
+                            <td>
+                                9,80,000
+                            </td>
+
+                            <td class="positive">
+                                +2,65,000
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- INFO MESSAGE -->
+
+        <div class="info-message">
+
+            <span>
+                ●
+            </span>
+
+            <p>
+                <strong>Positive net cash flow</strong>
+                means more money is coming in than going out.
+                Negative net cash flow means more money is going
+                out than coming in.
+            </p>
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script>
+
+    /* ==========================================
+       TRANSACTION TABS
+    ========================================== */
+
+    const tabs = document.querySelectorAll(".tab");
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener("click", function () {
+
+            tabs.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+
+    /* ==========================================
+       SEARCH TRANSACTIONS
+    ========================================== */
+
+    const searchInput =
+        document.querySelector(".search-box input");
+
+    const rows =
+        document.querySelectorAll(
+            ".transaction-table tbody tr"
+        );
+
+
+    searchInput.addEventListener("input", function () {
+
+        const value =
+            this.value.toLowerCase();
+
+
+        rows.forEach(row => {
+
+            const text =
+                row.textContent.toLowerCase();
+
+
+            row.style.display =
+                text.includes(value)
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+
+    /* ==========================================
+       EXPORT BUTTON
+    ========================================== */
+
+    const exportButton =
+        document.querySelector(".export-btn");
+
+
+    exportButton.addEventListener("click", function () {
+
+        alert(
+            "Cash flow report export will be connected to Flask later."
+        );
+
+    });
+
+function applyFilters() {
+
+    const selectedAccount =
+        document.getElementById("accountFilter").value;
+
+    const selectedCategory =
+        document.getElementById("categoryFilter").value;
+
+    const rows =
+        document.querySelectorAll(".transaction-row");
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        const rowAccount =
+            row.dataset.account || "";
+
+        const rowCategory =
+            row.dataset.category || "";
+
+        const accountMatch =
+            selectedAccount === "" ||
+            rowAccount === selectedAccount;
+
+        const categoryMatch =
+            selectedCategory === "" ||
+            rowCategory === selectedCategory;
+
+        if (accountMatch && categoryMatch) {
+
+            row.style.display = "";
+
+            visibleCount++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+
+    const count =
+        document.getElementById("transactionCount");
+
+    if (count) {
+
+        count.textContent =
+            "Showing " +
+            visibleCount +
+            " transactions";
+
+    }
+
+}
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,469 @@
+/* =========================================================
+   CASHFLOW RESCUE AI
+   COMMON ADMIN SIDEBAR
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 255px;
+    min-width: 255px;
+
+    height: 100vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 22px 14px;
+
+    background: #071225;
+
+    border-right: 1px solid #172d4b;
+
+    z-index: 1000;
+}
+
+
+/* =========================================================
+   SIDEBAR SCROLLBAR
+========================================================= */
+
+.sidebar::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+.sidebar::-webkit-scrollbar-thumb {
+
+    background: #263b60;
+
+    border-radius: 10px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+
+    background: #5b3aa8;
+
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 6px 10px 25px;
+
+}
+
+
+.brand-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    border-radius: 10px;
+
+    background: #7029d9;
+
+    color: #ffffff;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    flex-shrink: 0;
+
+}
+
+
+.brand-name {
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+}
+
+
+.brand-name span {
+
+    color: #a855f7;
+
+}
+
+
+.brand-subtitle {
+
+    margin-top: 3px;
+
+    color: #6f83a6;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.8px;
+
+}
+
+
+/* =========================================================
+   MENU TITLE
+========================================================= */
+
+.menu-title {
+
+    padding: 12px 12px 8px;
+
+    color: #5e7397;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+
+}
+
+
+/* =========================================================
+   NAVIGATION CONTAINER
+========================================================= */
+
+.nav-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+/* =========================================================
+   NAVIGATION ITEM
+========================================================= */
+
+.nav-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: #8da3c7;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.nav-item:hover {
+
+    background: #0c1c34;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   ACTIVE ITEM
+========================================================= */
+
+.nav-item.active {
+
+    background: #261445;
+
+    color: #c084fc;
+
+}
+
+
+.nav-item.active .nav-icon {
+
+    color: #c084fc;
+
+}
+
+
+/* =========================================================
+   NAV ICON
+========================================================= */
+
+.nav-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 22px;
+
+    min-width: 22px;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    line-height: 1;
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.nav-item.logout:hover {
+
+    background: #26141b;
+
+    color: #ff7185;
+
+}
+
+
+/* =========================================================
+   SIDEBAR DIVIDER
+========================================================= */
+
+.sidebar-divider {
+
+    width: calc(100% - 16px);
+
+    height: 1px;
+
+    margin: 16px 8px;
+
+    background: #172d4b;
+
+}
+
+
+/* =========================================================
+   MAIN PAGE OFFSET
+   Use this on pages containing the common sidebar.
+========================================================= */
+
+.main-content {
+
+    width: calc(100% - 255px);
+
+    min-height: 100vh;
+
+    margin-left: 255px;
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+
+        width: 220px;
+
+        min-width: 220px;
+
+    }
+
+
+    .main-content {
+
+        width: calc(100% - 220px);
+
+        margin-left: 220px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        width: 70px;
+
+        min-width: 70px;
+
+        padding: 18px 8px;
+
+    }
+
+
+    .brand {
+
+        justify-content: center;
+
+        padding-left: 0;
+
+        padding-right: 0;
+
+    }
+
+
+    .brand-text,
+    .menu-title,
+    .nav-item > span:not(.nav-icon) {
+
+        display: none;
+
+    }
+
+
+    .nav-item {
+
+        justify-content: center;
+
+        padding: 11px 5px;
+
+    }
+
+
+    .nav-icon {
+
+        width: auto;
+
+        min-width: auto;
+
+    }
+
+
+    .sidebar-divider {
+
+        width: calc(100% - 8px);
+
+        margin-left: 4px;
+
+        margin-right: 4px;
+
+    }
+
+
+    .main-content {
+
+        width: calc(100% - 70px);
+
+        margin-left: 70px;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .sidebar {
+
+        width: 58px;
+
+        min-width: 58px;
+
+    }
+
+
+    .brand-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 15px;
+
+    }
+
+
+    .main-content {
+
+        width: calc(100% - 58px);
+
+        margin-left: 58px;
+
+    }
+
+}

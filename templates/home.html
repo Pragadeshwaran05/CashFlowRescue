@@ -1,0 +1,5632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CashFlow Rescue AI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* ==========================================================
+           CASHFLOW RESCUE AI
+           ALL CSS
+        ========================================================== */
+
+        :root {
+            --bg: #020817;
+            --bg-2: #061126;
+            --card: rgba(9, 20, 45, .78);
+
+            --purple: #7b2cff;
+            --purple-light: #ad65ff;
+
+            --cyan: #18d9ee;
+            --green: #39df72;
+            --yellow: #f5b632;
+            --red: #f34b58;
+            --blue: #278cff;
+
+            --text: #f5f7ff;
+            --muted: #98a6c1;
+
+            --border: rgba(114, 137, 184, .22);
+
+            --container: 1380px;
+        }
+
+
+        /* RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(
+                    circle at 70% 10%,
+                    rgba(103, 39, 220, .15),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 5% 55%,
+                    rgba(0, 205, 235, .06),
+                    transparent 25%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* BACKGROUND */
+
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(150px);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .glow-purple {
+            top: -200px;
+            right: -200px;
+            background: rgba(106, 34, 255, .16);
+        }
+
+        .glow-cyan {
+            bottom: -250px;
+            left: -250px;
+            background: rgba(0, 217, 238, .07);
+        }
+
+        .grid-background {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            opacity: .22;
+
+            background-image:
+                linear-gradient(
+                    rgba(90, 120, 180, .025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(90, 120, 180, .025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            width: calc(100% - 60px);
+            max-width: var(--container);
+            min-height: 82px;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid rgba(120, 140, 180, .12);
+
+            position: relative;
+            z-index: 20;
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-shield {
+            width: 43px;
+            height: 52px;
+            color: #883cff;
+        }
+
+        .logo-shield svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-shield.small {
+            width: 35px;
+            height: 43px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text strong {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .logo-text strong span {
+            color: var(--cyan);
+        }
+
+        .logo-text small {
+            margin-top: 5px;
+            color: #9b4dff;
+            font-size: 11px;
+        }
+
+
+        /* NAV */
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            margin-left: auto;
+            margin-right: 48px;
+        }
+
+        .desktop-nav a {
+            color: #b9c3d8;
+            font-size: 13px;
+            transition: .25s;
+            position: relative;
+        }
+
+        .desktop-nav a:hover,
+        .desktop-nav a.active {
+            color: white;
+        }
+
+        .desktop-nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -30px;
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--purple),
+                    #bd62ff
+                );
+
+            box-shadow: 0 0 12px rgba(125, 50, 255, .7);
+        }
+
+
+        /* NAV ACTIONS */
+
+        .nav-actions {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .login-btn {
+            height: 46px;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            background: rgba(8, 17, 38, .65);
+            border: 1px solid rgba(100, 125, 175, .28);
+
+            color: white;
+            border-radius: 9px;
+            transition: .25s;
+        }
+
+        .login-btn:hover {
+            border-color: var(--cyan);
+        }
+
+        .primary-btn {
+            border: none;
+            height: 46px;
+            padding: 0 22px;
+
+            border-radius: 9px;
+
+            color: white;
+            font-weight: 600;
+
+            background:
+                linear-gradient(
+                    105deg,
+                    #6420e8,
+                    #8128ff,
+                    #5320d4
+                );
+
+            box-shadow:
+                0 10px 28px rgba(95, 31, 220, .28),
+                inset 0 1px rgba(255,255,255,.15);
+
+            transition: .25s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 35px rgba(95, 31, 220, .4);
+        }
+
+        .primary-btn span {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+
+
+        /* MOBILE */
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+        }
+
+        .mobile-nav {
+            display: none;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            width: calc(100% - 60px);
+            max-width: var(--container);
+            margin: auto;
+
+            padding-top: 55px;
+
+            display: grid;
+            grid-template-columns: 430px 1fr;
+            gap: 50px;
+
+            align-items: center;
+        }
+
+
+        /* HERO CONTENT */
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            border: 1px solid rgba(32, 217, 238, .22);
+
+            background: rgba(8, 40, 61, .35);
+
+            color: var(--cyan);
+
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .4px;
+        }
+
+        .eyebrow span {
+            font-size: 15px;
+        }
+
+        .hero h1 {
+            margin-top: 25px;
+
+            font-size: clamp(42px, 4vw, 59px);
+            line-height: 1.06;
+
+            letter-spacing: -2.8px;
+            font-weight: 800;
+        }
+
+        .gradient-purple {
+            background:
+                linear-gradient(
+                    90deg,
+                    white,
+                    #b16aff
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .gradient-cyan {
+            color: var(--cyan);
+        }
+
+        .hero-description {
+            margin-top: 24px;
+            max-width: 500px;
+
+            color: #a5b0c7;
+
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 29px;
+        }
+
+        .large {
+            height: 49px;
+        }
+
+        .secondary-btn {
+            height: 46px;
+            padding: 0 19px;
+
+            border-radius: 9px;
+
+            background: rgba(7, 15, 34, .55);
+            border: 1px solid rgba(105, 128, 180, .35);
+
+            color: white;
+
+            transition: .25s;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--purple);
+        }
+
+        .secondary-btn span {
+            margin-left: 10px;
+        }
+
+        .play {
+            color: var(--cyan);
+        }
+
+        .trust-points {
+            display: flex;
+            gap: 32px;
+            margin-top: 37px;
+        }
+
+        .trust-points > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #c3cde0;
+            font-size: 11px;
+        }
+
+        .trust-icon {
+            font-size: 19px;
+        }
+
+        .cyan {
+            color: var(--cyan);
+        }
+
+
+        /* FORECAST */
+
+        .hero-dashboard {
+            min-width: 0;
+        }
+
+        .forecast-card {
+            min-height: 410px;
+            padding: 20px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(13, 27, 59, .9),
+                    rgba(5, 13, 31, .95)
+                );
+
+            border: 1px solid rgba(101, 126, 176, .23);
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,.22),
+                inset 0 1px rgba(255,255,255,.03);
+        }
+
+        .forecast-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .forecast-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .chart-icon {
+            color: #8861ff;
+            font-size: 22px;
+        }
+
+        .range-button {
+            height: 37px;
+            padding: 0 13px;
+
+            border-radius: 8px;
+
+            background: rgba(5, 14, 32, .65);
+            border: 1px solid rgba(104, 125, 168, .22);
+
+            color: #cbd4e4;
+            font-size: 10px;
+        }
+
+        .range-button span {
+            margin-left: 13px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            margin-top: 13px;
+
+            height: 310px;
+            padding-left: 42px;
+        }
+
+        .y-axis {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 30px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            color: #687691;
+            font-size: 9px;
+        }
+
+        .forecast-chart {
+            width: 100%;
+            height: 280px;
+            overflow: visible;
+        }
+
+        .chart-grid line {
+            stroke: rgba(105, 130, 174, .12);
+            stroke-width: 1;
+            stroke-dasharray: 3 5;
+        }
+
+        .zero-line {
+            stroke: rgba(190, 204, 230, .28);
+            stroke-width: 1;
+        }
+
+        .cash-line {
+            fill: none;
+            stroke: var(--cyan);
+            stroke-width: 3;
+
+            filter:
+                drop-shadow(
+                    0 0 5px rgba(24,217,238,.3)
+                );
+        }
+
+        .danger-line {
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 2.5;
+            stroke-dasharray: 7 7;
+        }
+
+        .forecast-chart circle {
+            fill: var(--cyan);
+            stroke: #092337;
+            stroke-width: 2;
+        }
+
+        .forecast-chart .danger-point {
+            fill: var(--red);
+        }
+
+        .chart-tooltip rect {
+            fill: rgba(8, 17, 39, .97);
+            stroke: rgba(91, 113, 157, .35);
+        }
+
+        .tooltip-red {
+            fill: var(--red);
+            font-size: 10px;
+        }
+
+        .tooltip-value {
+            fill: #ff5260;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .tooltip-date {
+            fill: #8e9bb5;
+            font-size: 8px;
+        }
+
+        .x-axis {
+            display: flex;
+            justify-content: space-between;
+
+            color: #697792;
+            font-size: 8px;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-top: 1px;
+        }
+
+        .chart-legend div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            color: #8997b1;
+            font-size: 9px;
+        }
+
+        .chart-legend i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .green-dot {
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(57,223,114,.5);
+        }
+
+        .yellow-dot {
+            background: var(--yellow);
+        }
+
+        .red-dot {
+            background: var(--red);
+        }
+
+
+        /* SECTIONS */
+
+        .section {
+            width: calc(100% - 60px);
+            max-width: var(--container);
+
+            margin: auto;
+            padding-top: 125px;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            margin-top: 13px;
+
+            font-size: 35px;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .section-heading h2 span {
+            background:
+                linear-gradient(
+                    90deg,
+                    #a960ff,
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .section-heading p {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* PROBLEM */
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+            margin-top: 45px;
+        }
+
+        .problem-card {
+            padding: 28px;
+            min-height: 170px;
+
+            border-radius: 14px;
+
+            background: rgba(8, 18, 40, .67);
+            border: 1px solid var(--border);
+
+            transition: .3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(130, 71, 255, .5);
+        }
+
+        .problem-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .problem-icon.purple {
+            background: rgba(125, 47, 255, .15);
+        }
+
+        .problem-icon.red {
+            background: rgba(243, 75, 88, .13);
+        }
+
+        .problem-icon.cyan {
+            background: rgba(24, 217, 238, .12);
+        }
+
+        .problem-card h3 {
+            font-size: 15px;
+        }
+
+        .problem-card p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+
+        /* WORKFLOW */
+
+        .workflow {
+            position: relative;
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+
+            gap: 20px;
+            margin-top: 65px;
+        }
+
+        .workflow-line {
+            position: absolute;
+
+            top: 27px;
+            left: 10%;
+            right: 10%;
+
+            border-top: 1px dashed rgba(137, 98, 255, .55);
+        }
+
+        .workflow-step {
+            position: relative;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 54px;
+            height: 54px;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            border: 3px solid #07132c;
+        }
+
+        .purple-bg {
+            background:
+                linear-gradient(
+                    135deg,
+                    #7629e8,
+                    #b24dff
+                );
+        }
+
+        .blue-bg {
+            background:
+                linear-gradient(
+                    135deg,
+                    #2464dd,
+                    #248cff
+                );
+        }
+
+        .green-bg {
+            background:
+                linear-gradient(
+                    135deg,
+                    #20b95e,
+                    #45df77
+                );
+        }
+
+        .workflow-step h3 {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .workflow-step p {
+            max-width: 170px;
+            margin: 7px auto 0;
+
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+
+        /* FEATURES */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 13px;
+            margin-top: 45px;
+        }
+
+        .feature-card {
+            display: flex;
+            gap: 15px;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            background: rgba(8, 18, 40, .7);
+            border: 1px solid var(--border);
+
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(125, 57, 255, .45);
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            font-size: 20px;
+        }
+
+        .purple-icon {
+            background: rgba(125, 47, 255, .14);
+        }
+
+        .red-icon {
+            background: rgba(243, 75, 88, .13);
+        }
+
+        .green-icon {
+            background: rgba(57, 223, 114, .12);
+        }
+
+        .cyan-icon {
+            background: rgba(24, 217, 238, .12);
+        }
+
+        .yellow-icon {
+            background: rgba(245, 182, 50, .12);
+        }
+
+        .feature-card h3 {
+            font-size: 13px;
+        }
+
+        .feature-card p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+
+        /* RESCUE PLAN */
+
+        .rescue-section {
+            padding-bottom: 30px;
+        }
+
+        .rescue-layout {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: 1fr 420px;
+
+            align-items: center;
+            gap: 50px;
+        }
+
+        .rescue-plan-card {
+            padding: 24px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(12, 23, 51, .95),
+                    rgba(6, 14, 33, .96)
+                );
+
+            border: 1px solid rgba(125, 57, 255, .62);
+
+            box-shadow:
+                0 0 40px rgba(125, 57, 255, .08);
+        }
+
+        .shortage-warning {
+            color: #ff5260;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .shortage-warning span {
+            margin-right: 7px;
+        }
+
+        .ai-title {
+            margin-top: 22px;
+
+            color: #dfe5f1;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .rescue-action {
+            min-height: 68px;
+
+            display: grid;
+            grid-template-columns: 30px 1fr auto;
+
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 10px;
+            padding: 10px 12px;
+
+            border-radius: 9px;
+
+            background: rgba(18, 30, 61, .75);
+            border: 1px solid rgba(98, 120, 166, .2);
+        }
+
+        .action-number {
+            width: 26px;
+            height: 26px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 7px;
+
+            background: #6424e9;
+            font-size: 11px;
+        }
+
+        .action-content strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .action-content small {
+            display: block;
+            margin-top: 3px;
+
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .rescue-action b {
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .rescue-button {
+            width: 100%;
+            height: 43px;
+
+            margin-top: 16px;
+
+            border: none;
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #681de9,
+                    #842cff
+                );
+
+            color: white;
+            font-weight: 600;
+        }
+
+
+        /* AI ROBOT */
+
+        .ai-visual {
+            height: 350px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-orbit {
+            position: absolute;
+
+            border: 1px dashed rgba(122, 62, 255, .45);
+
+            border-radius: 50%;
+        }
+
+        .orbit-one {
+            width: 300px;
+            height: 300px;
+        }
+
+        .orbit-two {
+            width: 220px;
+            height: 220px;
+
+            border-color: rgba(24, 217, 238, .22);
+        }
+
+        .ai-robot {
+            width: 135px;
+            height: 115px;
+
+            border-radius: 45% 45% 38% 38%;
+
+            background:
+                radial-gradient(
+                    circle at 50% 25%,
+                    #d4aaff,
+                    #8244ff 45%,
+                    #30145f
+                );
+
+            box-shadow:
+                0 0 60px rgba(145, 73, 255, .7);
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .robot-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 39px;
+        }
+
+        .robot-eyes span {
+            width: 12px;
+            height: 18px;
+
+            border-radius: 50%;
+
+            background: #bfffff;
+
+            box-shadow: 0 0 13px var(--cyan);
+        }
+
+        .robot-mouth {
+            width: 35px;
+            height: 4px;
+
+            margin: 13px auto;
+
+            border-radius: 20px;
+
+            background: #cfffff;
+        }
+
+        .orbit-icon {
+            position: absolute;
+
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #101b3b;
+            border: 1px solid rgba(130, 90, 255, .35);
+        }
+
+        .icon-one {
+            top: 10px;
+            left: 50px;
+        }
+
+        .icon-two {
+            top: 20px;
+            right: 35px;
+        }
+
+        .icon-three {
+            bottom: 20px;
+            right: 65px;
+        }
+
+        .icon-four {
+            bottom: 20px;
+            left: 50px;
+        }
+
+
+        /* SIMULATOR */
+
+        .simulator {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+
+            gap: 15px;
+        }
+
+        .scenario-panel,
+        .scenario-chart {
+            border-radius: 14px;
+
+            background: rgba(8, 18, 40, .76);
+            border: 1px solid var(--border);
+        }
+
+        .scenario-panel {
+            padding: 25px;
+        }
+
+        .scenario-panel h3 {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .scenario-panel h3 span {
+            color: var(--cyan);
+        }
+
+        .slider-wrapper {
+            margin-top: 28px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+
+            color: #77859e;
+            font-size: 9px;
+
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--purple);
+        }
+
+        .scenario-results {
+            margin-top: 25px;
+        }
+
+        .scenario-results > div {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid rgba(100,120,165,.12);
+
+            color: #9aa7be;
+            font-size: 11px;
+        }
+
+        .scenario-results strong {
+            color: var(--cyan);
+        }
+
+        .risk-transition {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .risk-transition i {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .risk-green {
+            background: var(--green);
+        }
+
+        .risk-red {
+            background: var(--red);
+        }
+
+        .simulator-button {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .scenario-chart {
+            padding: 20px;
+        }
+
+        .mini-chart-header {
+            display: flex;
+            justify-content: space-between;
+
+            color: #dce3ef;
+            font-size: 10px;
+        }
+
+        .mini-chart-header div {
+            color: #7f8da7;
+
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .mini-chart-header i {
+            width: 15px;
+            height: 2px;
+            background: var(--cyan);
+        }
+
+        .mini-chart-header i.red {
+            margin-left: 10px;
+            background: var(--red);
+        }
+
+        .scenario-chart svg {
+            width: 100%;
+            height: 270px;
+            margin-top: 15px;
+        }
+
+        .scenario-current,
+        .scenario-new {
+            fill: none;
+            stroke-width: 3;
+        }
+
+        .scenario-current {
+            stroke: var(--cyan);
+        }
+
+        .scenario-new {
+            stroke: var(--red);
+            stroke-dasharray: 6 6;
+        }
+
+
+        /* WHY */
+
+        .why-grid {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .why-item {
+            display: flex;
+            gap: 20px;
+
+            padding: 20px 40px;
+
+            border-right: 1px solid rgba(100,120,160,.2);
+        }
+
+        .why-item:last-child {
+            border-right: none;
+        }
+
+        .why-icon {
+            width: 54px;
+            height: 54px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 23px;
+        }
+
+        .purple-circle {
+            background: rgba(125,57,255,.15);
+        }
+
+        .cyan-circle {
+            background: rgba(24,217,238,.12);
+        }
+
+        .green-circle {
+            background: rgba(57,223,114,.12);
+        }
+
+        .why-item h3 {
+            font-size: 14px;
+        }
+
+        .why-item p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+
+        /* AUDIENCE */
+
+        .audience-grid {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .audience-item {
+            text-align: center;
+
+            padding: 20px;
+
+            border-right: 1px solid rgba(100,120,160,.2);
+        }
+
+        .audience-item:last-child {
+            border-right: none;
+        }
+
+        .audience-item span {
+            display: block;
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+        .audience-item strong {
+            font-size: 11px;
+        }
+
+
+        /* TRUST */
+
+        .trust-layout {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+
+            gap: 15px;
+        }
+
+        .testimonial {
+            padding: 25px;
+
+            display: flex;
+            gap: 18px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--border);
+
+            background: rgba(8,18,40,.7);
+        }
+
+        .profile-circle {
+            width: 55px;
+            height: 55px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7540e8,
+                    #1a8fae
+                );
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stars {
+            color: #ffc62d;
+            font-size: 12px;
+        }
+
+        .testimonial p {
+            margin-top: 7px;
+            color: #aab5c9;
+            font-size: 10px;
+        }
+
+        .testimonial strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .testimonial small {
+            color: #72809b;
+            font-size: 8px;
+        }
+
+        .business-logos {
+            padding: 25px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--border);
+
+            background: rgba(8,18,40,.7);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .business-logos span {
+            color: #687691;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* PRICING */
+
+        .pricing-grid {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .pricing-card {
+            position: relative;
+
+            padding: 27px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(11,23,49,.9),
+                    rgba(5,14,31,.9)
+                );
+
+            border: 1px solid var(--border);
+        }
+
+        .pricing-card.popular {
+            border-color: rgba(126, 49, 255, .8);
+
+            box-shadow:
+                0 0 40px rgba(126,49,255,.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+
+            top: 15px;
+            right: 15px;
+
+            padding: 5px 8px;
+
+            border-radius: 10px;
+
+            background: rgba(125,57,255,.15);
+
+            color: #b76aff;
+
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 12px;
+        }
+
+        .price {
+            margin-top: 12px;
+
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .price small {
+            color: #74829b;
+
+            font-size: 9px;
+            font-weight: 400;
+        }
+
+        .price.custom {
+            font-size: 25px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-top: 22px;
+        }
+
+        .pricing-card li {
+            padding: 7px 0;
+
+            color: #9ca9c1;
+            font-size: 10px;
+        }
+
+        .pricing-button {
+            width: 100%;
+            height: 40px;
+
+            margin-top: 22px;
+
+            border-radius: 7px;
+
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pricing-button.outline {
+            background: transparent;
+
+            border: 1px solid #7b2cff;
+            color: #b770ff;
+        }
+
+        .pricing-button.filled {
+            border: none;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #6920eb,
+                    #8328ff
+                );
+
+            color: white;
+        }
+
+        .pricing-button.blue {
+            border-color: var(--blue);
+            color: #40a0ff;
+        }
+
+
+        /* FAQ */
+
+        .faq-grid {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .faq-item {
+            border-radius: 10px;
+
+            background: rgba(8,18,40,.7);
+            border: 1px solid var(--border);
+
+            margin-bottom: 10px;
+
+            overflow: hidden;
+        }
+
+        .faq-item button {
+            width: 100%;
+            min-height: 52px;
+
+            padding: 0 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: transparent;
+            border: none;
+
+            color: white;
+
+            text-align: left;
+            font-size: 10px;
+        }
+
+        .faq-item button b {
+            color: #8996ae;
+            transition: .25s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+
+            padding: 0 17px;
+
+            color: #8795ae;
+
+            font-size: 9px;
+            line-height: 1.6;
+
+            transition: .3s;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 150px;
+            padding-bottom: 17px;
+        }
+
+        .faq-item.open button b {
+            transform: rotate(180deg);
+        }
+
+
+        /* FINAL CTA */
+
+        .final-cta {
+            position: relative;
+
+            width: calc(100% - 60px);
+            max-width: var(--container);
+
+            margin: 120px auto 0;
+
+            padding: 27px 38px;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #3b17a2,
+                    #6419ca,
+                    #4316a7
+                );
+
+            border: 1px solid rgba(170,100,255,.35);
+        }
+
+        .cta-glow {
+            position: absolute;
+
+            width: 400px;
+            height: 200px;
+
+            right: 0;
+            top: -100px;
+
+            background: rgba(255,255,255,.08);
+
+            filter: blur(80px);
+        }
+
+        .cta-icon {
+            font-size: 27px;
+        }
+
+        .final-cta h2 {
+            font-size: 18px;
+        }
+
+        .final-cta p {
+            margin-top: 3px;
+
+            color: #d2c6f5;
+            font-size: 11px;
+        }
+
+        .cta-button {
+            margin-left: auto;
+
+            background: white;
+            color: #5518bd;
+        }
+
+        .cta-button:hover {
+            background: #f1eaff;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            width: calc(100% - 60px);
+            max-width: var(--container);
+
+            margin: 65px auto 0;
+        }
+
+        .footer-main {
+            display: grid;
+
+            grid-template-columns:
+                1.6fr
+                repeat(4, .8fr)
+                1.5fr;
+
+            gap: 35px;
+
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            max-width: 230px;
+
+            margin-top: 15px;
+
+            color: #6f7d98;
+
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            width: 25px;
+            height: 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(110,130,170,.2);
+
+            color: #8491a9;
+
+            font-size: 9px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 6px;
+            font-size: 10px;
+        }
+
+        .footer-column a,
+        .footer-column p {
+            color: #68758f;
+            font-size: 9px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .newsletter-box {
+            display: flex;
+            margin-top: 8px;
+        }
+
+        .newsletter-box input {
+            min-width: 0;
+            width: 100%;
+            height: 32px;
+
+            padding: 0 9px;
+
+            background: rgba(8,18,40,.8);
+
+            border: 1px solid rgba(100,120,160,.25);
+
+            color: white;
+
+            outline: none;
+
+            border-radius: 6px 0 0 6px;
+
+            font-size: 8px;
+        }
+
+        .newsletter-box button {
+            border: none;
+
+            padding: 0 10px;
+
+            border-radius: 0 6px 6px 0;
+
+            background: var(--purple);
+
+            color: white;
+
+            font-size: 8px;
+        }
+
+        .footer-bottom {
+            padding: 20px 0;
+
+            border-top: 1px solid rgba(100,120,160,.13);
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #526078;
+            font-size: 8px;
+        }
+
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 100;
+
+            padding: 13px 18px;
+
+            border-radius: 8px;
+
+            background: #101d3b;
+
+            border: 1px solid rgba(125,57,255,.5);
+
+            color: white;
+
+            font-size: 11px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+
+            transform: translateY(100px);
+            opacity: 0;
+
+            transition: .3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+
+            .desktop-nav {
+                gap: 18px;
+                margin-right: 25px;
+            }
+
+            .hero {
+                grid-template-columns: 380px 1fr;
+                gap: 30px;
+            }
+
+            .rescue-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-visual {
+                display: none;
+            }
+
+            .footer-main {
+                grid-template-columns:
+                    1.5fr
+                    repeat(3, 1fr);
+            }
+
+            .newsletter {
+                grid-column: span 2;
+            }
+        }
+
+
+        @media (max-width: 900px) {
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-actions {
+                margin-left: auto;
+                grid-template-columns: 30px 1fr auto;
+
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 10px;
+            padding: 10px 12px;
+
+            border-radius: 9px;
+
+            background: rgba(18, 30, 61, .75);
+            border: 1px solid rgba(98, 120, 166, .2);
+        }
+
+        .action-number {
+            width: 26px;
+            height: 26px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 7px;
+
+            background: #6424e9;
+            font-size: 11px;
+        }
+
+        .action-content strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .action-content small {
+            display: block;
+            margin-top: 3px;
+
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .rescue-action b {
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .rescue-button {
+            width: 100%;
+            height: 43px;
+
+            margin-top: 16px;
+
+            border: none;
+            border-radius: 8px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #681de9,
+                    #842cff
+                );
+
+            color: white;
+            font-weight: 600;
+        }
+
+
+        /* AI ROBOT */
+
+        .ai-visual {
+            height: 350px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-orbit {
+            position: absolute;
+
+            border: 1px dashed rgba(122, 62, 255, .45);
+
+            border-radius: 50%;
+        }
+
+        .orbit-one {
+            width: 300px;
+            height: 300px;
+        }
+
+        .orbit-two {
+            width: 220px;
+            height: 220px;
+
+            border-color: rgba(24, 217, 238, .22);
+        }
+
+        .ai-robot {
+            width: 135px;
+            height: 115px;
+
+            border-radius: 45% 45% 38% 38%;
+
+            background:
+                radial-gradient(
+                    circle at 50% 25%,
+                    #d4aaff,
+                    #8244ff 45%,
+                    #30145f
+                );
+
+            box-shadow:
+                0 0 60px rgba(145, 73, 255, .7);
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .robot-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 39px;
+        }
+
+        .robot-eyes span {
+            width: 12px;
+            height: 18px;
+
+            border-radius: 50%;
+
+            background: #bfffff;
+
+            box-shadow: 0 0 13px var(--cyan);
+        }
+
+        .robot-mouth {
+            width: 35px;
+            height: 4px;
+
+            margin: 13px auto;
+
+            border-radius: 20px;
+
+            background: #cfffff;
+        }
+
+        .orbit-icon {
+            position: absolute;
+
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #101b3b;
+            border: 1px solid rgba(130, 90, 255, .35);
+        }
+
+        .icon-one {
+            top: 10px;
+            left: 50px;
+        }
+
+        .icon-two {
+            top: 20px;
+            right: 35px;
+        }
+
+        .icon-three {
+            bottom: 20px;
+            right: 65px;
+        }
+
+        .icon-four {
+            bottom: 20px;
+            left: 50px;
+        }
+
+
+        /* SIMULATOR */
+
+        .simulator {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+
+            gap: 15px;
+        }
+
+        .scenario-panel,
+        .scenario-chart {
+            border-radius: 14px;
+
+            background: rgba(8, 18, 40, .76);
+            border: 1px solid var(--border);
+        }
+
+        .scenario-panel {
+            padding: 25px;
+        }
+
+        .scenario-panel h3 {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .scenario-panel h3 span {
+            color: var(--cyan);
+        }
+
+        .slider-wrapper {
+            margin-top: 28px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+
+            color: #77859e;
+            font-size: 9px;
+
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--purple);
+        }
+
+        .scenario-results {
+            margin-top: 25px;
+        }
+
+        .scenario-results > div {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid rgba(100,120,165,.12);
+
+            color: #9aa7be;
+            font-size: 11px;
+        }
+
+        .scenario-results strong {
+            color: var(--cyan);
+        }
+
+        .risk-transition {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .risk-transition i {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .risk-green {
+            background: var(--green);
+        }
+
+        .risk-red {
+            background: var(--red);
+        }
+
+        .simulator-button {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .scenario-chart {
+            padding: 20px;
+        }
+
+        .mini-chart-header {
+            display: flex;
+            justify-content: space-between;
+
+            color: #dce3ef;
+            font-size: 10px;
+        }
+
+        .mini-chart-header div {
+            color: #7f8da7;
+
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .mini-chart-header i {
+            width: 15px;
+            height: 2px;
+            background: var(--cyan);
+        }
+
+        .mini-chart-header i.red {
+            margin-left: 10px;
+            background: var(--red);
+        }
+
+        .scenario-chart svg {
+            width: 100%;
+            height: 270px;
+            margin-top: 15px;
+        }
+
+        .scenario-current,
+        .scenario-new {
+            fill: none;
+            stroke-width: 3;
+        }
+
+        .scenario-current {
+            stroke: var(--cyan);
+        }
+
+        .scenario-new {
+            stroke: var(--red);
+            stroke-dasharray: 6 6;
+        }
+
+
+        /* WHY */
+
+        .why-grid {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .why-item {
+            display: flex;
+            gap: 20px;
+
+            padding: 20px 40px;
+
+            border-right: 1px solid rgba(100,120,160,.2);
+        }
+
+        .why-item:last-child {
+            border-right: none;
+        }
+
+        .why-icon {
+            width: 54px;
+            height: 54px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 23px;
+        }
+
+        .purple-circle {
+            background: rgba(125,57,255,.15);
+        }
+
+        .cyan-circle {
+            background: rgba(24,217,238,.12);
+        }
+
+        .green-circle {
+            background: rgba(57,223,114,.12);
+        }
+
+        .why-item h3 {
+            font-size: 14px;
+        }
+
+        .why-item p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+
+        /* AUDIENCE */
+
+        .audience-grid {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .audience-item {
+            text-align: center;
+
+            padding: 20px;
+
+            border-right: 1px solid rgba(100,120,160,.2);
+        }
+
+        .audience-item:last-child {
+            border-right: none;
+        }
+
+        .audience-item span {
+            display: block;
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+        .audience-item strong {
+            font-size: 11px;
+        }
+
+
+        /* TRUST */
+
+        .trust-layout {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+
+            gap: 15px;
+        }
+
+        .testimonial {
+            padding: 25px;
+
+            display: flex;
+            gap: 18px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--border);
+
+            background: rgba(8,18,40,.7);
+        }
+
+        .profile-circle {
+            width: 55px;
+            height: 55px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7540e8,
+                    #1a8fae
+                );
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stars {
+            color: #ffc62d;
+            font-size: 12px;
+        }
+
+        .testimonial p {
+            margin-top: 7px;
+            color: #aab5c9;
+            font-size: 10px;
+        }
+
+        .testimonial strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .testimonial small {
+            color: #72809b;
+            font-size: 8px;
+        }
+
+        .business-logos {
+            padding: 25px;
+
+            border-radius: 14px;
+
+            border: 1px solid var(--border);
+
+            background: rgba(8,18,40,.7);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .business-logos span {
+            color: #687691;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* PRICING */
+
+        .pricing-grid {
+            margin-top: 50px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .pricing-card {
+            position: relative;
+
+            padding: 27px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(11,23,49,.9),
+                    rgba(5,14,31,.9)
+                );
+
+            border: 1px solid var(--border);
+        }
+
+        .pricing-card.popular {
+            border-color: rgba(126, 49, 255, .8);
+
+            box-shadow:
+                0 0 40px rgba(126,49,255,.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+
+            top: 15px;
+            right: 15px;
+
+            padding: 5px 8px;
+
+            border-radius: 10px;
+
+            background: rgba(125,57,255,.15);
+
+            color: #b76aff;
+
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 12px;
+        }
+
+        .price {
+            margin-top: 12px;
+
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .price small {
+            color: #74829b;
+
+            font-size: 9px;
+            font-weight: 400;
+        }
+
+        .price.custom {
+            font-size: 25px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-top: 22px;
+        }
+
+        .pricing-card li {
+            padding: 7px 0;
+
+            color: #9ca9c1;
+            font-size: 10px;
+        }
+
+        .pricing-button {
+            width: 100%;
+            height: 40px;
+
+            margin-top: 22px;
+
+            border-radius: 7px;
+
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pricing-button.outline {
+            background: transparent;
+
+            border: 1px solid #7b2cff;
+            color: #b770ff;
+        }
+
+        .pricing-button.filled {
+            border: none;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #6920eb,
+                    #8328ff
+                );
+
+            color: white;
+        }
+
+        .pricing-button.blue {
+            border-color: var(--blue);
+            color: #40a0ff;
+        }
+
+
+        /* FAQ */
+
+        .faq-grid {
+            margin-top: 45px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .faq-item {
+            border-radius: 10px;
+
+            background: rgba(8,18,40,.7);
+            border: 1px solid var(--border);
+
+            margin-bottom: 10px;
+
+            overflow: hidden;
+        }
+
+        .faq-item button {
+            width: 100%;
+            min-height: 52px;
+
+            padding: 0 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: transparent;
+            border: none;
+
+            color: white;
+
+            text-align: left;
+            font-size: 10px;
+        }
+
+        .faq-item button b {
+            color: #8996ae;
+            transition: .25s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+
+            padding: 0 17px;
+
+            color: #8795ae;
+
+            font-size: 9px;
+            line-height: 1.6;
+
+            transition: .3s;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 150px;
+            padding-bottom: 17px;
+        }
+
+        .faq-item.open button b {
+            transform: rotate(180deg);
+        }
+
+
+        /* FINAL CTA */
+
+        .final-cta {
+            position: relative;
+
+            width: calc(100% - 60px);
+            max-width: var(--container);
+
+            margin: 120px auto 0;
+
+            padding: 27px 38px;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #3b17a2,
+                    #6419ca,
+                    #4316a7
+                );
+
+            border: 1px solid rgba(170,100,255,.35);
+        }
+
+        .cta-glow {
+            position: absolute;
+
+            width: 400px;
+            height: 200px;
+
+            right: 0;
+            top: -100px;
+
+            background: rgba(255,255,255,.08);
+
+            filter: blur(80px);
+        }
+
+        .cta-icon {
+            font-size: 27px;
+        }
+
+        .final-cta h2 {
+            font-size: 18px;
+        }
+
+        .final-cta p {
+            margin-top: 3px;
+
+            color: #d2c6f5;
+            font-size: 11px;
+        }
+
+        .cta-button {
+            margin-left: auto;
+
+            background: white;
+            color: #5518bd;
+        }
+
+        .cta-button:hover {
+            background: #f1eaff;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            width: calc(100% - 60px);
+            max-width: var(--container);
+
+            margin: 65px auto 0;
+        }
+
+        .footer-main {
+            display: grid;
+
+            grid-template-columns:
+                1.6fr
+                repeat(4, .8fr)
+                1.5fr;
+
+            gap: 35px;
+
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            max-width: 230px;
+
+            margin-top: 15px;
+
+            color: #6f7d98;
+
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            width: 25px;
+            height: 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(110,130,170,.2);
+
+            color: #8491a9;
+
+            font-size: 9px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 6px;
+            font-size: 10px;
+        }
+
+        .footer-column a,
+        .footer-column p {
+            color: #68758f;
+            font-size: 9px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .newsletter-box {
+            display: flex;
+            margin-top: 8px;
+        }
+
+        .newsletter-box input {
+            min-width: 0;
+            width: 100%;
+            height: 32px;
+
+            padding: 0 9px;
+
+            background: rgba(8,18,40,.8);
+
+            border: 1px solid rgba(100,120,160,.25);
+
+            color: white;
+
+            outline: none;
+
+            border-radius: 6px 0 0 6px;
+
+            font-size: 8px;
+        }
+
+        .newsletter-box button {
+            border: none;
+
+            padding: 0 10px;
+
+            border-radius: 0 6px 6px 0;
+
+            background: var(--purple);
+
+            color: white;
+
+            font-size: 8px;
+        }
+
+        .footer-bottom {
+            padding: 20px 0;
+
+            border-top: 1px solid rgba(100,120,160,.13);
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #526078;
+            font-size: 8px;
+        }
+
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 100;
+
+            padding: 13px 18px;
+
+            border-radius: 8px;
+
+            background: #101d3b;
+
+            border: 1px solid rgba(125,57,255,.5);
+
+            color: white;
+
+            font-size: 11px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+
+            transform: translateY(100px);
+            opacity: 0;
+
+            transition: .3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+
+            .desktop-nav {
+                gap: 18px;
+                margin-right: 25px;
+            }
+
+            .hero {
+                grid-template-columns: 380px 1fr;
+                gap: 30px;
+            }
+
+            .rescue-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-visual {
+                display: none;
+            }
+
+            .footer-main {
+                grid-template-columns:
+                    1.5fr
+                    repeat(3, 1fr);
+            }
+
+            .newsletter {
+                grid-column: span 2;
+            }
+        }
+
+
+        @media (max-width: 900px) {
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-actions {
+                margin-left: auto;
+                margin-right: 15px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                max-width: 700px;
+            }
+
+            .hero-dashboard {
+                margin-top: 20px;
+            }
+
+            .problem-grid,
+            .feature-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .workflow {
+                grid-template-columns: 1fr 1fr 1fr;
+                row-gap: 40px;
+            }
+
+            .workflow-line {
+                display: none;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(100,120,160,.2);
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .trust-layout,
+            .simulator {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar,
+            .hero,
+            .section,
+            footer,
+            .final-cta {
+                width: calc(100% - 30px);
+            }
+
+            .navbar {
+                min-height: 70px;
+            }
+
+            .nav-actions .login-btn {
+                width: 42px;
+                padding: 0;
+                justify-content: center;
+                font-size: 0;
+            }
+
+            .nav-actions .login-btn span {
+                font-size: 18px;
+            }
+
+            .nav-actions .primary-btn {
+                padding: 0 12px;
+                font-size: 9px;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+                letter-spacing: -2px;
+            }
+
+            .hero-buttons {
+                flex-wrap: wrap;
+            }
+
+            .trust-points {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .forecast-card {
+                padding: 14px;
+            }
+
+            .chart-tooltip {
+                display: none;
+            }
+
+            .problem-grid,
+            .feature-grid,
+            .pricing-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .audience-item {
+                border-bottom: 1px solid rgba(100,120,160,.2);
+            }
+
+            .testimonial {
+                flex-direction: column;
+            }
+
+            .final-cta {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+            }
+
+            .cta-button {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand,
+            .newsletter {
+                grid-column: span 2;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .mobile-nav {
+                position: fixed;
+
+                top: 70px;
+                left: 15px;
+                right: 15px;
+
+                z-index: 19;
+
+                display: none;
+                flex-direction: column;
+
+                padding: 15px;
+
+                border-radius: 12px;
+
+                background: rgba(5,12,29,.98);
+
+                border: 1px solid var(--border);
+            }
+
+            .mobile-nav.show {
+                display: flex;
+            }
+
+            .mobile-nav a {
+                padding: 12px;
+
+                color: #b8c2d8;
+
+                font-size: 12px;
+            }
+
+            .mobile-nav button {
+                height: 42px;
+
+                border: none;
+                border-radius: 7px;
+
+                background: var(--purple);
+
+                color: white;
+                font-weight: 600;
+            }
+        }
+    }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="bg-glow glow-purple"></div>
+    <div class="bg-glow glow-cyan"></div>
+    <div class="grid-background"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+
+            <div class="logo-shield">
+
+                <svg viewBox="0 0 50 60" fill="none">
+
+                    <path
+                        d="M25 2L45 9V28C45 42 36 53 25 58C14 53 5 42 5 28V9L25 2Z"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    />
+
+                    <path
+                        d="M13 32L20 25L25 29L35 18"
+                        stroke="#20D9EE"
+                        stroke-width="2"
+                        fill="none"
+                    />
+
+                    <path
+                        d="M34 17H37V20"
+                        stroke="#20D9EE"
+                        stroke-width="2"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div class="logo-text">
+
+                <strong>
+                    Cash<span>Flow</span>
+                </strong>
+
+                <small>
+                    Rescue AI
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <nav class="desktop-nav">
+
+            <a href="#home" class="active">
+                Home
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#how-it-works">
+                How It Works
+            </a>
+
+            <a href="#pricing">
+                Pricing
+            </a>
+
+            <a href="#about">
+                About Us
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a
+    href="{{ url_for('role_selection') }}"
+    class="login-btn"
+>
+    <span>♙</span>
+    Login
+</a>
+
+            <button
+                class="primary-btn"
+                onclick="startFree()"
+            >
+                Get Started Free
+                <span>→</span>
+            </button>
+
+        </div>
+
+
+        <button
+            class="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+        >
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MOBILE NAV -->
+
+    <div
+        class="mobile-nav"
+        id="mobileNav"
+    >
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#how-it-works">
+            How It Works
+        </a>
+
+        <a href="#pricing">
+            Pricing
+        </a>
+
+        <a href="#about">
+            About Us
+        </a>
+
+        <button onclick="startFree()">
+            Get Started Free →
+        </button>
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+
+                    <span>✦</span>
+
+                    AI-POWERED CASHFLOW MANAGEMENT
+
+                </div>
+
+
+                <h1>
+
+                    Predict Cash Problems.
+
+                    <br>
+
+                    Get
+
+                    <span class="gradient-purple">
+                        AI Rescue Plans.
+                    </span>
+
+                    <br>
+
+                    <span class="gradient-cyan">
+                        Protect Your Business.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    CashFlow Rescue AI predicts cash shortages before
+                    they happen and suggests intelligent actions to
+                    keep your business financially strong.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <button
+                        class="primary-btn large"
+                        onclick="startFree()"
+                    >
+                        Get Started Free
+                        <span>→</span>
+                    </button>
+
+                    <button
+                        class="secondary-btn large"
+                        onclick="scrollToSection('how-it-works')"
+                    >
+                        See How It Works
+                        <span class="play">▶</span>
+                    </button>
+
+                </div>
+
+
+                <div class="trust-points">
+
+                    <div>
+                        <span class="trust-icon cyan">✦</span>
+                        <span>AI Powered</span>
+                    </div>
+
+                    <div>
+                        <span class="trust-icon cyan">◷</span>
+                        <span>Save Time</span>
+                    </div>
+
+                    <div>
+                        <span class="trust-icon cyan">♙</span>
+                        <span>Secure & Private</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORECAST DASHBOARD -->
+
+            <div class="hero-dashboard">
+
+                <div class="forecast-card">
+
+                    <div class="forecast-header">
+
+                        <div class="forecast-title">
+
+                            <span class="chart-icon">
+                                ▥
+                            </span>
+
+                            CASHFLOW FORECAST
+
+                        </div>
+
+                        <button class="range-button">
+
+                            Next 30 Days
+
+                            <span>⌄</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <div class="y-axis">
+
+                            <span>₹12L</span>
+                            <span>₹9L</span>
+                            <span>₹6L</span>
+                            <span>₹3L</span>
+                            <span>₹0</span>
+                            <span>-₹3L</span>
+                            <span>-₹6L</span>
+
+                        </div>
+
+
+                        <svg
+                            class="forecast-chart"
+                            viewBox="0 0 700 320"
+                            preserveAspectRatio="none"
+                        >
+
+                            <defs>
+
+                                <linearGradient
+                                    id="cashGradient"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                >
+
+                                    <stop
+                                        offset="0%"
+                                        stop-color="#20D9EE"
+                                        stop-opacity=".22"
+                                    />
+
+                                    <stop
+                                        offset="100%"
+                                        stop-color="#20D9EE"
+                                        stop-opacity="0"
+                                    />
+
+                                </linearGradient>
+
+
+                                <linearGradient
+                                    id="dangerGradient"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                >
+
+                                    <stop
+                                        offset="0%"
+                                        stop-color="#F34B58"
+                                        stop-opacity=".18"
+                                    />
+
+                                    <stop
+                                        offset="100%"
+                                        stop-color="#F34B58"
+                                        stop-opacity="0"
+                                    />
+
+                                </linearGradient>
+
+                            </defs>
+
+
+                            <g class="chart-grid">
+
+                                <line x1="0" y1="20" x2="700" y2="20"/>
+                                <line x1="0" y1="70" x2="700" y2="70"/>
+                                <line x1="0" y1="120" x2="700" y2="120"/>
+                                <line x1="0" y1="170" x2="700" y2="170"/>
+                                <line x1="0" y1="220" x2="700" y2="220"/>
+                                <line x1="0" y1="270" x2="700" y2="270"/>
+
+                                <line x1="80" y1="0" x2="80" y2="300"/>
+                                <line x1="180" y1="0" x2="180" y2="300"/>
+                                <line x1="280" y1="0" x2="280" y2="300"/>
+                                <line x1="380" y1="0" x2="380" y2="300"/>
+                                <line x1="480" y1="0" x2="480" y2="300"/>
+                                <line x1="580" y1="0" x2="580" y2="300"/>
+
+                            </g>
+
+
+                            <line
+                                x1="0"
+                                y1="220"
+                                x2="700"
+                                y2="220"
+                                class="zero-line"
+                            />
+
+
+                            <path
+                                d="
+                                M0 65
+                                L55 55
+                                L105 30
+                                L160 40
+                                L215 65
+                                L265 55
+                                L320 85
+                                L375 95
+                                L425 115
+                                L470 145
+                                L515 160
+                                L560 180
+                                L605 195
+                                L605 220
+                                L0 220
+                                Z
+                                "
+                                fill="url(#cashGradient)"
+                            />
+
+
+                            <path
+                                class="cash-line"
+                                d="
+                                M0 65
+                                L55 55
+                                L105 30
+                                L160 40
+                                L215 65
+                                L265 55
+                                L320 85
+                                L375 95
+                                L425 115
+                                L470 145
+                                L515 160
+                                L560 180
+                                L605 195
+                                "
+                            />
+
+
+                            <path
+                                d="
+                                M605 195
+                                L650 240
+                                L700 275
+                                L700 300
+                                L605 300
+                                Z
+                                "
+                                fill="url(#dangerGradient)"
+                            />
+
+
+                            <path
+                                class="danger-line"
+                                d="
+                                M605 195
+                                L650 240
+                                L700 275
+                                "
+                            />
+
+
+                            <circle cx="0" cy="65" r="4"/>
+                            <circle cx="55" cy="55" r="4"/>
+                            <circle cx="105" cy="30" r="4"/>
+                            <circle cx="160" cy="40" r="4"/>
+                            <circle cx="215" cy="65" r="4"/>
+                            <circle cx="265" cy="55" r="4"/>
+                            <circle cx="320" cy="85" r="4"/>
+                            <circle cx="375" cy="95" r="4"/>
+                            <circle cx="425" cy="115" r="4"/>
+                            <circle cx="470" cy="145" r="4"/>
+                            <circle cx="515" cy="160" r="4"/>
+                            <circle cx="560" cy="180" r="4"/>
+                            <circle
+                                cx="605"
+                                cy="195"
+                                r="5"
+                                class="danger-point"
+                            />
+
+
+                            <g class="chart-tooltip">
+
+                                <rect
+                                    x="475"
+                                    y="35"
+                                    width="180"
+                                    height="82"
+                                    rx="10"
+                                />
+
+                                <text
+                                    x="490"
+                                    y="58"
+                                    class="tooltip-red"
+                                >
+                                    Predicted Shortage
+                                </text>
+
+                                <text
+                                    x="490"
+                                    y="83"
+                                    class="tooltip-value"
+                                >
+                                    ₹2,45,000
+                                </text>
+
+                                <text
+                                    x="490"
+                                    y="102"
+                                    class="tooltip-date"
+                                >
+                                    on Jun 17, 2026
+                                </text>
+
+                            </g>
+
+                        </svg>
+
+
+                        <div class="x-axis">
+
+                            <span>May 20</span>
+                            <span>May 25</span>
+                            <span>May 30</span>
+                            <span>Jun 04</span>
+                            <span>Jun 09</span>
+                            <span>Jun 14</span>
+                            <span>Jun 19</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-legend">
+
+                        <div>
+                            <i class="green-dot"></i>
+                            Healthy Cash
+                        </div>
+
+                        <div>
+                            <i class="yellow-dot"></i>
+                            Warning
+                        </div>
+
+                        <div>
+                            <i class="red-dot"></i>
+                            Predicted Shortage
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROBLEM -->
+
+        <section class="section problem-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    THE PROBLEM
+                </span>
+
+                <h2>
+                    Cashflow problems shouldn't
+                    <span>surprise you.</span>
+                </h2>
+
+                <p>
+                    Most businesses discover cash problems only after
+                    they happen. CashFlow Rescue AI helps you see them coming.
+                </p>
+
+            </div>
+
+
+            <div class="problem-grid">
+
+                <div class="problem-card">
+
+                    <div class="problem-icon purple">
+                        💸
+                    </div>
+
+                    <h3>Late Payments</h3>
+
+                    <p>
+                        Customers delay payments and create
+                        unexpected cash gaps.
+                    </p>
+
+                </div>
+
+
+                <div class="problem-card">
+
+                    <div class="problem-icon red">
+                        📉
+                    </div>
+
+                    <h3>Cash Shortages</h3>
+
+                    <p>
+                        Unexpected expenses can quickly
+                        lead to a cash crunch.
+                    </p>
+
+                </div>
+
+
+                <div class="problem-card">
+
+                    <div class="problem-icon cyan">
+                        📊
+                    </div>
+
+                    <h3>Uncertainty</h3>
+
+                    <p>
+                        Without future visibility, planning
+                        becomes difficult.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section
+            class="section"
+            id="how-it-works"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    From cash data to
+                    <span>smart action.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="workflow">
+
+                <div class="workflow-line"></div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number purple-bg">
+                        1
+                    </div>
+
+                    <h3>Connect Data</h3>
+
+                    <p>
+                        Connect your bank, invoices,
+                        payments and expenses.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number purple-bg">
+                        2
+                    </div>
+
+                    <h3>Analyze</h3>
+
+                    <p>
+                        Our AI analyzes your cash
+                        inflows and outflows.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number purple-bg">
+                        3
+                    </div>
+
+                    <h3>Predict</h3>
+
+                    <p>
+                        We predict cash shortages
+                        before they happen.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number blue-bg">
+                        4
+                    </div>
+
+                    <h3>Rescue</h3>
+
+                    <p>
+                        AI creates personalized
+                        rescue plans.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number green-bg">
+                        5
+                    </div>
+
+                    <h3>Track</h3>
+
+                    <p>
+                        Track actions and improve
+                        your cashflow.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section
+            class="section"
+            id="features"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    KEY FEATURES
+                </span>
+
+                <h2>
+                    Everything you need to
+                    <span>protect your cash.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-icon">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Cashflow Forecasting
+                        </h3>
+
+                        <p>
+                            See predicted cash inflows,
+                            outflows and future balances.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon red-icon">
+                        🛡
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Risk Score
+                        </h3>
+
+                        <p>
+                            Understand your financial risk
+                            with a simple score.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            AI Rescue Plans
+                        </h3>
+                        <p>
+                            Get prioritized actions to
+                            prevent predicted shortages.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon green-icon">
+                        🔔
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Smart Alerts
+                        </h3>
+
+                        <p>
+                            Receive alerts for risks,
+                            overdue payments and more.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon cyan-icon">
+                        🧪
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            What-If Simulator
+                        </h3>
+
+                        <p>
+                            Simulate different scenarios
+                            before making decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon yellow-icon">
+                        ☑
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Action Tracking
+                        </h3>
+
+                        <p>
+                            Track recommended actions
+                            and measure their impact.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI RESCUE PLAN -->
+
+        <section class="section rescue-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    AI RESCUE PLAN DEMO
+                </span>
+
+                <h2>
+                    Don't just predict the problem.
+                    <span>Fix it.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="rescue-layout">
+
+                <div class="rescue-plan-card">
+
+                    <div class="shortage-warning">
+
+                        <span>⚠</span>
+
+                        CASH SHORTAGE PREDICTED IN 18 DAYS
+
+                    </div>
+
+
+                    <div class="ai-title">
+
+                        🤖
+                        AI recommends:
+
+                    </div>
+
+
+                    <div class="rescue-action">
+
+                        <span class="action-number">
+                            1
+                        </span>
+
+                        <div class="action-content">
+
+                            <strong>
+                                Follow up with Customer ABC
+                            </strong>
+
+                            <small>
+                                Collect overdue payment
+                            </small>
+
+                        </div>
+
+                        <b>
+                            +₹2,40,000
+                        </b>
+
+                    </div>
+
+
+                    <div class="rescue-action">
+
+                        <span class="action-number">
+                            2
+                        </span>
+
+                        <div class="action-content">
+
+                            <strong>
+                                Reschedule Vendor Payment
+                            </strong>
+
+                            <small>
+                                Extend payment by 15 days
+                            </small>
+
+                        </div>
+
+                        <b>
+                            +₹1,50,000
+                        </b>
+
+                    </div>
+
+
+                    <div class="rescue-action">
+
+                        <span class="action-number">
+                            3
+                        </span>
+
+                        <div class="action-content">
+
+                            <strong>
+                                Reduce Non-Essential Expenses
+                            </strong>
+
+                            <small>
+                                Cut down unnecessary costs
+                            </small>
+
+                        </div>
+
+                        <b>
+                            +₹75,000
+                        </b>
+
+                    </div>
+
+
+                    <button
+                        class="rescue-button"
+                        onclick="showToast('Full rescue plan opened.')"
+                    >
+                        View Full Rescue Plan →
+                    </button>
+
+                </div>
+
+
+                <div class="ai-visual">
+
+                    <div class="ai-orbit orbit-one"></div>
+                    <div class="ai-orbit orbit-two"></div>
+
+                    <div class="ai-robot">
+
+                        <div class="robot-eyes">
+
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="robot-mouth"></div>
+
+                    </div>
+
+
+                    <div class="orbit-icon icon-one">
+                        👤
+                    </div>
+
+                    <div class="orbit-icon icon-two">
+                        📅
+                    </div>
+
+                    <div class="orbit-icon icon-three">
+                        💰
+                    </div>
+
+                    <div class="orbit-icon icon-four">
+                        📈
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHAT IF SIMULATOR -->
+
+        <section class="section simulator-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    WHAT-IF SIMULATOR
+                </span>
+
+                <h2>
+                    Test the future
+                    <span>before it happens.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="simulator">
+
+                <div class="scenario-panel">
+
+                    <h3>
+
+                        What if Customer ABC pays
+                        <span id="daysText">15</span>
+                        days late?
+
+                    </h3>
+
+
+                    <div class="slider-wrapper">
+
+                        <div class="slider-labels">
+
+                            <span>5 days</span>
+                            <span>30 days</span>
+
+                        </div>
+
+
+                        <input
+                            type="range"
+                            id="delaySlider"
+                            min="5"
+                            max="30"
+                            value="15"
+                        >
+
+                    </div>
+
+
+                    <div class="scenario-results">
+
+                        <div>
+
+                            <span>
+                                Current Cash
+                            </span>
+
+                            <strong>
+                                ₹8.75L
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                After Scenario
+                            </span>
+
+                            <strong id="scenarioCash">
+                                ₹5.20L
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Risk
+                            </span>
+
+                            <strong class="risk-transition">
+
+                                <i class="risk-green"></i>
+
+                                →
+
+                                <i class="risk-red"></i>
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn simulator-button"
+                        onclick="runScenario()"
+                    >
+                        Try Another Scenario →
+                    </button>
+
+                </div>
+
+
+                <div class="scenario-chart">
+
+                    <div class="mini-chart-header">
+
+                        <span>
+                            CASHFLOW SCENARIO
+                        </span>
+
+                        <div>
+
+                            <i></i>
+                            Current Scenario
+
+                            <i class="red"></i>
+                            New Scenario
+
+                        </div>
+
+                    </div>
+
+
+                    <svg
+                        viewBox="0 0 600 300"
+                        preserveAspectRatio="none"
+                    >
+
+                        <g class="chart-grid">
+
+                            <line
+                                x1="0"
+                                y1="40"
+                                x2="600"
+                                y2="40"
+                            />
+
+                            <line
+                                x1="0"
+                                y1="100"
+                                x2="600"
+                                y2="100"
+                            />
+
+                            <line
+                                x1="0"
+                                y1="160"
+                                x2="600"
+                                y2="160"
+                            />
+
+                            <line
+                                x1="0"
+                                y1="220"
+                                x2="600"
+                                y2="220"
+                            />
+
+                        </g>
+
+
+                        <path
+                            class="scenario-current"
+                            d="
+                            M0 65
+                            L50 55
+                            L100 30
+                            L150 42
+                            L200 60
+                            L250 48
+                            L300 70
+                            L350 90
+                            L400 120
+                            "
+                        />
+
+
+                        <path
+                            class="scenario-new"
+                            id="scenarioLine"
+                            d="
+                            M400 120
+                            L440 145
+                            L480 170
+                            L520 205
+                            L560 235
+                            L600 260
+                            "
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY US -->
+
+        <section
+            class="section why-section"
+            id="about"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    WHY CASHFLOW RESCUE AI?
+                </span>
+
+                <h2>
+                    Predict.
+                    <span>Automate.</span>
+                    Act.
+                </h2>
+
+            </div>
+
+
+            <div class="why-grid">
+
+                <div class="why-item">
+
+                    <div class="why-icon purple-circle">
+                        🔮
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Predict
+                        </h3>
+
+                        <p>
+                            Identify cash problems early
+                            and stay prepared.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="why-item">
+
+                    <div class="why-icon cyan-circle">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Automate
+                        </h3>
+
+                        <p>
+                            Let AI recommend the best
+                            actions to take.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="why-item">
+
+                    <div class="why-icon green-circle">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Act
+                        </h3>
+
+                        <p>
+                            Track actions and improve
+                            your financial health.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHO IT'S FOR -->
+
+        <section class="section audience-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    WHO IT'S FOR
+                </span>
+
+                <h2>
+                    Built for businesses
+                    <span>of every size.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="audience-grid">
+
+                <div class="audience-item">
+
+                    <span>♙</span>
+
+                    <strong>
+                        Business Owners
+                    </strong>
+
+                </div>
+
+
+                <div class="audience-item">
+
+                    <span>🚀</span>
+
+                    <strong>
+                        Startups
+                    </strong>
+
+                </div>
+
+
+                <div class="audience-item">
+
+                    <span>🏢</span>
+
+                    <strong>
+                        SMEs
+                    </strong>
+
+                </div>
+
+
+                <div class="audience-item">
+
+                    <span>👥</span>
+
+                    <strong>
+                        Finance Teams
+                    </strong>
+
+                </div>
+
+
+                <div class="audience-item">
+
+                    <span>🧾</span>
+
+                    <strong>
+                        Accountants
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TESTIMONIAL -->
+
+        <section class="section trust-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    TRUSTED BY BUSINESSES
+                </span>
+
+                <h2>
+                    Make cashflow your
+                    <span>competitive advantage.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="trust-layout">
+
+                <div class="testimonial">
+
+                    <div class="profile-circle">
+                        RS
+                    </div>
+
+                    <div>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                        <p>
+                            "Cashflow problems are now predictable.
+                            CashFlow Rescue AI helps us stay ahead
+                            every time."
+                        </p>
+
+                        <strong>
+                            Rohit Sharma
+                        </strong>
+
+                        <small>
+                            CEO, GrowthLabs
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="business-logos">
+
+                    <span>◉ GrowthLabs</span>
+                    <span>◈ Finovia</span>
+                    <span>◎ AcceloCorp</span>
+                    <span>✦ NexaVentures</span>
+                    <span>⬡ BrightPath</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRICING -->
+
+        <section
+            class="section pricing-section"
+            id="pricing"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    PRICING
+                </span>
+
+                <h2>
+                    Start protecting your
+                    <span>cashflow today.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="pricing-grid">
+
+                <div class="pricing-card">
+
+                    <h3>
+                        FREE
+                    </h3>
+
+                    <div class="price">
+
+                        ₹0
+
+                        <small>
+                            /month
+                        </small>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            ✓ 1 Business
+                        </li>
+
+                        <li>
+                            ✓ Basic Forecast
+                        </li>
+
+                        <li>
+                            ✓ Limited Features
+                        </li>
+
+                        <li>
+                            ✓ Smart Alerts
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="pricing-button outline"
+                        onclick="startFree()"
+                    >
+                        Start Free
+                    </button>
+
+                </div>
+
+
+                <div class="pricing-card popular">
+
+                    <div class="popular-badge">
+                        MOST POPULAR
+                    </div>
+
+                    <h3>
+                        PRO
+                    </h3>
+
+                    <div class="price">
+
+                        ₹999
+
+                        <small>
+                            /month
+                        </small>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            ✓ Up to 5 Businesses
+                        </li>
+
+                        <li>
+                            ✓ AI Rescue Plans
+                        </li>
+
+                        <li>
+                            ✓ What-If Simulator
+                        </li>
+
+                        <li>
+                            ✓ Smart Alerts
+                        </li>
+
+                        <li>
+                            ✓ Action Tracking
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="pricing-button filled"
+                        onclick="startFree()"
+                    >
+                        Start Free Trial
+                    </button>
+
+                </div>
+
+
+                <div class="pricing-card">
+
+                    <h3>
+                        BUSINESS
+                    </h3>
+
+                    <div class="price custom">
+                        Custom
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            ✓ Unlimited Businesses
+                        </li>
+
+                        <li>
+                            ✓ Advanced Analytics
+                        </li>
+
+                        <li>
+                            ✓ Priority Support
+                        </li>
+
+                        <li>
+                            ✓ Custom Reports
+                        </li>
+
+                        <li>
+                            ✓ Team Access
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="pricing-button outline blue"
+                        onclick="contactUs()"
+                    >
+                        Contact Us
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="section faq-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    FAQ
+                </span>
+
+                <h2>
+                    Frequently asked
+                    <span>questions.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="faq-grid">
+
+                <div class="faq-column">
+
+                    <div class="faq-item">
+
+                        <button onclick="toggleFaq(this)">
+
+                            <span>
+                                How does AI predict cash shortages?
+                            </span>
+
+                            <b>
+                                ⌄
+                            </b>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            The system analyzes historical cash
+                            inflows, expected customer payments,
+                            expenses and upcoming obligations to
+                            estimate future cash positions.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button onclick="toggleFaq(this)">
+
+                            <span>
+                                What data does the system use?
+                            </span>
+
+                            <b>
+                                ⌄
+                            </b>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            It can use invoices, customer payments,
+                            expenses, salaries, taxes, vendor payments
+                            and other business cashflow data.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-column">
+
+                    <div class="faq-item">
+
+                        <button onclick="toggleFaq(this)">
+
+                            <span>
+                                Can I test different scenarios?
+                            </span>
+
+                            <b>
+                                ⌄
+                            </b>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            Yes. The What-If Simulator allows you
+                            to test changes such as delayed customer
+                            payments or increased expenses.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="faq-item">
+
+                        <button onclick="toggleFaq(this)">
+
+                            <span>
+                                How does the AI create a rescue plan?
+                            </span>
+
+                            <b>
+                                ⌄
+                            </b>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            When a potential shortage is detected,
+                            the system evaluates available cashflow
+                            actions and prioritizes recommendations
+                            based on their expected impact.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+        <section class="final-cta">
+
+            <div class="cta-glow"></div>
+
+            <div class="cta-icon">
+                🚀
+            </div>
+
+            <div>
+
+                <h2>
+                    Don't wait for a cash shortage.
+                </h2>
+
+                <p>
+                    Predict it. Prevent it. Rescue it.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn cta-button"
+                onclick="startFree()"
+            >
+                Get Started Free
+                <span>→</span>
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo">
+
+                    <div class="logo-shield small">
+
+                        <svg
+                            viewBox="0 0 50 60"
+                            fill="none"
+                        >
+
+                            <path
+                                d="M25 2L45 9V28C45 42 36 53 25 58C14 53 5 42 5 28V9L25 2Z"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+
+                            <path
+                                d="M13 32L20 25L25 29L35 18"
+                                stroke="#20D9EE"
+                                stroke-width="2"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="logo-text">
+
+                        <strong>
+                            Cash<span>Flow</span>
+                        </strong>
+
+                        <small>
+                            Rescue AI
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+
+                    AI-powered cashflow management that
+                    predicts problems and delivers actionable
+                    rescue plans.
+
+                </p>
+
+
+                <div class="socials">
+
+                    <a href="#">
+                        in
+                    </a>
+
+                    <a href="#">
+                        𝕏
+                    </a>
+
+                    <a href="#">
+                        ▶
+                    </a>
+
+                    <a href="#">
+                        ◎
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Product
+                </h4>
+
+                <a href="#features">
+                    Features
+                </a>
+
+                <a href="#how-it-works">
+                    How It Works
+                </a>
+
+                <a href="#pricing">
+                    Pricing
+                </a>
+
+                <a href="#">
+                    What's New
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Company
+                </h4>
+
+                <a href="#about">
+                    About Us
+                </a>
+
+                <a href="#">
+                    Careers
+                </a>
+
+                <a href="#">
+                    Blog
+                </a>
+
+                <a href="#">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Resources
+                </h4>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Guide
+                </a>
+
+                <a href="#">
+                    API Docs
+                </a>
+
+                <a href="#">
+                    Community
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Legal
+                </h4>
+
+                <a href="#">
+                    Privacy Policy
+                </a>
+
+                <a href="#">
+                    Terms of Service
+                </a>
+
+                <a href="#">
+                    Security
+                </a>
+
+            </div>
+
+
+            <div class="footer-column newsletter">
+
+                <h4>
+                    Newsletter
+                </h4>
+
+                <p>
+                    Get cashflow tips and updates.
+                </p>
+
+                <div class="newsletter-box">
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        id="newsletterEmail"
+                    >
+
+                    <button onclick="subscribeNewsletter()">
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 CashFlow Rescue AI. All rights reserved.
+            </span>
+
+            <span>
+                Built for smarter cashflow decisions.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- TOAST -->
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    <!-- ==========================================================
+         ALL JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        /* TOAST */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+
+                toast.classList.remove("show");
+
+            }, 3000);
+        }
+
+
+        /* SMOOTH SCROLL */
+
+        function scrollToSection(id) {
+
+            const section =
+                document.getElementById(id);
+
+            if (!section) return;
+
+            section.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+
+        /* GET STARTED */
+
+        function startFree() {
+
+            showToast(
+                "Welcome to CashFlow Rescue AI! Registration will open here."
+            );
+        }
+
+
+        /* LOGIN */
+
+        function showLogin() {
+
+            showToast(
+                "Login page will open here."
+            );
+        }
+
+
+        /* CONTACT */
+
+        function contactUs() {
+
+            showToast(
+                "Our business team will contact you shortly."
+            );
+        }
+
+
+        /* MOBILE MENU */
+
+        function toggleMobileMenu() {
+
+            const menu =
+                document.getElementById("mobileNav");
+
+            menu.classList.toggle("show");
+        }
+
+
+        /* FAQ */
+
+        function toggleFaq(button) {
+
+            const faq =
+                button.parentElement;
+
+            const allFaqs =
+                document.querySelectorAll(".faq-item");
+
+            allFaqs.forEach(item => {
+
+                if (item !== faq) {
+
+                    item.classList.remove("open");
+
+                }
+
+            });
+
+            faq.classList.toggle("open");
+        }
+
+
+        /* WHAT-IF SIMULATOR */
+
+        const delaySlider =
+            document.getElementById("delaySlider");
+
+        const daysText =
+            document.getElementById("daysText");
+
+        const scenarioCash =
+            document.getElementById("scenarioCash");
+
+        const scenarioLine =
+            document.getElementById("scenarioLine");
+
+
+        if (delaySlider) {
+
+            delaySlider.addEventListener(
+                "input",
+                updateScenario
+            );
+        }
+
+
+        function updateScenario() {
+
+            const days =
+                Number(delaySlider.value);
+
+            daysText.textContent =
+                days;
+
+
+            const baseCash = 8.75;
+
+            const reduction =
+                (days - 5) * 0.18;
+
+            let result =
+                baseCash - reduction;
+
+            result =
+                Math.max(result, 0.5);
+
+            scenarioCash.textContent =
+                "₹" + result.toFixed(2) + "L";
+
+
+            const endY =
+                150 +
+                ((days - 5) / 25) * 110;
+
+            const middleY =
+                100 +
+                ((days - 5) / 25) * 80;
+
+
+            scenarioLine.setAttribute(
+                "d",
+                `
+                M400 120
+                L440 ${middleY}
+                L480 ${middleY + 15}
+                L520 ${middleY + 35}
+                L560 ${endY - 15}
+                L600 ${endY}
+                `
+            );
+        }
+
+
+        function runScenario() {
+
+            updateScenario();
+
+            showToast(
+                "Scenario updated. Cashflow impact recalculated."
+            );
+        }
+
+
+        /* NEWSLETTER */
+
+        function subscribeNewsletter() {
+
+            const input =
+                document.getElementById(
+                    "newsletterEmail"
+                );
+
+            const email =
+                input.value.trim();
+
+
+            if (!email) {
+
+                showToast(
+                    "Please enter your email address."
+                );
+
+                return;
+            }
+
+
+            if (!email.includes("@")) {
+
+                showToast(
+                    "Please enter a valid email address."
+                );
+
+                return;
+            }
+
+
+            input.value = "";
+
+            showToast(
+                "You're subscribed to CashFlow Rescue AI updates!"
+            );
+        }
+
+
+        /* ACTIVE NAVIGATION */
+
+        const navLinks =
+            document.querySelectorAll(
+                ".desktop-nav a"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                const sections =
+                    document.querySelectorAll(
+                        "main section[id]"
+                    );
+
+                let current = "home";
+
+
+                sections.forEach(section => {
+
+                    const top =
+                        section.offsetTop - 150;
+
+                    if (
+                        window.scrollY >= top
+                    ) {
+
+                        current =
+                            section.id;
+
+                    }
+
+                });
+
+
+                navLinks.forEach(link => {
+
+                    link.classList.remove(
+                        "active"
+                    );
+
+                    const href =
+                        link.getAttribute("href");
+
+
+                    if (
+                        href === "#" + current
+                    ) {
+
+                        link.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                });
+
+            }
+        );
+
+
+        /* CLOSE MOBILE MENU */
+
+        document
+            .querySelectorAll(".mobile-nav a")
+            .forEach(link => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        document
+                            .getElementById("mobileNav")
+                            .classList.remove("show");
+
+                    }
+                );
+
+            });
+
+
+        /* REVEAL ANIMATION */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".problem-card, .feature-card, .pricing-card, .workflow-step"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity =
+                                "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach(element => {
+
+            element.style.opacity = "0";
+
+            element.style.transform =
+                "translateY(20px)";
+
+            element.style.transition =
+                "opacity .6s ease, transform .6s ease";
+
+            observer.observe(element);
+
+        });
+
+
+        /* INITIAL SCENARIO */
+
+        updateScenario();
+
+    </script>
+
+</body>
+
+</html>

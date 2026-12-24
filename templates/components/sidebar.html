@@ -1,0 +1,429 @@
+<aside class="sidebar">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ◆
+        </div>
+
+        <div class="brand-text">
+
+            <div class="brand-name">
+                Cash<span>Flow</span>
+            </div>
+
+            <div class="brand-subtitle">
+                Rescue AI
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="menu-title">
+        MAIN MENU
+    </div>
+
+
+    <nav class="nav-menu">
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{{ url_for('admin') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'admin' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🏠
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- CASH FLOW -->
+
+        <a
+            href="{{ url_for('cashflow') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'cashflow' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                📊
+            </span>
+
+            <span>
+                Cash Flow
+            </span>
+
+        </a>
+
+
+
+        <!-- FORECAST -->
+
+        <a
+            href="#"
+            class="
+                nav-item
+                {% if request.endpoint == 'forecast' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🔮
+            </span>
+
+            <span>
+                Forecast
+            </span>
+
+        </a>
+
+
+
+        <!-- RISK & ALERTS -->
+
+        <a
+            href="{{ url_for('risk_alerts') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'risk_alerts' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                ⚠️
+            </span>
+
+            <span>
+                Risk & Alerts
+            </span>
+
+        </a>
+
+
+
+        <!-- CUSTOMERS -->
+
+        <a
+            href="{{ url_for('customers') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'customers' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                👥
+            </span>
+
+            <span>
+                Customers
+            </span>
+
+        </a>
+
+
+
+        <!-- PRODUCTS -->
+
+        <a
+            href="{{ url_for('products') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'products' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                📦
+            </span>
+
+            <span>
+                Products
+            </span>
+
+        </a>
+
+
+
+        <!-- STAFF & PAYROLL -->
+
+        <a
+            href="{{ url_for('staff') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'staff' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                👨‍💼
+            </span>
+
+            <span>
+                Staff & Payroll
+            </span>
+
+        </a>
+
+
+
+        <!-- ORDERS -->
+
+        <a
+            href="{{ url_for('orders') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'orders' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🛒
+            </span>
+
+            <span>
+                Orders
+            </span>
+
+        </a>
+
+
+
+        <!-- EXPENSES -->
+
+        <a
+            href="{{ url_for('expenses') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'expenses' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                💸
+            </span>
+
+            <span>
+                Expenses
+            </span>
+
+        </a>
+
+
+
+        <!-- AI PREDICTION -->
+
+        <a
+            href="{{ url_for('ai_prediction') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'ai_prediction' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🧠
+            </span>
+
+            <span>
+                AI Prediction
+            </span>
+
+        </a>
+
+
+
+        <!-- AI RESCUE -->
+
+        <a
+            href="{{ url_for('ai_rescue') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'ai_rescue' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🤖
+            </span>
+
+            <span>
+                AI Rescue Plan
+            </span>
+
+        </a>
+
+
+
+        <!-- WHAT IF -->
+
+        <a
+            href="{{ url_for('what_if') }}"
+            class="
+                nav-item
+                {% if request.endpoint == 'what_if' %}
+                    active
+                {% endif %}
+            "
+        >
+
+            <span class="nav-icon">
+                🧪
+            </span>
+
+            <span>
+                What-If Simulator
+            </span>
+
+        </a>
+
+
+
+        <!-- ACTION TRACKING -->
+
+        <a
+            href="#"
+            class="nav-item"
+        >
+
+            <span class="nav-icon">
+                📋
+            </span>
+
+            <span>
+                Action Tracking
+            </span>
+
+        </a>
+
+
+
+        <!-- REPORTS -->
+
+        <a
+            href="#"
+            class="nav-item"
+        >
+
+            <span class="nav-icon">
+                📈
+            </span>
+
+            <span>
+                Reports
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+    <!-- DIVIDER -->
+
+    <div class="sidebar-divider"></div>
+
+
+    <!-- SYSTEM -->
+
+    <div class="menu-title">
+        SYSTEM
+    </div>
+
+
+    <nav class="nav-menu">
+
+
+        <a
+            href="#"
+            class="nav-item"
+        >
+
+            <span class="nav-icon">
+                ⚙️
+            </span>
+
+            <span>
+                Settings
+            </span>
+
+        </a>
+
+
+        <a
+            href="#"
+            class="nav-item"
+        >
+
+            <span class="nav-icon">
+                👤
+            </span>
+
+            <span>
+                Admin Profile
+            </span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="nav-item logout"
+        >
+
+            <span class="nav-icon">
+                🚪
+            </span>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+
+    </nav>
+
+</aside>

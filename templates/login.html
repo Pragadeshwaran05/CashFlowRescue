@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | CashFlow Rescue AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: "Inter", sans-serif;
+
+            color: #f5f7fb;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(111, 32, 224, .15),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(0, 211, 247, .08),
+                    transparent 30%
+                ),
+                #030917;
+
+            display: flex;
+            flex-direction: column;
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 76px;
+
+            padding: 0 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid #14223a;
+
+            background: rgba(3, 9, 23, .8);
+
+        }
+
+
+        .logo {
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            text-decoration: none;
+
+            color: white;
+
+        }
+
+
+        .logo-icon {
+
+            width: 38px;
+            height: 44px;
+
+            border: 2px solid #7828f1;
+
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #09dafa;
+
+            font-size: 19px;
+
+        }
+
+
+        .logo-name {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            line-height: 1;
+
+        }
+
+
+        .logo-name span {
+
+            color: #08d9fa;
+
+        }
+
+
+        .logo-subtitle {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: #a14dff;
+
+            font-size: 10px;
+
+        }
+
+
+        .back-home {
+
+            color: #9ba9bc;
+
+            font-size: 12px;
+
+            text-decoration: none;
+
+        }
+
+
+        .back-home:hover {
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .login-wrapper {
+
+            flex: 1;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 60px 20px;
+
+        }
+
+
+        .login-container {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+        }
+
+
+        /* =========================
+           LEFT CONTENT
+        ========================= */
+
+        .login-info {
+
+            padding: 20px;
+
+        }
+
+
+        .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 8px 13px;
+
+            border-radius: 20px;
+
+            border: 1px solid rgba(8,216,250,.25);
+
+            color: #08d8fa;
+
+            background: rgba(8,216,250,.04);
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .login-info h1 {
+
+            font-size: 44px;
+
+            line-height: 1.15;
+
+            letter-spacing: -1.7px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .gradient {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a94dff,
+                    #08d8fa
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+        }
+
+
+        .login-info p {
+
+            color: #8e9db3;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            max-width: 450px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .benefits {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+
+        }
+
+
+        .benefit {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #bdc7d5;
+
+            font-size: 12px;
+
+        }
+
+
+        .benefit-icon {
+
+            width: 31px;
+            height: 31px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #08d8fa;
+
+            border-radius: 7px;
+
+            color: #08d8fa;
+
+        }
+
+
+        /* =========================
+           LOGIN CARD
+        ========================= */
+
+        .login-card {
+
+            padding: 35px;
+
+            border: 1px solid #293c5d;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0a1732,
+                    #071329
+                );
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,.3);
+
+        }
+
+
+        .card-heading {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card-heading h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .card-heading p {
+
+            color: #7f8da4;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #c7d0dd;
+
+            font-size: 11px;
+
+            font-weight: 500;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #6f8099;
+
+            font-size: 14px;
+
+        }
+
+
+        .form-input {
+
+            width: 100%;
+
+            height: 47px;
+
+            padding: 0 14px 0 40px;
+
+            border: 1px solid #263a5a;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: #07142b;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            transition: .2s;
+
+        }
+
+
+        .form-input:focus {
+
+            border-color: #7b2bf2;
+
+            box-shadow:
+                0 0 0 3px rgba(123,43,242,.1);
+
+        }
+
+
+        .form-input::placeholder {
+
+            color: #596a83;
+
+        }
+
+
+        .password-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .password-wrapper .form-input {
+
+            padding-right: 45px;
+
+        }
+
+
+        .show-password {
+
+            position: absolute;
+
+            right: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #71829a;
+
+            cursor: pointer;
+
+        }
+
+
+        .form-options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin: 3px 0 22px;
+
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #8391a7;
+
+            font-size: 10px;
+
+        }
+
+
+        .remember input {
+
+            accent-color: #7928ed;
+
+        }
+
+
+        .forgot {
+
+            color: #a950ff;
+
+            font-size: 10px;
+
+            text-decoration: none;
+
+        }
+
+
+        .login-button {
+
+            width: 100%;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #641ae2,
+                    #7d28f2
+                );
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px rgba(100,26,226,.2);
+
+            transition: .2s;
+
+        }
+
+
+        .login-button:hover {
+
+            transform: translateY(-1px);
+
+        }
+
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 23px 0;
+
+            color: #56657c;
+
+            font-size: 9px;
+
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #1c2c47;
+
+        }
+
+
+        .signup-text {
+
+            text-align: center;
+
+            color: #7f8da3;
+
+            font-size: 10px;
+
+        }
+
+
+        .signup-text a {
+
+            color: #a950ff;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================
+           SECURITY
+        ========================= */
+
+        .security-note {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 20px;
+
+            color: #62728a;
+
+            font-size: 9px;
+
+        }
+
+
+        .security-note span {
+
+            color: #35df78;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .login-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+
+            }
+
+            .login-info {
+
+                text-align: center;
+
+                padding: 0;
+
+            }
+
+            .login-info p {
+
+                margin-left: auto;
+
+                margin-right: auto;
+
+            }
+
+            .benefits {
+
+                align-items: center;
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .navbar {
+
+                padding: 0 20px;
+
+            }
+
+            .login-info h1 {
+
+                font-size: 34px;
+
+            }
+
+            .login-card {
+
+                padding: 25px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+
+        <div class="logo-icon">
+            ↗
+        </div>
+
+        <div>
+
+            <div class="logo-name">
+                Cash<span>Flow</span>
+            </div>
+
+            <span class="logo-subtitle">
+                Rescue AI
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <a href="/" class="back-home">
+        ← Back to Home
+    </a>
+
+</nav>
+
+
+
+<!-- MAIN -->
+
+<main class="login-wrapper">
+
+    <div class="login-container">
+
+
+        <!-- LEFT -->
+
+        <div class="login-info">
+
+            <div class="badge">
+                ✦ SECURE BUSINESS ACCESS
+            </div>
+
+
+            <h1>
+
+                Welcome back to
+
+                <span class="gradient">
+                    CashFlow Rescue AI.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Sign in to monitor your cash flow,
+                identify financial risks and get
+                AI-powered rescue recommendations
+                for your business.
+
+            </p>
+
+
+            <div class="benefits">
+
+
+                <div class="benefit">
+
+                    <span class="benefit-icon">
+                        ✓
+                    </span>
+
+                    AI-powered cash flow forecasting
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <span class="benefit-icon">
+                        ◷
+                    </span>
+
+                    Real-time financial insights
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <span class="benefit-icon">
+                        ✦
+                    </span>
+
+                    Personalized AI rescue plans
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <span class="benefit-icon">
+                        ♙
+                    </span>
+
+                    Secure & private business data
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+
+            <div class="card-heading">
+
+                <h2>
+                    Sign In
+                </h2>
+
+                <p>
+                    Enter your business account details
+                </p>
+
+            </div>
+
+
+            <form
+                action="{{ url_for('role_selection') }}"
+                method="GET"
+            >
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            @
+                        </span>
+
+                        <input
+                            id="email"
+                            type="email"
+                            class="form-input"
+                            placeholder="you@company.com"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <span class="input-icon">
+                            ●
+                        </span>
+
+                        <input
+                            id="password"
+                            type="password"
+                            class="form-input"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- OPTIONS -->
+
+                <div class="form-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <a
+                        href="#"
+                        class="forgot"
+                    >
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOGIN -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Continue →
+                </button>
+
+            </form>
+
+
+            <div class="divider">
+                OR
+            </div>
+
+
+            <div class="signup-text">
+
+                Don't have an account?
+
+                <a href="#">
+                    Create Account
+                </a>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <span>✓</span>
+
+                Your information is protected and encrypted
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+    } else {
+
+        password.type = "password";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

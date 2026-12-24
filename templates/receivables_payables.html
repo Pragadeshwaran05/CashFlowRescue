@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Receivables & Payables | CashFlow Rescue AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/receivables_payables.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ◆
+            </div>
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    Cash<span>Flow</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Rescue AI
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="nav-menu">
+
+            <a
+                href="{{ url_for('admin') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('cashflow') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">📊</span>
+                <span>Cash Flow</span>
+            </a>
+
+
+          
+
+
+            <a
+                href="{{ url_for('risk_alerts') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">⚠️</span>
+                <span>Risk & Alerts</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('receivables_payables') }}"
+                class="nav-item active"
+            >
+                <span class="nav-icon">💰</span>
+                <span>Receivables & Payables</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('customers') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">👥</span>
+                <span>Customers</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('products') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">📦</span>
+                <span>Products</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('orders') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">🛒</span>
+                <span>Orders</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('expenses') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">💸</span>
+                <span>Expenses</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('ai_rescue') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">🤖</span>
+                <span>AI Rescue Plan</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('what_if') }}"
+                class="nav-item"
+            >
+                <span class="nav-icon">🧪</span>
+                <span>What-If Simulator</span>
+            </a>
+
+
+         
+
+            <a
+                href="{{ url_for('staff') }}"
+                class="menu-item">
+
+                <span class="menu-icon">👨‍💼</span>
+
+                <span>
+                    Staff & Payroll
+                </span>
+
+            </a>
+         
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <div class="menu-title">
+            SYSTEM
+        </div>
+
+
+        <nav class="nav-menu">
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+                <span class="nav-icon">👤</span>
+                <span>Admin Profile</span>
+            </a>
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="nav-item logout"
+            >
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <div class="page-container">
+
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="page-label">
+                        WORKING CAPITAL
+                    </span>
+
+                    <h1>
+                        Receivables & Payables
+                    </h1>
+
+                    <p>
+                        Track money customers owe you and payments
+                        your business needs to make.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 SUMMARY CARDS
+            ================================================== -->
+
+            <section class="summary-grid">
+
+
+                <div class="summary-card receivable-card">
+
+                    <span class="summary-label">
+                        TOTAL RECEIVABLES
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(total_receivables) }}
+                    </strong>
+
+                    <small>
+                        Outstanding customer payments
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card payable-card">
+
+                    <span class="summary-label">
+                        TOTAL PAYABLES
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(total_payables) }}
+                    </strong>
+
+                    <small>
+                        Outstanding supplier payments
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        RECEIVABLES DUE SOON
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(due_soon_receivables) }}
+                    </strong>
+
+                    <small>
+                        Due within 30 days
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        PAYABLES DUE SOON
+                    </span>
+
+                    <strong>
+                        ₹{{ "{:,.2f}".format(due_soon_payables) }}
+                    </strong>
+
+                    <small>
+                        Due within 30 days
+                    </small>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ADD FORMS
+            ================================================== -->
+
+            <section class="forms-grid">
+
+
+                <!-- RECEIVABLE -->
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                MONEY COMING IN
+                            </span>
+
+                            <h2>
+                                Add Receivable
+                            </h2>
+
+                        </div>
+
+                        <span class="form-icon">
+                            ↑
+                        </span>
+
+                    </div>
+
+
+                    <form
+                        action="{{ url_for('add_receivable') }}"
+                        method="POST"
+                    >
+
+                        <div class="field">
+
+                            <label>
+                                Customer Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="customer_name"
+                                placeholder="e.g. Customer ABC"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Invoice Number
+                            </label>
+
+                            <input
+                                type="text"
+                                name="invoice_number"
+                                placeholder="e.g. INV-1001"
+                            >
+
+                        </div>
+
+
+                        <div class="field-row">
+
+                            <div class="field">
+
+                                <label>
+                                    Amount
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="amount"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="₹0.00"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Due Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="due_date"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <select name="status">
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Paid">
+                                    Paid
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            + Add Receivable
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- PAYABLE -->
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                MONEY GOING OUT
+                            </span>
+
+                            <h2>
+                                Add Payable
+                            </h2>
+
+                        </div>
+
+                        <span class="form-icon red">
+                            ↓
+                        </span>
+
+                    </div>
+
+
+                    <form
+                        action="{{ url_for('add_payable') }}"
+                        method="POST"
+                    >
+
+                        <div class="field">
+
+                            <label>
+                                Supplier Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="supplier_name"
+                                placeholder="e.g. Supplier A"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Bill Number
+                            </label>
+
+                            <input
+                                type="text"
+                                name="bill_number"
+                                placeholder="e.g. BILL-2001"
+                            >
+
+                        </div>
+
+
+                        <div class="field-row">
+
+                            <div class="field">
+
+                                <label>
+                                    Amount
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="amount"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="₹0.00"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Due Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="due_date"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <select name="status">
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Paid">
+                                    Paid
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button red-button"
+                        >
+                            + Add Payable
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 RECEIVABLES TABLE
+            ================================================== -->
+
+            <section class="table-panel">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ACCOUNTS RECEIVABLE
+                        </span>
+
+                        <h2>
+                            Customer Payments
+                        </h2>
+
+                    </div>
+
+                    <span class="record-count">
+                        {{ receivables|length }} records
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    CUSTOMER
+                                </th>
+
+                                <th>
+                                    INVOICE
+                                </th>
+
+                                <th>
+                                    AMOUNT
+                                </th>
+
+                                <th>
+                                    DUE DATE
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    ACTION
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in receivables %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ item.customer_name }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ item.invoice_number or "—" }}
+                                </td>
+
+                                <td class="amount-green">
+                                    ₹{{ "{:,.2f}".format(item.amount or 0) }}
+                                </td>
+
+                                <td>
+                                    {{ item.due_date.strftime("%d %b %Y") }}
+                                </td>
+
+                                <td>
+
+                                    <span
+                                        class="
+                                        status-badge
+                                        {% if item.status == 'Paid' %}
+                                            paid
+                                        {% else %}
+                                            pending
+                                        {% endif %}
+                                        "
+                                    >
+                                        {{ item.status }}
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <details>
+
+                                        <summary>
+                                            Edit
+                                        </summary>
+
+                                        <div class="edit-box">
+
+                                            <form
+                                                action="{{ url_for('update_receivable', receivable_id=item.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <input
+                                                    type="number"
+                                                    name="amount"
+                                                    value="{{ item.amount }}"
+                                                    min="0"
+                                                    step="0.01"
+                                                    required
+                                                >
+
+                                                <input
+                                                    type="date"
+                                                    name="due_date"
+                                                    value="{{ item.due_date }}"
+                                                    required
+                                                >
+
+                                                <select name="status">
+
+                                                    <option
+                                                        value="Pending"
+                                                        {% if item.status == "Pending" %}selected{% endif %}
+                                                    >
+                                                        Pending
+                                                    </option>
+
+                                                    <option
+                                                        value="Paid"
+                                                        {% if item.status == "Paid" %}selected{% endif %}
+                                                    >
+                                                        Paid
+                                                    </option>
+
+                                                </select>
+
+                                                <button
+                                                    type="submit"
+                                                >
+                                                    Save
+                                                </button>
+
+                                            </form>
+
+
+                                            <form
+                                                action="{{ url_for('delete_receivable', receivable_id=item.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-button"
+                                                >
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </details>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="empty-state"
+                                >
+                                    No receivables added yet.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PAYABLES TABLE
+            ================================================== -->
+
+            <section class="table-panel">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ACCOUNTS PAYABLE
+                        </span>
+
+                        <h2>
+                            Supplier Payments
+                        </h2>
+
+                    </div>
+
+                    <span class="record-count">
+                        {{ payables|length }} records
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    SUPPLIER
+                                </th>
+
+                                <th>
+                                    BILL
+                                </th>
+
+                                <th>
+                                    AMOUNT
+                                </th>
+
+                                <th>
+                                    DUE DATE
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    ACTION
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in payables %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ item.supplier_name }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ item.bill_number or "—" }}
+                                </td>
+
+                                <td class="amount-red">
+                                    ₹{{ "{:,.2f}".format(item.amount or 0) }}
+                                </td>
+
+                                <td>
+                                    {{ item.due_date.strftime("%d %b %Y") }}
+                                </td>
+
+                                <td>
+
+                                    <span
+                                        class="
+                                        status-badge
+                                        {% if item.status == 'Paid' %}
+                                            paid
+                                        {% else %}
+                                            pending
+                                        {% endif %}
+                                        "
+                                    >
+                                        {{ item.status }}
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <details>
+
+                                        <summary>
+                                            Edit
+                                        </summary>
+
+                                        <div class="edit-box">
+
+                                            <form
+                                                action="{{ url_for('update_payable', payable_id=item.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <input
+                                                    type="number"
+                                                    name="amount"
+                                                    value="{{ item.amount }}"
+                                                    min="0"
+                                                    step="0.01"
+                                                    required
+                                                >
+
+                                                <input
+                                                    type="date"
+                                                    name="due_date"
+                                                    value="{{ item.due_date }}"
+                                                    required
+                                                >
+
+                                                <select name="status">
+
+                                                    <option
+                                                        value="Pending"
+                                                        {% if item.status == "Pending" %}selected{% endif %}
+                                                    >
+                                                        Pending
+                                                    </option>
+
+                                                    <option
+                                                        value="Paid"
+                                                        {% if item.status == "Paid" %}selected{% endif %}
+                                                    >
+                                                        Paid
+                                                    </option>
+
+                                                </select>
+
+                                                <button
+                                                    type="submit"
+                                                >
+                                                    Save
+                                                </button>
+
+                                            </form>
+
+
+                                            <form
+                                                action="{{ url_for('delete_payable', payable_id=item.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-button"
+                                                >
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </details>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="empty-state"
+                                >
+                                    No payables added yet.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/customers.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+   {% include "components/sidebar.html" %}
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <div class="page-label">
+                    RECEIVABLE MANAGEMENT
+                </div>
+
+                <h1>
+                    Customers
+                </h1>
+
+                <p>
+                    Manage customers, track receivables and monitor
+                    payment behavior.
+                </p>
+
+            </div>
+
+
+            <button class="add-customer-btn"
+                    onclick="openCustomerModal()">
+
+                <span>＋</span>
+
+                Add Customer
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             SUMMARY CARDS
+        ====================================================== -->
+
+      <section class="summary-grid">
+
+    <!-- TOTAL CUSTOMERS -->
+
+    <div class="summary-card">
+
+        <div class="summary-icon purple">
+            👥
+        </div>
+
+        <div>
+
+            <span class="summary-label">
+                TOTAL CUSTOMERS
+            </span>
+
+            <h2>
+                {{ total_customers }}
+            </h2>
+
+            <p>
+                Registered customer accounts
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL RECEIVABLES -->
+
+    <div class="summary-card">
+
+        <div class="summary-icon cyan">
+            ₹
+        </div>
+
+        <div>
+
+            <span class="summary-label">
+                TOTAL RECEIVABLES
+            </span>
+
+            <h2>
+                ₹{{ "{:,.2f}".format(total_receivables) }}
+            </h2>
+
+            <p>
+                Outstanding across customers
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- OVERDUE -->
+
+    <div class="summary-card danger-card">
+
+        <div class="summary-icon red">
+            !
+        </div>
+
+        <div>
+
+            <span class="summary-label">
+                OVERDUE AMOUNT
+            </span>
+
+            <h2 class="red-text">
+                ₹{{ "{:,.2f}".format(overdue_amount) }}
+            </h2>
+
+            <p class="danger-text">
+                {{ overdue_count }} overdue invoice{{ "" if overdue_count == 1 else "s" }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- COLLECTION RATE -->
+
+    <div class="summary-card">
+
+        <div class="summary-icon green">
+            ✓
+        </div>
+
+        <div>
+
+            <span class="summary-label">
+                COLLECTION RATE
+            </span>
+
+            <h2>
+                {{ "{:.1f}".format(collection_rate) }}%
+            </h2>
+
+            <p>
+                Based on recorded receivables
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- =====================================================
+             CUSTOMER INSIGHT
+        ====================================================== -->
+
+      <section class="customer-insight">
+
+    <div class="insight-icon">
+        ✦
+    </div>
+
+    <div class="insight-content">
+
+        <span>
+            AI CUSTOMER INSIGHT
+        </span>
+
+        <h3>
+            {{ ai_insight }}
+        </h3>
+
+        <p>
+            {{ ai_detail }}
+        </p>
+
+    </div>
+
+    <a
+        href="{{ url_for('risk_alerts') }}"
+        class="insight-link"
+    >
+        View Risk →
+    </a>
+
+</section>
+
+
+        <!-- =====================================================
+             CUSTOMER LIST
+        ====================================================== -->
+
+        <section class="customers-section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Customer Accounts
+                    </h2>
+
+                    <p>
+                        View customer balances, invoices and payment status.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="customerSearch"
+                        placeholder="Search customers..."
+                        onkeyup="searchCustomers()"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FILTERS -->
+
+            <div class="customer-toolbar">
+
+                <div class="filters">
+
+                    <button
+                        class="filter active"
+                        onclick="filterCustomers('all', this)">
+
+                        All Customers
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        onclick="filterCustomers('paid', this)">
+
+                        Paid
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        onclick="filterCustomers('pending', this)">
+
+                        Pending
+
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        onclick="filterCustomers('overdue', this)">
+
+                        Overdue
+
+                    </button>
+
+                </div>
+
+
+                <select id="sortCustomers"
+                        onchange="sortCustomers()">
+
+                    <option value="default">
+                        Sort by
+                    </option>
+
+                    <option value="highest">
+                        Highest Outstanding
+                    </option>
+
+                    <option value="lowest">
+                        Lowest Outstanding
+                    </option>
+
+                    <option value="name">
+                        Customer Name
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- CUSTOMER TABLE -->
+
+            <div class="table-container">
+
+                <table id="customerTable">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            CUSTOMER
+                        </th>
+
+                        <th>
+                            CONTACT
+                        </th>
+
+                        <th>
+                            TOTAL INVOICED
+                        </th>
+
+                        <th>
+                            OUTSTANDING
+                        </th>
+
+                        <th>
+                            LAST PAYMENT
+                        </th>
+
+                        <th>
+                            STATUS
+                        </th>
+
+                        <th>
+                            ACTION
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                   
+             <tbody>
+
+{% for customer in customer_rows %}
+
+<tr
+    data-status="{{ customer.status|lower }}"
+    data-amount="{{ customer.outstanding }}"
+>
+
+    <!-- CUSTOMER -->
+
+    <td>
+
+        <div class="customer-info">
+
+            <div class="avatar purple-avatar">
+                {{ customer.name[0]|upper }}
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ customer.name }}
+                </strong>
+
+                <span>
+                    {{ customer.company_name or "—" }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </td>
+
+
+    <!-- CONTACT -->
+
+    <td>
+
+        <div class="contact">
+
+            <span>
+                {{ customer.email }}
+            </span>
+
+            <small>
+                {{ customer.phone or "—" }}
+            </small>
+
+        </div>
+
+    </td>
+
+
+    <!-- TOTAL INVOICED -->
+
+    <td>
+
+        ₹{{ "{:,.2f}".format(
+            customer.total_invoiced
+        ) }}
+
+    </td>
+
+
+    <!-- OUTSTANDING -->
+
+    <td>
+
+        {% if customer.overdue > 0 %}
+
+            <strong class="amount-danger">
+
+        {% elif customer.outstanding > 0 %}
+
+            <strong class="amount-warning">
+
+        {% else %}
+
+            <strong class="amount-safe">
+
+        {% endif %}
+
+            ₹{{ "{:,.2f}".format(
+                customer.outstanding
+            ) }}
+
+        </strong>
+
+    </td>
+
+
+    <!-- LAST PAYMENT -->
+
+    <td>
+
+        {% if customer.last_payment %}
+
+            {{ customer.last_payment.strftime(
+                "%b %d, %Y"
+            ) }}
+
+        {% else %}
+
+            —
+
+        {% endif %}
+
+    </td>
+
+
+    <!-- STATUS -->
+
+    <td>
+
+        {% if customer.status == "Overdue" %}
+
+            <span class="status overdue">
+                OVERDUE
+            </span>
+
+        {% elif customer.status == "Pending" %}
+
+            <span class="status pending">
+                PENDING
+            </span>
+
+        {% else %}
+
+            <span class="status paid">
+                PAID
+            </span>
+
+        {% endif %}
+
+    </td>
+
+
+    <!-- ACTION -->
+
+    <td>
+
+        <a
+            href="{{ url_for(
+                'customer_details',
+                customer_id=customer.id
+            ) }}"
+            class="details-btn"
+        >
+            View →
+        </a>
+
+    </td>
+
+</tr>
+
+{% else %}
+
+<tr>
+
+    <td colspan="7">
+        No customers registered yet.
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+
+            <div class="pagination">
+
+                <span>
+                    Showing 1–5 of 24 customers
+                </span>
+
+                <div>
+
+                    <button class="page-btn active">
+                        1
+                    </button>
+
+                    <button class="page-btn">
+                        2
+                    </button>
+
+                    <button class="page-btn">
+                        3
+                    </button>
+
+                    <button class="page-btn">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     ADD CUSTOMER MODAL
+====================================================== -->
+
+<div class="modal-overlay"
+     id="customerModal">
+
+    <div class="modal">
+
+        <button class="close-modal"
+                onclick="closeCustomerModal()">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-icon">
+            👤
+        </div>
+
+
+        <h2>
+            Add New Customer
+        </h2>
+
+        <p>
+            Add customer information to start tracking
+            receivables.
+        </p>
+
+
+        <form onsubmit="addCustomer(event)">
+
+            <div class="form-group">
+
+                <label>
+                    Customer Name
+                </label>
+
+                <input
+                    type="text"
+                    id="newCustomerName"
+                    placeholder="Enter customer name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Company Name
+                </label>
+
+                <input
+                    type="text"
+                    id="newCompanyName"
+                    placeholder="Enter company name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        placeholder="customer@email.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="+91 XXXXX XXXXX"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Initial Outstanding
+                </label>
+
+                <input
+                    type="number"
+                    placeholder="₹ 0"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-customer-btn">
+
+                Add Customer →
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   CUSTOMER MODAL
+===================================================== */
+
+function openCustomerModal() {
+
+    document
+        .getElementById("customerModal")
+        .classList.add("show");
+
+}
+
+
+function closeCustomerModal() {
+
+    document
+        .getElementById("customerModal")
+        .classList.remove("show");
+
+}
+
+
+document
+    .getElementById("customerModal")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+
+            closeCustomerModal();
+
+        }
+
+    });
+
+
+
+/* =====================================================
+   ADD CUSTOMER
+===================================================== */
+
+function addCustomer(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("newCustomerName").value;
+
+    alert(
+        "Customer '" +
+        name +
+        "' added successfully."
+    );
+
+    closeCustomerModal();
+
+}
+
+
+
+/* =====================================================
+   SEARCH CUSTOMERS
+===================================================== */
+
+function searchCustomers() {
+
+    const search =
+        document
+        .getElementById("customerSearch")
+        .value
+        .toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#customerTable tbody tr"
+        );
+
+    rows.forEach(row => {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(search)
+                ? ""
+                : "none";
+
+    });
+
+}
+
+
+
+/* =====================================================
+   FILTER CUSTOMERS
+===================================================== */
+
+function filterCustomers(status, button) {
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+    button.classList.add("active");
+
+
+    const rows =
+        document.querySelectorAll(
+            "#customerTable tbody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        if (
+            status === "all" ||
+            row.dataset.status === status
+        ) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+
+/* =====================================================
+   SORT CUSTOMERS
+===================================================== */
+
+function sortCustomers() {
+
+    const value =
+        document
+        .getElementById("sortCustomers")
+        .value;
+
+    const tbody =
+        document.querySelector(
+            "#customerTable tbody"
+        );
+
+    const rows =
+        Array.from(tbody.querySelectorAll("tr"));
+
+
+    if (value === "highest") {
+
+        rows.sort(
+            (a, b) =>
+                Number(b.dataset.amount) -
+                Number(a.dataset.amount)
+        );
+
+    }
+
+
+    else if (value === "lowest") {
+
+        rows.sort(
+            (a, b) =>
+                Number(a.dataset.amount) -
+                Number(b.dataset.amount)
+        );
+
+    }
+
+
+    else if (value === "name") {
+
+        rows.sort(
+            (a, b) =>
+                a.querySelector(".customer-info strong")
+                .textContent
+                .localeCompare(
+                    b.querySelector(".customer-info strong")
+                    .textContent
+                )
+        );
+
+    }
+
+
+    rows.forEach(row => tbody.appendChild(row));
+
+}
+
+
+
+/* =====================================================
+   CUSTOMER DETAILS
+===================================================== */
+
+function viewCustomer(customerName) {
+
+    alert(
+        "Customer Details\n\n" +
+        customerName +
+        "\n\nDetailed customer profile will open here."
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>

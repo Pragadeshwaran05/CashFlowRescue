@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Choose Your Role | CashFlow Rescue AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: "Inter", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(111, 32, 224, .16),
+                    transparent 38%
+                ),
+                #030917;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .role-navbar {
+
+            height: 76px;
+
+            padding: 0 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom: 1px solid #14233c;
+
+            background: rgba(3, 9, 23, .8);
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            color: white;
+
+            text-decoration: none;
+
+        }
+
+
+        .logo-icon {
+
+            width: 38px;
+
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 2px solid #7828f1;
+
+            border-radius: 8px;
+
+            color: #08d8fa;
+
+            font-size: 19px;
+
+        }
+
+
+        .logo-name {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            line-height: 1;
+
+        }
+
+
+        .logo-name span {
+
+            color: #08d8fa;
+
+        }
+
+
+        .logo-subtitle {
+
+            display: block;
+
+            color: #a24dff;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .back-home {
+
+            color: #8997ac;
+
+            font-size: 11px;
+
+            text-decoration: none;
+
+        }
+
+
+        .back-home:hover {
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .role-main {
+
+            min-height: calc(100vh - 76px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: flex-start;
+
+    padding: 30px 20px 40px;
+
+        }
+
+
+        .role-container {
+
+            width: 100%;
+
+            max-width: 900px;
+
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        .role-heading {
+
+            text-align: center;
+
+            margin-bottom: 48px;
+
+        }
+
+
+        .step-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 7px 14px;
+
+            border: 1px solid rgba(164, 77, 255, .35);
+
+            border-radius: 20px;
+
+            color: #a950ff;
+
+            background: rgba(164, 77, 255, .05);
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            letter-spacing: .3px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .role-heading h1 {
+
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            letter-spacing: -1.6px;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .gradient-text {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a950ff,
+                    #08d8fa
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+        }
+
+
+        .role-heading p {
+
+            color: #8492aa;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================
+           ROLE CARDS
+        ========================= */
+
+        .role-cards {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 22px;
+
+        }
+
+
+        .role-card {
+
+            padding: 32px;
+
+            min-height: 350px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #091731,
+                    #071329
+                );
+
+            border: 1px solid #263957;
+
+            border-radius: 16px;
+
+            text-decoration: none;
+
+            color: white;
+
+            transition: .25s ease;
+
+        }
+
+
+        .role-card:hover {
+
+            transform: translateY(-5px);
+
+            border-color: #7d2be9;
+
+            box-shadow:
+                0 20px 50px rgba(111, 32, 224, .13);
+
+        }
+
+
+        /* =========================
+           ICON
+        ========================= */
+
+        .role-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            margin-bottom: 23px;
+
+            font-size: 23px;
+
+        }
+
+
+        .customer-icon {
+
+            color: #08d8fa;
+
+            border: 1px solid #08d8fa;
+
+            background: rgba(8, 216, 250, .05);
+
+        }
+
+
+        .admin-icon {
+
+            color: #a950ff;
+
+            border: 1px solid #a950ff;
+
+            background: rgba(169, 80, 255, .05);
+
+        }
+
+
+        /* =========================
+           CARD CONTENT
+        ========================= */
+
+        .role-card h2 {
+
+            font-size: 20px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .role-card-description {
+
+            color: #8492a8;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+            margin-bottom: 23px;
+
+        }
+
+
+        .role-features {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 11px;
+
+            margin-bottom: auto;
+
+        }
+
+
+        .role-feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #b6c1d0;
+
+            font-size: 10px;
+
+        }
+
+
+        .feature-check {
+
+            color: #35df78;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+      /* =========================
+   BUTTON
+========================= */
+
+.role-button {
+
+    width: 100%;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 25px;
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    border: 1px solid #29405e;
+
+    background: transparent;
+
+    color: #aeb9c9;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+/* CUSTOMER */
+
+.customer-card:hover .role-button {
+
+    background: #08bfe0;
+
+    border-color: #08bfe0;
+
+    color: #03101b;
+
+}
+
+
+/* ADMIN */
+
+.admin-card:hover .role-button {
+
+    background: #7425e8;
+
+    border-color: #7425e8;
+
+    color: white;
+
+}
+
+        .customer-card:hover .role-button {
+
+            background: #08bfe0;
+
+            border-color: #08bfe0;
+
+            color: #03101b;
+
+        }
+
+
+        .admin-card:hover .role-button {
+
+            background: #7425e8;
+
+            border-color: #7425e8;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           BOTTOM NOTE
+        ========================= */
+
+        .role-note {
+
+            text-align: center;
+
+            margin-top: 28px;
+
+            color: #56677e;
+
+            font-size: 9px;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .role-navbar {
+
+                padding: 0 20px;
+
+            }
+
+
+            .role-cards {
+
+                grid-template-columns: 1fr;
+
+                max-width: 450px;
+
+                margin: auto;
+
+            }
+
+
+            .role-heading h1 {
+
+                font-size: 34px;
+
+            }
+
+
+            .role-main {
+
+                padding: 50px 20px;
+
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .back-home {
+
+                display: none;
+
+            }
+
+
+            .role-card {
+
+                padding: 25px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="role-navbar">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="logo"
+    >
+
+        <div class="logo-icon">
+            ↗
+        </div>
+
+
+        <div>
+
+            <div class="logo-name">
+                Cash<span>Flow</span>
+            </div>
+
+            <span class="logo-subtitle">
+                Rescue AI
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="back-home"
+    >
+        ← Back to Home
+    </a>
+
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="role-main">
+
+    <div class="role-container">
+
+
+        <!-- HEADING -->
+
+        <div class="role-heading">
+
+            <div class="step-badge">
+                SECURE ACCESS
+            </div>
+
+
+            <h1>
+
+                Choose Your
+
+                <span class="gradient-text">
+                    Role
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Select how you want to access
+                CashFlow Rescue AI.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ROLE CARDS -->
+
+        <div class="role-cards">
+
+<!-- =====================
+     CUSTOMER
+====================== -->
+
+<div class="role-card customer-card">
+
+    <div class="role-icon customer-icon">
+        ♙
+    </div>
+
+
+    <h2>
+        Customer
+    </h2>
+
+
+    <p class="role-card-description">
+
+        Access your business workspace,
+        monitor your cash flow and receive
+        AI-powered financial insights.
+
+    </p>
+
+
+    <div class="role-features">
+
+        <div class="role-feature">
+
+            <span class="feature-check">
+                ✓
+            </span>
+
+            View cash flow dashboard
+
+        </div>
+
+
+        <div class="role-feature">
+
+            <span class="feature-check">
+                ✓
+            </span>
+
+            Monitor invoices and payments
+
+        </div>
+
+
+        <div class="role-feature">
+
+            <span class="feature-check">
+                ✓
+            </span>
+
+            View AI cash flow predictions
+
+        </div>
+
+
+        <div class="role-feature">
+
+            <span class="feature-check">
+                ✓
+            </span>
+
+            Receive rescue recommendations
+
+        </div>
+
+    </div>
+
+
+    <!-- CUSTOMER LOGIN BUTTON -->
+
+<a href="{{ url_for('customer_login') }}">
+    Continue as Customer
+</a>
+
+</div>
+
+
+            <!-- =====================
+                 ADMIN
+            ====================== -->
+
+           <a href="{{ url_for('admin') }}" class="role-card">
+
+
+                <div class="role-icon admin-icon">
+                    ⚙
+                </div>
+
+
+                <h2>
+                    Admin
+                </h2>
+
+
+                <p class="role-card-description">
+
+                    Manage the organisation, customers,
+                    financial data and the CashFlow
+                    Rescue AI platform.
+
+                </p>
+
+
+                <div class="role-features">
+
+                    <div class="role-feature">
+
+                        <span class="feature-check">
+                            ✓
+                        </span>
+
+                        Manage customers
+
+                    </div>
+
+
+                    <div class="role-feature">
+
+                        <span class="feature-check">
+                            ✓
+                        </span>
+
+                        Manage invoices and payments
+
+                    </div>
+
+
+                    <div class="role-feature">
+
+                        <span class="feature-check">
+                            ✓
+                        </span>
+
+                        Monitor organisation cash flow
+
+                    </div>
+
+
+                    <div class="role-feature">
+
+                        <span class="feature-check">
+                            ✓
+                        </span>
+
+                        View overall financial insights
+
+                    </div>
+
+                </div>
+
+
+                <div class="role-button">
+
+                    Continue as Admin →
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+        <div class="role-note">
+
+            Your role determines which workspace
+            and features you can access.
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

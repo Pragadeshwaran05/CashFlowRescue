@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Login | CashFlow Rescue AI</title>
+
+    <!-- Customer Login CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/customer_login.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/sidebar.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <!-- =====================================================
+         BACKGROUND EFFECTS
+    ====================================================== -->
+
+    <div class="glow glow-one"></div>
+
+    <div class="glow glow-two"></div>
+
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="login-header">
+
+
+        <!-- LOGO -->
+
+        <a href="{{ url_for('home') }}"
+           class="brand">
+
+            <div class="brand-icon">
+                ◆
+            </div>
+
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    Cash<span>Flow</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Rescue AI
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- CHANGE ROLE -->
+
+        <a href="{{ url_for('role_selection') }}"
+           class="back-home">
+
+            ← Change Role
+
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN LOGIN CONTENT
+    ====================================================== -->
+
+    <main class="login-container">
+
+
+        <!-- BADGE -->
+
+        <div class="login-badge">
+
+            CUSTOMER ACCESS
+
+        </div>
+
+
+
+        <!-- TITLE -->
+
+        <h1>
+
+            Welcome <span>Back</span>
+
+        </h1>
+
+
+
+        <!-- DESCRIPTION -->
+
+        <p class="login-description">
+
+            Sign in to access your business cash-flow
+            workspace and financial insights.
+
+        </p>
+
+
+
+        <!-- =================================================
+             LOGIN CARD
+        ================================================== -->
+
+        <div class="login-card">
+
+
+            <!-- CUSTOMER ICON -->
+
+            <div class="customer-icon">
+
+                ♟
+
+            </div>
+
+
+
+            <!-- CARD TITLE -->
+
+            <h2>
+
+                Customer Login
+
+            </h2>
+
+
+
+            <p class="card-description">
+
+                Enter your account details to continue.
+
+            </p>
+
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+         <form
+    id="customerLoginForm"
+    action="{{ url_for('customer_login') }}"
+    method="POST"
+>
+
+                <!-- =================================================
+                     EMAIL
+                ================================================== -->
+
+                <div class="form-group">
+
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+
+                        <span class="input-icon">
+
+                            ✉
+
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PASSWORD
+                ================================================== -->
+
+                <div class="form-group">
+
+
+                    <div class="password-label">
+
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+
+                        <a href="#"
+                           onclick="forgotPassword(event)">
+
+                            Forgot password?
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <div class="input-wrapper">
+
+
+                        <span class="input-icon">
+
+                            🔒
+
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                            aria-label="Show password">
+
+                            👁
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REMEMBER ME
+                ================================================== -->
+
+                <div class="remember-row">
+
+
+                    <label class="remember">
+
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                            name="remember"
+                        >
+
+
+                        <span>
+
+                            Remember me
+
+                        </span>
+
+
+                    </label>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SIGN IN BUTTON
+                ================================================== -->
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    <span>
+                        Sign In
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+
+                <!-- LOGIN MESSAGE -->
+
+                <div
+                    id="loginMessage"
+                    class="login-message">
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTER SECTION
+                ================================================== -->
+
+                <div class="register-section">
+
+
+                    <span>
+
+                        Don't have an account?
+
+                    </span>
+
+
+                    <a href="{{ url_for('customer_register') }}">
+
+                        Create Account
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+
+            <!-- =================================================
+                 SECURITY DIVIDER
+            ================================================== -->
+
+            <div class="divider">
+
+
+                <span></span>
+
+
+                <p>
+
+                    SECURE ACCESS
+
+                </p>
+
+
+                <span></span>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SECURITY INFORMATION
+            ================================================== -->
+
+            <div class="security-info">
+
+
+                <div class="security-icon">
+
+                    🔐
+
+                </div>
+
+
+                <p>
+
+                    Your financial information is protected
+                    with secure authentication.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <div class="login-footer">
+
+
+            <span>
+
+                Need help?
+
+            </span>
+
+
+            <a href="#">
+
+                Contact Support
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   SHOW / HIDE PASSWORD
+========================================================= */
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".show-password");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "🙈";
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    }
+
+    else {
+
+        password.type = "password";
+
+        button.textContent = "👁";
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+
+
+/* =========================================================
+   FORGOT PASSWORD
+========================================================= */
+
+function forgotPassword(event) {
+
+    event.preventDefault();
+
+    const message =
+        document.getElementById("loginMessage");
+
+
+    message.textContent =
+        "Password recovery will be available soon.";
+
+    message.className =
+        "login-message error";
+
+}
+
+
+
+/* =========================================================
+   LOGIN FORM
+========================================================= */
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
